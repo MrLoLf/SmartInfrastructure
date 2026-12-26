@@ -64,6 +64,53 @@ class PlcLogicEngineTest {
     }
 
     @Test
+    void comparatorAndBuffer() {
+        var e = engineWith(
+            PlcNode.of(1, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(2, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(3, PlcNodeType.COMPARATOR, 0, 1, 2),
+            PlcNode.of(4, PlcNodeType.BUFFER, 0, 2),
+            PlcNode.of(5, PlcNodeType.OUTPUT, 0, 3),
+            PlcNode.of(6, PlcNodeType.OUTPUT, 0, 4));
+        e.setInput(1, 10); e.setInput(2, 4);
+        // comparator: 10>4 -> 15; buffer: 4 -> max output 15
+        assertEquals(15, e.evaluate());
+        e.setInput(1, 2);
+        // comparator: 2>4 false -> 0; buffer: 4 -> max 4
+        assertEquals(4, e.evaluate());
+    }
+
+    @Test
+    void pulseFiresOnlyOnRisingEdge() {
+        var e = engineWith(PlcNode.of(1, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(2, PlcNodeType.PULSE, 0, 1),
+            PlcNode.of(3, PlcNodeType.OUTPUT, 0, 2));
+        e.setInput(1, 15); assertEquals(15, e.evaluate());
+        e.setInput(1, 15); assertEquals(0, e.evaluate());
+        e.setInput(1, 0);   assertEquals(0, e.evaluate());
+        e.setInput(1, 15); assertEquals(15, e.evaluate());
+    }
+
+    @Test
+    void delayShiftsSignalByParamTicks() {
+        var e = engineWith(PlcNode.of(1, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(2, PlcNodeType.DELAY, 2, 1),
+            PlcNode.of(3, PlcNodeType.OUTPUT, 0, 2));
+        e.setInput(1, 15); assertEquals(15, e.evaluate());
+        e.setInput(1, 0);  assertEquals(15, e.evaluate()); // buffered value still draining
+        e.setInput(1, 0);  assertEquals(0, e.evaluate());
+    }
+
+    @Test
+    void randomStaysInRange() {
+        var e = engineWith(PlcNode.of(1, PlcNodeType.RANDOM, 0), PlcNode.of(2, PlcNodeType.OUTPUT, 0, 1));
+        for (int i = 0; i < 20; i++) {
+            int v = e.evaluate();
+            assertTrue(v >= 0 && v <= 15, "random out of range: " + v);
+        }
+    }
+
+    @Test
     void unconnectedAndUnknownInputIsZero() {
         var e = engineWith(PlcNode.of(1, PlcNodeType.AND, 0, -1, 99), PlcNode.of(2, PlcNodeType.OUTPUT, 0, 1));
         assertEquals(0, e.evaluate());

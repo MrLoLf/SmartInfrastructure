@@ -11,5 +11,10 @@
   "block.smartinfrastructure.energy_storage": "Energy Storage",
   "block.smartinfrastructure.energy_display": "Energy Display",
   "block.smartinfrastructure.drone_station": "Drone Station",
-  "item.smartinfrastructure.remote_tablet": "Fernbedienung"
+  "item.smartinfrastructure.remote_tablet": "Fernbedienung",
+  "block.smartinfrastructure.weather_sensor": "Wetter-Sensor",
+  "block.smartinfrastructure.wireless_energy_transmitter": "Wireless-Energie-Sender",
+  "block.smartinfrastructure.wireless_energy_receiver": "Wireless-Energie-Empf\u00e4nger",
+  "block.smartinfrastructure.auto_farm": "Auto-Farm",
+  "item.smartinfrastructure.energy_cell": "Energiezelle"
 }

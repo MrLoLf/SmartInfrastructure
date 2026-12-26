@@ -9,6 +9,11 @@ public enum PlcNodeType {
     XOR,
     TIMER,
     COUNTER,
+    DELAY,
+    COMPARATOR,
+    BUFFER,
+    RANDOM,
+    PULSE,
     OUTPUT;
 
     public int defaultParam() {
@@ -16,16 +21,16 @@ public enum PlcNodeType {
             case CONSTANT -> 15;
             case TIMER -> 20;
             case COUNTER -> 5;
+            case DELAY -> 10;
             default -> 0;
         };
     }
 
     public int inputCount() {
         return switch (this) {
-            case INPUT_REDSTONE, CONSTANT -> 0;
-            case NOT -> 1;
-            case TIMER -> 0;
-            default -> 2; // AND, OR, XOR, COUNTER (COUNTER uses input 0), OUTPUT
+            case INPUT_REDSTONE, CONSTANT, TIMER, RANDOM -> 0;
+            case NOT, DELAY, BUFFER, PULSE -> 1;
+            default -> 2; // AND, OR, XOR, COUNTER (COUNTER uses input 0), COMPARATOR, OUTPUT
         };
     }
 }

@@ -30,17 +30,14 @@ public class PlcScreen extends Screen {
 
     @Override
     public void init() {
-        int y = 24;
-        int[] types = {PlcNodeType.INPUT_REDSTONE.ordinal(), PlcNodeType.CONSTANT.ordinal(),
-                PlcNodeType.AND.ordinal(), PlcNodeType.OR.ordinal(), PlcNodeType.NOT.ordinal(),
-                PlcNodeType.XOR.ordinal(), PlcNodeType.TIMER.ordinal(), PlcNodeType.COUNTER.ordinal(),
-                PlcNodeType.OUTPUT.ordinal()};
-        for (int t : types) {
-            PlcNodeType type = PlcNodeType.values()[t];
+        // Add-node buttons for every node type, two columns.
+        PlcNodeType[] allTypes = PlcNodeType.values();
+        for (int i = 0; i < allTypes.length; i++) {
+            PlcNodeType type = allTypes[i];
+            int col = i / 9;
+            int row = i % 9;
             addDrawableChild(ButtonWidget.builder(Text.literal("Add " + type.name()), b -> addNode(type))
-                    .dimensions(10, y, 180, 20).build());
-            y += 22;
-            if (y > height - 140) break;
+                    .dimensions(10 + col * 200, 24 + row * 22, 190, 20).build());
         }
         int by = height - 130;
         addDrawableChild(ButtonWidget.builder(Text.literal("Param -"), b -> adjustParam(-1)).dimensions(10, by, 80, 20).build());
@@ -51,7 +48,7 @@ public class PlcScreen extends Screen {
         addDrawableChild(ButtonWidget.builder(Text.literal("Send program"), b -> send()).dimensions(10, by + 96, 170, 20).build());
 
         // Node list: one button per node, selecting it
-        int lx = 220, ly = 24;
+        int lx = 430, ly = 24;
         for (Payloads.NodeData n : nodes) {
             addDrawableChild(ButtonWidget.builder(Text.literal("#" + n.id() + " " + n.type().name()), b -> selectedId = n.id())
                     .dimensions(lx, ly, 260, 20).build());

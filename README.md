@@ -38,7 +38,20 @@ export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
 ./gradlew runServer  # headless runtime test
 ```
 
+- **PLC extensions** — DELAY, COMPARATOR, BUFFER, RANDOM, PULSE nodes
+  (14 node types total, all unit-tested).
+- **Weather Sensor** — signal 15 thunder / 8 rain / 0 clear.
+- **Wireless Energy** — transmitter drains adjacent Energy Storage and
+  broadcasts FE/tick on a channel; receiver feeds adjacent storage.
+- **Auto Farm** — plants seeds on farmland and harvests mature wheat /
+  potatoes / carrots within radius 3.
+- **Energy Cell** item — use on Energy Storage to add 5000 FE.
+- **ModConfig** central tuning constants; **integration detection** for
+  Create / AE2 / Mekanism / CC:Tweaked at startup.
+
 ## Status
 
 - v1.0.0: 1.21.1 Fabric, all features above implemented and server-tested.
+- v1.1.0: PLC node extensions, weather sensor, wireless energy, auto farm,
+  energy cell — server-tested, 10/10 unit tests.
 - Next: NeoForge port for 1.21.1, then port to latest Minecraft (26.x).

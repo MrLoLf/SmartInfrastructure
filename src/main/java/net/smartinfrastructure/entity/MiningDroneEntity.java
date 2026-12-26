@@ -20,7 +20,7 @@ public class MiningDroneEntity extends Entity {
             Blocks.REDSTONE_ORE, Blocks.DEEPSLATE_REDSTONE_ORE,
             Blocks.LAPIS_ORE, Blocks.DEEPSLATE_LAPIS_ORE,
             Blocks.EMERALD_ORE, Blocks.DEEPSLATE_EMERALD_ORE);
-    private static final int SCAN_RADIUS = 16;
+    private static final int SCAN_RADIUS = net.smartinfrastructure.ModConfig.DRONE_SCAN_RADIUS;
 
     private BlockPos stationPos = BlockPos.ORIGIN;
     private BlockPos targetPos;

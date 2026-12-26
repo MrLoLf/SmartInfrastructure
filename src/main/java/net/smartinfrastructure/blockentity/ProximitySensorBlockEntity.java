@@ -20,7 +20,7 @@ public class ProximitySensorBlockEntity extends BlockEntity implements TickableB
     public void tick(World world, BlockPos pos, BlockState state) {
         if (world.isClient || !(world instanceof ServerWorld serverWorld)) return;
         if (++cooldown % 4 != 0) return;
-        int radius = 8;
+        int radius = net.smartinfrastructure.ModConfig.PROXIMITY_RADIUS;
         Box box = new Box(pos).expand(radius);
         long players = serverWorld.getPlayers().stream().filter(p -> box.contains(p.getPos())).count();
         int signal = (int) Math.min(15, players * 5);

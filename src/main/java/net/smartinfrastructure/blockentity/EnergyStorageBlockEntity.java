@@ -7,7 +7,7 @@ import net.minecraft.util.math.BlockPos;
 import net.smartinfrastructure.SmartInfrastructure;
 
 public class EnergyStorageBlockEntity extends BlockEntity {
-    public static final int CAPACITY = 100_000;
+    public static final int CAPACITY = net.smartinfrastructure.ModConfig.ENERGY_STORAGE_CAPACITY;
     private int energy;
 
     public EnergyStorageBlockEntity(BlockPos pos, BlockState state) {
@@ -20,6 +20,16 @@ public class EnergyStorageBlockEntity extends BlockEntity {
         int before = energy;
         energy = Math.min(CAPACITY, energy + amount);
         if (energy != before) markDirty();
+    }
+
+    /** Drains up to {@code amount} FE and returns the amount actually drained. */
+    public int drainEnergy(int amount) {
+        int drained = Math.min(amount, energy);
+        if (drained > 0) {
+            energy -= drained;
+            markDirty();
+        }
+        return drained;
     }
 
     @Override

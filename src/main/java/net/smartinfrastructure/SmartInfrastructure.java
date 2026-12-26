@@ -36,10 +36,16 @@ public class SmartInfrastructure implements ModInitializer {
     public static final Block ENERGY_STORAGE = registerBlock("energy_storage", new EnergyStorageBlock());
     public static final Block ENERGY_DISPLAY = registerBlock("energy_display", new EnergyDisplayBlock());
     public static final Block DRONE_STATION = registerBlock("drone_station", new DroneStationBlock());
+    public static final Block WEATHER_SENSOR = registerBlock("weather_sensor", new WeatherSensorBlock());
+    public static final Block WIRELESS_ENERGY_TRANSMITTER = registerBlock("wireless_energy_transmitter", new WirelessEnergyTransmitterBlock());
+    public static final Block WIRELESS_ENERGY_RECEIVER = registerBlock("wireless_energy_receiver", new WirelessEnergyReceiverBlock());
+    public static final Block AUTOFARM = registerBlock("auto_farm", new AutoFarmBlock());
 
     // Items
     public static final Item REMOTE_TABLET = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "remote_tablet"),
             new RemoteTabletItem(new Item.Settings()));
+    public static final Item ENERGY_CELL = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "energy_cell"),
+            new net.smartinfrastructure.item.EnergyCellItem(new Item.Settings()));
 
     // BlockEntities
     public static final BlockEntityType<WirelessTransmitterBlockEntity> WIRELESS_TRANSMITTER_BE =
@@ -58,6 +64,14 @@ public class SmartInfrastructure implements ModInitializer {
             registerBlockEntity("energy_storage", EnergyStorageBlockEntity::new, ENERGY_STORAGE);
     public static final BlockEntityType<DroneStationBlockEntity> DRONE_STATION_BE =
             registerBlockEntity("drone_station", DroneStationBlockEntity::new, DRONE_STATION);
+    public static final BlockEntityType<WeatherSensorBlockEntity> WEATHER_SENSOR_BE =
+            registerBlockEntity("weather_sensor", WeatherSensorBlockEntity::new, WEATHER_SENSOR);
+    public static final BlockEntityType<WirelessEnergyTransmitterBlockEntity> WIRELESS_ENERGY_TRANSMITTER_BE =
+            registerBlockEntity("wireless_energy_transmitter", WirelessEnergyTransmitterBlockEntity::new, WIRELESS_ENERGY_TRANSMITTER);
+    public static final BlockEntityType<WirelessEnergyReceiverBlockEntity> WIRELESS_ENERGY_RECEIVER_BE =
+            registerBlockEntity("wireless_energy_receiver", WirelessEnergyReceiverBlockEntity::new, WIRELESS_ENERGY_RECEIVER);
+    public static final BlockEntityType<AutoFarmBlockEntity> AUTOFARM_BE =
+            registerBlockEntity("auto_farm", AutoFarmBlockEntity::new, AUTOFARM);
 
     // Entities
     public static final EntityType<MiningDroneEntity> MINING_DRONE = net.minecraft.registry.Registry.register(Registries.ENTITY_TYPE,
@@ -82,7 +96,8 @@ public class SmartInfrastructure implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("SmartInfrastructure 1.0.0 initializing (1.21.1, node-based PLC, wireless redstone)");
+        LOGGER.info("SmartInfrastructure 1.1.0 initializing (1.21.1, node-based PLC, wireless redstone + energy)");
+        ModIntegration.check();
         Payloads.registerServer();
     }
 }

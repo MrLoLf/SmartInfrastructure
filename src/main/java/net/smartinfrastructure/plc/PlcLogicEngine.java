@@ -12,6 +12,9 @@ public final class PlcLogicEngine {
     private final Map<Integer, Integer> inputValues = new HashMap<>();
     private final Map<Integer, Integer> timerPhase = new HashMap<>();
     private final Map<Integer, int[]> counterState = new HashMap<>(); // [count, prevInput]
+    private final Map<Integer, java.util.ArrayDeque<Integer>> delayBuffers = new HashMap<>();
+    private final Map<Integer, Integer> pulsePrev = new HashMap<>();
+    private final java.util.Random random = new java.util.Random(1337L);
     private long tick;
 
     public PlcLogicEngine(PlcProgram program) {
@@ -22,6 +25,8 @@ public final class PlcLogicEngine {
         this.program = program;
         timerPhase.clear();
         counterState.clear();
+        delayBuffers.clear();
+        pulsePrev.clear();
     }
 
     public void setInput(int nodeId, int value) {
@@ -88,6 +93,22 @@ public final class PlcLogicEngine {
                     yield 15;
                 }
                 yield 0;
+            }
+            case COMPARATOR -> inputOf(computed, node, 0) > inputOf(computed, node, 1) ? 15 : 0;
+            case BUFFER -> inputOf(computed, node, 0);
+            case DELAY -> {
+                java.util.ArrayDeque<Integer> queue =
+                        delayBuffers.computeIfAbsent(node.id(), k -> new java.util.ArrayDeque<>());
+                queue.addLast(inputOf(computed, node, 0));
+                while (queue.size() > Math.max(1, node.param())) queue.removeFirst();
+                yield queue.peekFirst() == null ? 0 : queue.peekFirst();
+            }
+            case RANDOM -> random.nextInt(16);
+            case PULSE -> {
+                int in = inputOf(computed, node, 0) > 0 ? 1 : 0;
+                int prev = pulsePrev.getOrDefault(node.id(), 0);
+                pulsePrev.put(node.id(), in);
+                yield (in == 1 && prev == 0) ? 15 : 0;
             }
             case OUTPUT -> inputOf(computed, node, 0);
         };
