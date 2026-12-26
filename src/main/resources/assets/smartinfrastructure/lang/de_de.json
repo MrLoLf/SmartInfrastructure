@@ -28,5 +28,15 @@
   "block.smartinfrastructure.energy_barrier": "Energie-Barriere",
   "block.smartinfrastructure.mob_grinder": "Mob-Schleifer",
   "block.smartinfrastructure.day_night_switch": "Tag/Nacht-Schalter",
-  "block.smartinfrastructure.tnt_remote": "TNT-Fernz\u00fcnder"
+  "block.smartinfrastructure.tnt_remote": "TNT-Fernz\u00fcnder",
+  "block.smartinfrastructure.coal_reactor": "Kohle-Reaktor",
+  "block.smartinfrastructure.lava_reactor": "Lava-Reaktor",
+  "block.smartinfrastructure.wind_turbine": "Windturbine",
+  "block.smartinfrastructure.water_turbine": "Wasserturbine",
+  "block.smartinfrastructure.kinetic_wheel": "Kinetisches Rad",
+  "block.smartinfrastructure.mining_laser": "Mining-Laser",
+  "block.smartinfrastructure.ore_detector": "Erz-Detektor",
+  "block.smartinfrastructure.mining_drill": "Mining-Bohrer",
+  "item.smartinfrastructure.mining_drone_upgrade": "Mining-Drohnen-Upgrade",
+  "item.smartinfrastructure.explosive_mining_charge": "Explosive Mining Charge"
 }

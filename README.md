@@ -60,4 +60,8 @@ export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
 - v1.3.0: PLC NAND/NOR/XNOR/THRESHOLD, energy capacitor (1M FE), energy
   barrier, mob grinder, day/night switch, TNT remote — server-tested,
   14/14 unit tests.
+- v1.4.0: Energy sources — Coal Reactor (fuel from adjacent chests), Lava
+  Reactor, Wind Turbine (weather-dependent), Water Turbine, Kinetic Wheel;
+  Mining — Laser, Ore Detector, Drill (moves forward), drone upgrade item,
+  explosive mining charge. Server-tested.
 - Next: NeoForge port for 1.21.1, then port to latest Minecraft (26.x).

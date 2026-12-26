@@ -10,6 +10,7 @@ import java.util.UUID;
 
 public class DroneStationBlockEntity extends BlockEntity {
     private UUID droneUuid;
+    private boolean upgraded;
 
     public DroneStationBlockEntity(BlockPos pos, BlockState state) {
         super(SmartInfrastructure.DRONE_STATION_BE, pos, state);
@@ -17,11 +18,14 @@ public class DroneStationBlockEntity extends BlockEntity {
 
     public UUID droneUuid() { return droneUuid; }
     public void setDroneUuid(UUID uuid) { droneUuid = uuid; markDirty(); }
+    public boolean upgraded() { return upgraded; }
+    public void setUpgraded(boolean upgraded) { this.upgraded = upgraded; markDirty(); }
 
     @Override
     public void writeNbt(NbtCompound nbt, net.minecraft.registry.RegistryWrapper.WrapperLookup registryLookup) {
         super.writeNbt(nbt, registryLookup);
         if (droneUuid != null) nbt.putString("drone_uuid", droneUuid.toString());
+        nbt.putBoolean("upgraded", upgraded);
     }
 
     @Override
@@ -31,5 +35,6 @@ public class DroneStationBlockEntity extends BlockEntity {
             try { droneUuid = UUID.fromString(nbt.getString("drone_uuid")); }
             catch (IllegalArgumentException ignored) { }
         }
+        upgraded = nbt.getBoolean("upgraded");
     }
 }

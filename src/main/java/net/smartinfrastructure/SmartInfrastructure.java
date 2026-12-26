@@ -50,6 +50,14 @@ public class SmartInfrastructure implements ModInitializer {
     public static final Block MOB_GRINDER = registerBlock("mob_grinder", new MobGrinderBlock());
     public static final Block DAY_NIGHT_SWITCH = registerBlock("day_night_switch", new DayNightSwitchBlock());
     public static final Block TNT_REMOTE = registerBlock("tnt_remote", new TntRemoteBlock());
+    public static final Block COAL_REACTOR = registerBlock("coal_reactor", new CoalReactorBlock());
+    public static final Block LAVA_REACTOR = registerBlock("lava_reactor", new LavaReactorBlock());
+    public static final Block WIND_TURBINE = registerBlock("wind_turbine", new WindTurbineBlock());
+    public static final Block WATER_TURBINE = registerBlock("water_turbine", new WaterTurbineBlock());
+    public static final Block KINETIC_WHEEL = registerBlock("kinetic_wheel", new KineticWheelBlock());
+    public static final Block MINING_LASER = registerBlock("mining_laser", new MiningLaserBlock());
+    public static final Block ORE_DETECTOR = registerBlock("ore_detector", new OreDetectorBlock());
+    public static final Block MINING_DRILL = registerBlock("mining_drill", new MiningDrillBlock());
 
     // Items
     public static final Item REMOTE_TABLET = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "remote_tablet"),
@@ -60,6 +68,10 @@ public class SmartInfrastructure implements ModInitializer {
             new net.smartinfrastructure.item.WirelessRemoteItem(new Item.Settings()));
     public static final Item PLC_PROGRAMMER = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "plc_programmer"),
             new net.smartinfrastructure.item.PlcProgrammerItem(new Item.Settings()));
+    public static final Item MINING_DRONE_UPGRADE = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "mining_drone_upgrade"),
+            new net.smartinfrastructure.item.MiningDroneUpgradeItem(new Item.Settings()));
+    public static final Item EXPLOSIVE_MINING_CHARGE = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "explosive_mining_charge"),
+            new net.smartinfrastructure.item.ExplosiveMiningChargeItem(new Item.Settings()));
 
     // BlockEntities
     public static final BlockEntityType<WirelessTransmitterBlockEntity> WIRELESS_TRANSMITTER_BE =
@@ -102,6 +114,22 @@ public class SmartInfrastructure implements ModInitializer {
             registerBlockEntity("energy_barrier", EnergyBarrierBlockEntity::new, ENERGY_BARRIER);
     public static final BlockEntityType<MobGrinderBlockEntity> MOB_GRINDER_BE =
             registerBlockEntity("mob_grinder", MobGrinderBlockEntity::new, MOB_GRINDER);
+    public static final BlockEntityType<CoalReactorBlockEntity> COAL_REACTOR_BE =
+            registerBlockEntity("coal_reactor", CoalReactorBlockEntity::new, COAL_REACTOR);
+    public static final BlockEntityType<LavaReactorBlockEntity> LAVA_REACTOR_BE =
+            registerBlockEntity("lava_reactor", LavaReactorBlockEntity::new, LAVA_REACTOR);
+    public static final BlockEntityType<WindTurbineBlockEntity> WIND_TURBINE_BE =
+            registerBlockEntity("wind_turbine", WindTurbineBlockEntity::new, WIND_TURBINE);
+    public static final BlockEntityType<WaterTurbineBlockEntity> WATER_TURBINE_BE =
+            registerBlockEntity("water_turbine", WaterTurbineBlockEntity::new, WATER_TURBINE);
+    public static final BlockEntityType<KineticWheelBlockEntity> KINETIC_WHEEL_BE =
+            registerBlockEntity("kinetic_wheel", KineticWheelBlockEntity::new, KINETIC_WHEEL);
+    public static final BlockEntityType<MiningLaserBlockEntity> MINING_LASER_BE =
+            registerBlockEntity("mining_laser", MiningLaserBlockEntity::new, MINING_LASER);
+    public static final BlockEntityType<OreDetectorBlockEntity> ORE_DETECTOR_BE =
+            registerBlockEntity("ore_detector", OreDetectorBlockEntity::new, ORE_DETECTOR);
+    public static final BlockEntityType<MiningDrillBlockEntity> MINING_DRILL_BE =
+            registerBlockEntity("mining_drill", MiningDrillBlockEntity::new, MINING_DRILL);
 
     // Entities
     public static final EntityType<MiningDroneEntity> MINING_DRONE = net.minecraft.registry.Registry.register(Registries.ENTITY_TYPE,
@@ -134,7 +162,7 @@ public class SmartInfrastructure implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("SmartInfrastructure 1.3.0 initializing (1.21.1, node-based PLC, wireless redstone + energy)");
+        LOGGER.info("SmartInfrastructure 1.4.0 initializing (1.21.1, node-based PLC, wireless redstone + energy)");
         ModIntegration.check();
         Payloads.registerServer();
     }
