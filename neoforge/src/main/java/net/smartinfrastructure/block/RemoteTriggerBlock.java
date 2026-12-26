@@ -1,0 +1,60 @@
+package net.smartinfrastructure.block;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.smartinfrastructure.blockentity.RemoteTriggerBlockEntity;
+import net.smartinfrastructure.blockentity.TickableBlockEntity;
+
+public class RemoteTriggerBlock extends BaseEntityBlock {
+    public static final com.mojang.serialization.MapCodec<RemoteTriggerBlock> CODEC = simpleCodec(RemoteTriggerBlock::new);
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty SIGNAL =
+            net.minecraft.world.level.block.state.properties.IntegerProperty.create("signal", 0, 15);
+
+    public RemoteTriggerBlock() {
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+            .strength(3.5f, 5.5f).noCollission());
+    }
+
+    public RemoteTriggerBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+        super(properties);
+registerDefaultState(this.stateDefinition.any().setValue(SIGNAL, 0));
+    }
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends RemoteTriggerBlock> codec() { return CODEC; }
+
+    @Override
+    protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(SIGNAL);
+    }
+
+    @Override
+    public boolean isSignalSource(BlockState state) { return true; }
+
+    @Override
+    public int getDirectSignal(BlockState state, BlockGetter world, BlockPos pos, Direction direction) {
+        return state.getValue(SIGNAL);
+    }
+
+    @Override
+    public int getSignal(BlockState state, BlockGetter world, BlockPos pos, Direction direction) {
+        return state.getValue(SIGNAL);
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new RemoteTriggerBlockEntity(pos, state);
+    }
+
+    @Override
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return (w, pos, s, be) -> { if (be instanceof TickableBlockEntity t) t.tick(w, pos, s); };
+    }
+}
