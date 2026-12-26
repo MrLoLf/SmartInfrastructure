@@ -49,6 +49,17 @@ export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
 - **ModConfig** central tuning constants; **integration detection** for
   Create / AE2 / Mekanism / CC:Tweaked at startup.
 
+## Wiki
+
+Documentation, crafting recipes, screenshots and how-it-works guides live in
+[`wiki/`](wiki/Home.md) (Home, Blocks, Items, Crafting, How-It-Works,
+PLC-Guide, Upgrades). Screenshots are rendered from the mod's real textures
+via [`wiki/render_screenshots.py`](wiki/render_screenshots.py).
+
+## License
+
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Fabian Roscher.
+
 ## Status
 
 - v1.0.0: 1.21.1 Fabric, all features above implemented and server-tested.
