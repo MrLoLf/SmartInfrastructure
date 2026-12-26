@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "smartinfrastructure:block/smart_light"
+    },
+    "powered=true": {
+      "model": "smartinfrastructure:block/smart_light"
+    }
+  }
+}

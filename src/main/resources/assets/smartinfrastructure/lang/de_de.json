@@ -1,0 +1,15 @@
+{
+  "block.smartinfrastructure.wireless_transmitter": "Wireless Transmitter",
+  "block.smartinfrastructure.wireless_receiver": "Wireless Receiver",
+  "block.smartinfrastructure.plc_controller": "Plc Controller",
+  "block.smartinfrastructure.proximity_sensor": "Proximity Sensor",
+  "block.smartinfrastructure.light_sensor": "Light Sensor",
+  "block.smartinfrastructure.smart_light": "Smart Light",
+  "block.smartinfrastructure.smart_door": "Smart Door",
+  "block.smartinfrastructure.alarm": "Alarm",
+  "block.smartinfrastructure.solar_panel": "Solar Panel",
+  "block.smartinfrastructure.energy_storage": "Energy Storage",
+  "block.smartinfrastructure.energy_display": "Energy Display",
+  "block.smartinfrastructure.drone_station": "Drone Station",
+  "item.smartinfrastructure.remote_tablet": "Fernbedienung"
+}

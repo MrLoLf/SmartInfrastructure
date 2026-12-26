@@ -1,0 +1,34 @@
+package net.smartinfrastructure.block;
+
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.world.World;
+import net.smartinfrastructure.blockentity.EnergyStorageBlockEntity;
+import net.smartinfrastructure.network.Payloads;
+
+public class EnergyDisplayBlock extends Block {
+    public EnergyDisplayBlock() {
+        super(Settings.create().hardness(1.0f).resistance(3.0f).nonOpaque());
+    }
+
+    @Override
+    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, net.minecraft.util.hit.BlockHitResult hit) {
+        if (!world.isClient && player instanceof ServerPlayerEntity serverPlayer) {
+            int energy = 0;
+            for (Direction dir : Direction.values()) {
+                if (world.getBlockEntity(pos.offset(dir)) instanceof EnergyStorageBlockEntity storage) {
+                    energy = storage.energy();
+                    break;
+                }
+            }
+            ServerPlayNetworking.send(serverPlayer, new Payloads.OpenEnergyGuiPayload(energy, EnergyStorageBlockEntity.CAPACITY));
+        }
+        return ActionResult.SUCCESS;
+    }
+}

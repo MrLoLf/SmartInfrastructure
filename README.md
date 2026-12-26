@@ -1,0 +1,44 @@
+# SmartInfrastructure
+
+Wireless Redstone 2.0, node-based PLC editor, sensors, smart home, mining drones
+and an energy-grid SCADA dashboard for **Minecraft 1.21.1** (Fabric).
+
+Target: beat **OpenComputers** (53.4M CurseForge downloads).
+
+## Features
+
+- **Wireless Redstone 2.0** — Wireless Transmitter / Receiver, channels 0–15,
+  analog signal strength. Right-click to cycle the channel.
+- **PLC Controller** — node-based visual editor (INPUT_REDSTONE, CONSTANT,
+  AND/OR/NOT/XOR, TIMER, COUNTER, OUTPUT). Programs are saved in the block
+  entity and drive redstone output. Logic engine is Minecraft-independent and
+  unit-tested.
+- **Sensors** — Proximity Sensor (players within 8 blocks) and Light Sensor
+  (block light level), both output analog redstone signals.
+- **Smart Home** — Smart Light (light emission toggle), Smart Door (collision
+  toggle), Alarm (sound). Remote Tablet item toggles nearby devices / opens
+  a device list GUI.
+- **Drones** — Drone Station spawns a mining drone that scans for ores
+  (radius 16), mines them and returns to the station.
+- **Energy Grid / SCADA** — Solar Panel feeds adjacent Energy Storage
+  (100k FE). Energy Display shows stored energy in a dashboard GUI.
+- Integrations are planned (Create / AE2 / Mekanism / CC:Tweaked / KubeJS);
+  the mod is fully standalone.
+
+## Install
+
+1. Install Minecraft 1.21.1 + Fabric Loader 0.16.14 + Fabric API 0.116.19.
+2. Drop `smart-infrastructure-1.0.0.jar` into `mods/`.
+
+## Build / Test
+
+```sh
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+./gradlew build   # compiles, runs 6 PLC unit tests, produces build/libs/*.jar
+./gradlew runServer  # headless runtime test
+```
+
+## Status
+
+- v1.0.0: 1.21.1 Fabric, all features above implemented and server-tested.
+- Next: NeoForge port for 1.21.1, then port to latest Minecraft (26.x).

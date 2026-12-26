@@ -1,0 +1,71 @@
+package net.smartinfrastructure.plc;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class PlcLogicEngineTest {
+
+    private PlcLogicEngine engineWith(PlcNode... nodes) {
+        PlcProgram p = new PlcProgram();
+        for (PlcNode n : nodes) p.add(n);
+        return new PlcLogicEngine(p);
+    }
+
+    @Test
+    void constantAndOutput() {
+        var e = engineWith(PlcNode.of(1, PlcNodeType.CONSTANT, 7), PlcNode.of(2, PlcNodeType.OUTPUT, 0, 1));
+        assertEquals(7, e.evaluate());
+    }
+
+    @Test
+    void andIsMinOrIsMax() {
+        var e = engineWith(
+            PlcNode.of(1, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(2, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(3, PlcNodeType.AND, 0, 1, 2),
+            PlcNode.of(4, PlcNodeType.OR, 0, 1, 2),
+            PlcNode.of(5, PlcNodeType.OUTPUT, 0, 3),
+            PlcNode.of(6, PlcNodeType.OUTPUT, 0, 4));
+        e.setInput(1, 10); e.setInput(2, 4);
+        // evaluate returns max of outputs (AND=4, OR=10) -> 10
+        assertEquals(10, e.evaluate());
+    }
+
+    @Test
+    void notAndXor() {
+        var e = engineWith(
+            PlcNode.of(1, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(2, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(3, PlcNodeType.NOT, 0, 1),
+            PlcNode.of(4, PlcNodeType.XOR, 0, 1, 2),
+            PlcNode.of(5, PlcNodeType.OUTPUT, 0, 3));
+        e.setInput(1, 5); e.setInput(2, 0);
+        assertEquals(10, e.evaluate()); // NOT(5)=10, XOR suppressed (only output 5 used, max=10)
+    }
+
+    @Test
+    void timerPulsesOncePerPeriod() {
+        var e = engineWith(PlcNode.of(1, PlcNodeType.TIMER, 3), PlcNode.of(2, PlcNodeType.OUTPUT, 0, 1));
+        assertEquals(15, e.evaluate());
+        assertEquals(0, e.evaluate());
+        assertEquals(0, e.evaluate());
+        assertEquals(15, e.evaluate());
+    }
+
+    @Test
+    void counterFiresAtThresholdAndResets() {
+        var e = engineWith(PlcNode.of(1, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(2, PlcNodeType.COUNTER, 2, 1),
+            PlcNode.of(3, PlcNodeType.OUTPUT, 0, 2));
+        e.setInput(1, 15); assertEquals(0, e.evaluate());
+        e.setInput(1, 0);  assertEquals(0, e.evaluate());
+        e.setInput(1, 15); assertEquals(15, e.evaluate());
+        e.setInput(1, 0);  assertEquals(0, e.evaluate());
+    }
+
+    @Test
+    void unconnectedAndUnknownInputIsZero() {
+        var e = engineWith(PlcNode.of(1, PlcNodeType.AND, 0, -1, 99), PlcNode.of(2, PlcNodeType.OUTPUT, 0, 1));
+        assertEquals(0, e.evaluate());
+    }
+}
