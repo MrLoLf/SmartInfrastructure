@@ -17,6 +17,10 @@ public enum PlcNodeType {
     ADD,
     SUBTRACT,
     SR_LATCH,
+    NAND,
+    NOR,
+    XNOR,
+    THRESHOLD,
     OUTPUT;
 
     public int defaultParam() {
@@ -33,7 +37,9 @@ public enum PlcNodeType {
         return switch (this) {
             case INPUT_REDSTONE, CONSTANT, TIMER, RANDOM -> 0;
             case NOT, DELAY, BUFFER, PULSE -> 1;
-            default -> 2; // AND, OR, XOR, COUNTER (COUNTER uses input 0), COMPARATOR, ADD, SUBTRACT, SR_LATCH, OUTPUT
+            case NAND, NOR, XNOR, COMPARATOR, ADD, SUBTRACT, SR_LATCH -> 2;
+            case THRESHOLD -> 1;
+            default -> 2; // AND, OR, XOR, COUNTER (COUNTER uses input 0), OUTPUT
         };
     }
 }

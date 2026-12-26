@@ -142,6 +142,29 @@ class PlcLogicEngineTest {
     }
 
     @Test
+    void nandNorXnorBooleanLogic() {
+        var e = engineWith(
+            PlcNode.of(1, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(2, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(3, PlcNodeType.NAND, 0, 1, 2),
+            PlcNode.of(4, PlcNodeType.OUTPUT, 0, 3));
+        e.setInput(1, 15); e.setInput(2, 15);
+        assertEquals(0, e.evaluate()); // NAND(1,1)=0
+        e.setInput(2, 0);
+        assertEquals(15, e.evaluate()); // NAND(1,0)=1
+    }
+
+    @Test
+    void thresholdComparesAgainstParam() {
+        var e = engineWith(PlcNode.of(1, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(2, PlcNodeType.THRESHOLD, 10, 1),
+            PlcNode.of(3, PlcNodeType.OUTPUT, 0, 2));
+        e.setInput(1, 9); assertEquals(0, e.evaluate());
+        e.setInput(1, 10); assertEquals(15, e.evaluate());
+        e.setInput(1, 15); assertEquals(15, e.evaluate());
+    }
+
+    @Test
     void unconnectedAndUnknownInputIsZero() {
         var e = engineWith(PlcNode.of(1, PlcNodeType.AND, 0, -1, 99), PlcNode.of(2, PlcNodeType.OUTPUT, 0, 1));
         assertEquals(0, e.evaluate());

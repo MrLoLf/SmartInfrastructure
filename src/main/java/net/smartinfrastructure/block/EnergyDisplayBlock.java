@@ -21,13 +21,15 @@ public class EnergyDisplayBlock extends Block {
     public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, net.minecraft.util.hit.BlockHitResult hit) {
         if (!world.isClient && player instanceof ServerPlayerEntity serverPlayer) {
             int energy = 0;
+            int capacity = EnergyStorageBlockEntity.CAPACITY;
             for (Direction dir : Direction.values()) {
                 if (world.getBlockEntity(pos.offset(dir)) instanceof EnergyStorageBlockEntity storage) {
                     energy = storage.energy();
+                    capacity = storage.capacity();
                     break;
                 }
             }
-            ServerPlayNetworking.send(serverPlayer, new Payloads.OpenEnergyGuiPayload(energy, EnergyStorageBlockEntity.CAPACITY));
+            ServerPlayNetworking.send(serverPlayer, new Payloads.OpenEnergyGuiPayload(energy, capacity));
         }
         return ActionResult.SUCCESS;
     }

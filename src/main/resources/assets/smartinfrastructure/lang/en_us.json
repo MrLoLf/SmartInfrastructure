@@ -23,5 +23,10 @@
   "block.smartinfrastructure.remote_trigger": "Remote Trigger",
   "block.smartinfrastructure.combat_drone_station": "Combat Drone Station",
   "item.smartinfrastructure.wireless_remote": "Wireless Remote",
-  "item.smartinfrastructure.plc_programmer": "PLC Programmer"
+  "item.smartinfrastructure.plc_programmer": "PLC Programmer",
+  "block.smartinfrastructure.energy_capacitor": "Energy Capacitor",
+  "block.smartinfrastructure.energy_barrier": "Energy Barrier",
+  "block.smartinfrastructure.mob_grinder": "Mob Grinder",
+  "block.smartinfrastructure.day_night_switch": "Day/Night Switch",
+  "block.smartinfrastructure.tnt_remote": "TNT Remote"
 }

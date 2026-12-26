@@ -112,6 +112,10 @@ public final class PlcLogicEngine {
                 pulsePrev.put(node.id(), in);
                 yield (in == 1 && prev == 0) ? 15 : 0;
             }
+            case NAND -> (inputOf(computed, node, 0) > 0 && inputOf(computed, node, 1) > 0) ? 0 : 15;
+            case NOR -> (inputOf(computed, node, 0) > 0 || inputOf(computed, node, 1) > 0) ? 0 : 15;
+            case XNOR -> ((inputOf(computed, node, 0) > 0) == (inputOf(computed, node, 1) > 0)) ? 15 : 0;
+            case THRESHOLD -> inputOf(computed, node, 0) >= node.param() ? 15 : 0;
             case ADD -> clamp(inputOf(computed, node, 0) + inputOf(computed, node, 1));
             case SUBTRACT -> clamp(inputOf(computed, node, 0) - inputOf(computed, node, 1));
             case SR_LATCH -> {

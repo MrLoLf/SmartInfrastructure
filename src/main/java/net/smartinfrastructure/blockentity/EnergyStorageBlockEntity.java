@@ -14,11 +14,18 @@ public class EnergyStorageBlockEntity extends BlockEntity {
         super(SmartInfrastructure.ENERGY_STORAGE_BE, pos, state);
     }
 
+    protected EnergyStorageBlockEntity(net.minecraft.block.entity.BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
     public int energy() { return energy; }
+
+    /** Storage capacity; subclasses (e.g. Energy Capacitor) override this. */
+    public int capacity() { return CAPACITY; }
 
     public void addEnergy(int amount) {
         int before = energy;
-        energy = Math.min(CAPACITY, energy + amount);
+        energy = Math.min(capacity(), energy + amount);
         if (energy != before) markDirty();
     }
 

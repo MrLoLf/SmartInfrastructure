@@ -57,4 +57,7 @@ export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
 - v1.2.0: PLC ADD/SUBTRACT/SR_LATCH, item sensor, signal amplifier, fusion
   reactor, remote trigger, combat drone, wireless remote, PLC programmer —
   server-tested, 12/12 unit tests.
+- v1.3.0: PLC NAND/NOR/XNOR/THRESHOLD, energy capacitor (1M FE), energy
+  barrier, mob grinder, day/night switch, TNT remote — server-tested,
+  14/14 unit tests.
 - Next: NeoForge port for 1.21.1, then port to latest Minecraft (26.x).

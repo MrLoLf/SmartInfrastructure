@@ -45,6 +45,11 @@ public class SmartInfrastructure implements ModInitializer {
     public static final Block FUSION_REACTOR = registerBlock("fusion_reactor", new FusionReactorBlock());
     public static final Block REMOTE_TRIGGER = registerBlock("remote_trigger", new RemoteTriggerBlock());
     public static final Block COMBAT_DRONE_STATION = registerBlock("combat_drone_station", new CombatDroneStationBlock());
+    public static final Block ENERGY_CAPACITOR = registerBlock("energy_capacitor", new EnergyCapacitorBlock());
+    public static final Block ENERGY_BARRIER = registerBlock("energy_barrier", new EnergyBarrierBlock());
+    public static final Block MOB_GRINDER = registerBlock("mob_grinder", new MobGrinderBlock());
+    public static final Block DAY_NIGHT_SWITCH = registerBlock("day_night_switch", new DayNightSwitchBlock());
+    public static final Block TNT_REMOTE = registerBlock("tnt_remote", new TntRemoteBlock());
 
     // Items
     public static final Item REMOTE_TABLET = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "remote_tablet"),
@@ -91,6 +96,12 @@ public class SmartInfrastructure implements ModInitializer {
             registerBlockEntity("remote_trigger", RemoteTriggerBlockEntity::new, REMOTE_TRIGGER);
     public static final BlockEntityType<CombatDroneStationBlockEntity> COMBAT_DRONE_STATION_BE =
             registerBlockEntity("combat_drone_station", CombatDroneStationBlockEntity::new, COMBAT_DRONE_STATION);
+    public static final BlockEntityType<EnergyCapacitorBlockEntity> ENERGY_CAPACITOR_BE =
+            registerBlockEntity("energy_capacitor", EnergyCapacitorBlockEntity::new, ENERGY_CAPACITOR);
+    public static final BlockEntityType<EnergyBarrierBlockEntity> ENERGY_BARRIER_BE =
+            registerBlockEntity("energy_barrier", EnergyBarrierBlockEntity::new, ENERGY_BARRIER);
+    public static final BlockEntityType<MobGrinderBlockEntity> MOB_GRINDER_BE =
+            registerBlockEntity("mob_grinder", MobGrinderBlockEntity::new, MOB_GRINDER);
 
     // Entities
     public static final EntityType<MiningDroneEntity> MINING_DRONE = net.minecraft.registry.Registry.register(Registries.ENTITY_TYPE,
@@ -123,7 +134,7 @@ public class SmartInfrastructure implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("SmartInfrastructure 1.2.0 initializing (1.21.1, node-based PLC, wireless redstone + energy)");
+        LOGGER.info("SmartInfrastructure 1.3.0 initializing (1.21.1, node-based PLC, wireless redstone + energy)");
         ModIntegration.check();
         Payloads.registerServer();
     }

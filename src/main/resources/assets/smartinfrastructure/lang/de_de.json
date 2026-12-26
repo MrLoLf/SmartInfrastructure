@@ -23,5 +23,10 @@
   "block.smartinfrastructure.remote_trigger": "Fern-Ausl\u00f6ser",
   "block.smartinfrastructure.combat_drone_station": "Kampf-Drohnen-Station",
   "item.smartinfrastructure.wireless_remote": "Wireless-Fernbedienung",
-  "item.smartinfrastructure.plc_programmer": "PLC-Programmierer"
+  "item.smartinfrastructure.plc_programmer": "PLC-Programmierer",
+  "block.smartinfrastructure.energy_capacitor": "Energie-Kondensator",
+  "block.smartinfrastructure.energy_barrier": "Energie-Barriere",
+  "block.smartinfrastructure.mob_grinder": "Mob-Schleifer",
+  "block.smartinfrastructure.day_night_switch": "Tag/Nacht-Schalter",
+  "block.smartinfrastructure.tnt_remote": "TNT-Fernz\u00fcnder"
 }
