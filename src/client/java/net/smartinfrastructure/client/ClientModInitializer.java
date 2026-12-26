@@ -25,6 +25,7 @@ public class ClientModInitializer implements ClientModInitializer {
         PayloadTypeRegistry.playC2S().register(new CustomPayload.Type<>(Payloads.OpenEnergyGuiPayload.ID, Payloads.OpenEnergyGuiPayload.CODEC), Payloads.OpenEnergyGuiPayload.CODEC);
 
         EntityRendererRegistry.register(SmartInfrastructure.MINING_DRONE, DroneEntityRenderer::new);
+        EntityRendererRegistry.register(SmartInfrastructure.COMBAT_DRONE, net.smartinfrastructure.entity.CombatDroneEntityRenderer::new);
 
         ClientPlayNetworking.registerGlobalReceiver(new CustomPayload.Type<>(Payloads.OpenPlcGuiPayload.ID, Payloads.OpenPlcGuiPayload.CODEC),
                 (payload, context) -> context.client().execute(

@@ -40,12 +40,21 @@ public class SmartInfrastructure implements ModInitializer {
     public static final Block WIRELESS_ENERGY_TRANSMITTER = registerBlock("wireless_energy_transmitter", new WirelessEnergyTransmitterBlock());
     public static final Block WIRELESS_ENERGY_RECEIVER = registerBlock("wireless_energy_receiver", new WirelessEnergyReceiverBlock());
     public static final Block AUTOFARM = registerBlock("auto_farm", new AutoFarmBlock());
+    public static final Block ITEM_SENSOR = registerBlock("item_sensor", new ItemSensorBlock());
+    public static final Block SIGNAL_AMPLIFIER = registerBlock("signal_amplifier", new SignalAmplifierBlock());
+    public static final Block FUSION_REACTOR = registerBlock("fusion_reactor", new FusionReactorBlock());
+    public static final Block REMOTE_TRIGGER = registerBlock("remote_trigger", new RemoteTriggerBlock());
+    public static final Block COMBAT_DRONE_STATION = registerBlock("combat_drone_station", new CombatDroneStationBlock());
 
     // Items
     public static final Item REMOTE_TABLET = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "remote_tablet"),
             new RemoteTabletItem(new Item.Settings()));
     public static final Item ENERGY_CELL = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "energy_cell"),
             new net.smartinfrastructure.item.EnergyCellItem(new Item.Settings()));
+    public static final Item WIRELESS_REMOTE = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "wireless_remote"),
+            new net.smartinfrastructure.item.WirelessRemoteItem(new Item.Settings()));
+    public static final Item PLC_PROGRAMMER = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "plc_programmer"),
+            new net.smartinfrastructure.item.PlcProgrammerItem(new Item.Settings()));
 
     // BlockEntities
     public static final BlockEntityType<WirelessTransmitterBlockEntity> WIRELESS_TRANSMITTER_BE =
@@ -72,11 +81,29 @@ public class SmartInfrastructure implements ModInitializer {
             registerBlockEntity("wireless_energy_receiver", WirelessEnergyReceiverBlockEntity::new, WIRELESS_ENERGY_RECEIVER);
     public static final BlockEntityType<AutoFarmBlockEntity> AUTOFARM_BE =
             registerBlockEntity("auto_farm", AutoFarmBlockEntity::new, AUTOFARM);
+    public static final BlockEntityType<ItemSensorBlockEntity> ITEM_SENSOR_BE =
+            registerBlockEntity("item_sensor", ItemSensorBlockEntity::new, ITEM_SENSOR);
+    public static final BlockEntityType<SignalAmplifierBlockEntity> SIGNAL_AMPLIFIER_BE =
+            registerBlockEntity("signal_amplifier", SignalAmplifierBlockEntity::new, SIGNAL_AMPLIFIER);
+    public static final BlockEntityType<FusionReactorBlockEntity> FUSION_REACTOR_BE =
+            registerBlockEntity("fusion_reactor", FusionReactorBlockEntity::new, FUSION_REACTOR);
+    public static final BlockEntityType<RemoteTriggerBlockEntity> REMOTE_TRIGGER_BE =
+            registerBlockEntity("remote_trigger", RemoteTriggerBlockEntity::new, REMOTE_TRIGGER);
+    public static final BlockEntityType<CombatDroneStationBlockEntity> COMBAT_DRONE_STATION_BE =
+            registerBlockEntity("combat_drone_station", CombatDroneStationBlockEntity::new, COMBAT_DRONE_STATION);
 
     // Entities
     public static final EntityType<MiningDroneEntity> MINING_DRONE = net.minecraft.registry.Registry.register(Registries.ENTITY_TYPE,
             Identifier.of(MOD_ID, "mining_drone"),
             EntityType.Builder.<MiningDroneEntity>create(MiningDroneEntity::create, net.minecraft.entity.SpawnGroup.MISC)
+                    .maxTrackingRange(64)
+                    .eyeHeight(0.4f)
+                    .dimensions(0.6f, 0.6f)
+                    .build());
+
+    public static final EntityType<net.smartinfrastructure.entity.CombatDroneEntity> COMBAT_DRONE = net.minecraft.registry.Registry.register(Registries.ENTITY_TYPE,
+            Identifier.of(MOD_ID, "combat_drone"),
+            EntityType.Builder.<net.smartinfrastructure.entity.CombatDroneEntity>create(net.smartinfrastructure.entity.CombatDroneEntity::create, net.minecraft.entity.SpawnGroup.MISC)
                     .maxTrackingRange(64)
                     .eyeHeight(0.4f)
                     .dimensions(0.6f, 0.6f)
@@ -96,7 +123,7 @@ public class SmartInfrastructure implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("SmartInfrastructure 1.1.0 initializing (1.21.1, node-based PLC, wireless redstone + energy)");
+        LOGGER.info("SmartInfrastructure 1.2.0 initializing (1.21.1, node-based PLC, wireless redstone + energy)");
         ModIntegration.check();
         Payloads.registerServer();
     }

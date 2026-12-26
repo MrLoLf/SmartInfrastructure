@@ -16,5 +16,12 @@
   "block.smartinfrastructure.wireless_energy_transmitter": "Wireless-Energie-Sender",
   "block.smartinfrastructure.wireless_energy_receiver": "Wireless-Energie-Empf\u00e4nger",
   "block.smartinfrastructure.auto_farm": "Auto-Farm",
-  "item.smartinfrastructure.energy_cell": "Energiezelle"
+  "item.smartinfrastructure.energy_cell": "Energiezelle",
+  "block.smartinfrastructure.item_sensor": "Item-Sensor",
+  "block.smartinfrastructure.signal_amplifier": "Signal-Verst\u00e4rker",
+  "block.smartinfrastructure.fusion_reactor": "Fusionsreaktor",
+  "block.smartinfrastructure.remote_trigger": "Fern-Ausl\u00f6ser",
+  "block.smartinfrastructure.combat_drone_station": "Kampf-Drohnen-Station",
+  "item.smartinfrastructure.wireless_remote": "Wireless-Fernbedienung",
+  "item.smartinfrastructure.plc_programmer": "PLC-Programmierer"
 }

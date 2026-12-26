@@ -14,6 +14,7 @@ public final class PlcLogicEngine {
     private final Map<Integer, int[]> counterState = new HashMap<>(); // [count, prevInput]
     private final Map<Integer, java.util.ArrayDeque<Integer>> delayBuffers = new HashMap<>();
     private final Map<Integer, Integer> pulsePrev = new HashMap<>();
+    private final Map<Integer, Integer> latchState = new HashMap<>();
     private final java.util.Random random = new java.util.Random(1337L);
     private long tick;
 
@@ -27,6 +28,7 @@ public final class PlcLogicEngine {
         counterState.clear();
         delayBuffers.clear();
         pulsePrev.clear();
+        latchState.clear();
     }
 
     public void setInput(int nodeId, int value) {
@@ -109,6 +111,14 @@ public final class PlcLogicEngine {
                 int prev = pulsePrev.getOrDefault(node.id(), 0);
                 pulsePrev.put(node.id(), in);
                 yield (in == 1 && prev == 0) ? 15 : 0;
+            }
+            case ADD -> clamp(inputOf(computed, node, 0) + inputOf(computed, node, 1));
+            case SUBTRACT -> clamp(inputOf(computed, node, 0) - inputOf(computed, node, 1));
+            case SR_LATCH -> {
+                // input 0 = set, input 1 = reset; reset has priority.
+                if (inputOf(computed, node, 1) > 0) latchState.put(node.id(), 0);
+                else if (inputOf(computed, node, 0) > 0) latchState.put(node.id(), 1);
+                yield latchState.getOrDefault(node.id(), 0) == 1 ? 15 : 0;
             }
             case OUTPUT -> inputOf(computed, node, 0);
         };

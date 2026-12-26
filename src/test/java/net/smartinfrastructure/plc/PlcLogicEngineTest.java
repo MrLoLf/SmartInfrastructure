@@ -111,6 +111,37 @@ class PlcLogicEngineTest {
     }
 
     @Test
+    void addAndSubtractClampTo15() {
+        var e = engineWith(
+            PlcNode.of(1, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(2, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(3, PlcNodeType.ADD, 0, 1, 2),
+            PlcNode.of(4, PlcNodeType.SUBTRACT, 0, 1, 2),
+            PlcNode.of(5, PlcNodeType.OUTPUT, 0, 3),
+            PlcNode.of(6, PlcNodeType.OUTPUT, 0, 4));
+        e.setInput(1, 10); e.setInput(2, 8);
+        // ADD=18->15, SUBTRACT=2 -> max output 15
+        assertEquals(15, e.evaluate());
+        e.setInput(1, 3);
+        // ADD=11, SUBTRACT=clamp(-5)=0 -> max 11
+        assertEquals(11, e.evaluate());
+    }
+
+    @Test
+    void srLatchSetResetWithResetPriority() {
+        var e = engineWith(
+            PlcNode.of(1, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(2, PlcNodeType.INPUT_REDSTONE, 0),
+            PlcNode.of(3, PlcNodeType.SR_LATCH, 0, 1, 2),
+            PlcNode.of(4, PlcNodeType.OUTPUT, 0, 3));
+        e.setInput(1, 0); e.setInput(2, 0); assertEquals(0, e.evaluate());
+        e.setInput(1, 15); assertEquals(15, e.evaluate()); // set
+        e.setInput(1, 0); assertEquals(15, e.evaluate()); // holds
+        e.setInput(2, 15); assertEquals(0, e.evaluate()); // reset
+        e.setInput(1, 15); assertEquals(0, e.evaluate()); // reset priority over set
+    }
+
+    @Test
     void unconnectedAndUnknownInputIsZero() {
         var e = engineWith(PlcNode.of(1, PlcNodeType.AND, 0, -1, 99), PlcNode.of(2, PlcNodeType.OUTPUT, 0, 1));
         assertEquals(0, e.evaluate());

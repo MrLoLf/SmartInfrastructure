@@ -54,4 +54,7 @@ export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
 - v1.0.0: 1.21.1 Fabric, all features above implemented and server-tested.
 - v1.1.0: PLC node extensions, weather sensor, wireless energy, auto farm,
   energy cell — server-tested, 10/10 unit tests.
+- v1.2.0: PLC ADD/SUBTRACT/SR_LATCH, item sensor, signal amplifier, fusion
+  reactor, remote trigger, combat drone, wireless remote, PLC programmer —
+  server-tested, 12/12 unit tests.
 - Next: NeoForge port for 1.21.1, then port to latest Minecraft (26.x).

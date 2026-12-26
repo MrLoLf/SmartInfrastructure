@@ -1,0 +1,76 @@
+package net.smartinfrastructure.entity;
+
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.mob.Monster;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.util.TypeFilter;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.World;
+
+import java.util.List;
+
+/** Hostile-hunting drone: flies to nearest Monster within radius 16 and damages it. */
+public class CombatDroneEntity extends Entity {
+    private static final int ATTACK_RADIUS = 16;
+    private BlockPos stationPos = BlockPos.ORIGIN;
+    private LivingEntity target;
+    private int attackCooldown;
+
+    public CombatDroneEntity(EntityType<?> type, World world) {
+        super(type, world);
+        this.noClip = true;
+    }
+
+    public static CombatDroneEntity create(EntityType<CombatDroneEntity> type, World world) {
+        return new CombatDroneEntity(type, world);
+    }
+
+    public void setStationPos(BlockPos pos) { stationPos = pos; }
+
+    @Override
+    public void initDataTracker(net.minecraft.entity.data.DataTracker.Builder builder) {
+    }
+
+    @Override
+    public void writeCustomDataToNbt(NbtCompound nbt) {
+        nbt.putLong("station_pos", stationPos.asLong());
+    }
+
+    @Override
+    public void readCustomDataFromNbt(NbtCompound nbt) {
+        if (nbt.contains("station_pos")) stationPos = BlockPos.fromLong(nbt.getLong("station_pos"));
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (getWorld().isClient) return;
+        if (!getWorld().getBlockState(stationPos).isOf(net.smartinfrastructure.SmartInfrastructure.COMBAT_DRONE_STATION)) {
+            discard();
+            return;
+        }
+        if (target != null && (!target.isAlive() || getPos().distanceTo(target.getPos()) > ATTACK_RADIUS)) {
+            target = null;
+        }
+        if (target == null) {
+            Box box = new Box(getBlockPos()).expand(ATTACK_RADIUS);
+            List<LivingEntity> candidates = getWorld().getEntitiesByType(
+                    TypeFilter.instanceOf(LivingEntity.class), box, e -> e instanceof Monster && e.isAlive());
+            if (!candidates.isEmpty()) {
+                target = candidates.stream().min(java.util.Comparator.comparingDouble(e -> getPos().distanceTo(e.getPos()))).orElse(null);
+            }
+        }
+        Vec3d dest = target != null
+                ? target.getPos().add(new Vec3d(0, 1.2, 0))
+                : new Vec3d(stationPos.getX() + 0.5, stationPos.getY() + 1.5, stationPos.getZ() + 0.5);
+        Vec3d to = dest.subtract(getPos()).normalize().multiply(0.4);
+        setVelocity(to.x, to.y, to.z);
+        if (target != null && getPos().distanceTo(target.getPos()) < 2.2 && ++attackCooldown % 10 == 0) {
+            target.damage(getWorld().getDamageSources().generic(), 4.0f);
+        }
+    }
+}
