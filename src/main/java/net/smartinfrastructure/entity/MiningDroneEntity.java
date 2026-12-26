@@ -58,7 +58,7 @@ public class MiningDroneEntity extends Entity {
         Vec3d dest = targetPos != null
                 ? new Vec3d(targetPos.getX() + 0.5, targetPos.getY() + 1.5, targetPos.getZ() + 0.5)
                 : new Vec3d(stationPos.getX() + 0.5, stationPos.getY() + 1.5, stationPos.getZ() + 0.5);
-        Vec3d to = dest.subtract(getPos()).normalize().multiply(isUpgraded() ? 0.55 : 0.35);
+        Vec3d to = dest.subtract(getPos()).normalize().multiply(0.35 * net.smartinfrastructure.UpgradeTiers.speedMultiplier(upgradeTier()));
         setVelocity(to.x, to.y, to.z);
         if (targetPos != null && getPos().distanceTo(dest) < 1.2) {
             getWorld().breakBlock(targetPos, true);
@@ -66,12 +66,16 @@ public class MiningDroneEntity extends Entity {
         }
     }
 
+    private int upgradeTier() {
+        return getWorld().getBlockEntity(stationPos) instanceof net.smartinfrastructure.blockentity.DroneStationBlockEntity be ? be.upgradeTier() : 0;
+    }
+
     private boolean isUpgraded() {
         return getWorld().getBlockEntity(stationPos) instanceof net.smartinfrastructure.blockentity.DroneStationBlockEntity be && be.upgraded();
     }
 
     private int scanRadius() {
-        return isUpgraded() ? net.smartinfrastructure.ModConfig.DRONE_SCAN_RADIUS + 8 : net.smartinfrastructure.ModConfig.DRONE_SCAN_RADIUS;
+        return (int) (net.smartinfrastructure.ModConfig.DRONE_SCAN_RADIUS * net.smartinfrastructure.UpgradeTiers.rangeMultiplier(upgradeTier()));
     }
 
     private BlockPos findOre() {

@@ -6,7 +6,8 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.math.BlockPos;
 import net.smartinfrastructure.SmartInfrastructure;
 
-public class EnergyStorageBlockEntity extends BlockEntity {
+public class EnergyStorageBlockEntity extends BlockEntity implements Upgradeable {
+    protected int upgradeTier;
     public static final int CAPACITY = net.smartinfrastructure.ModConfig.ENERGY_STORAGE_CAPACITY;
     private int energy;
 
@@ -43,11 +44,15 @@ public class EnergyStorageBlockEntity extends BlockEntity {
     public void writeNbt(NbtCompound nbt, net.minecraft.registry.RegistryWrapper.WrapperLookup registryLookup) {
         super.writeNbt(nbt, registryLookup);
         nbt.putInt("energy", energy);
+        nbt.putInt("upgrade_tier", upgradeTier);
     }
 
     @Override
     public void readNbt(NbtCompound nbt, net.minecraft.registry.RegistryWrapper.WrapperLookup registryLookup) {
         super.readNbt(nbt, registryLookup);
         energy = nbt.getInt("energy");
+        upgradeTier = net.smartinfrastructure.UpgradeTiers.clamp(nbt.getInt("upgrade_tier"));
     }
+    @Override public int upgradeTier() { return upgradeTier; }
+    @Override public void setUpgradeTier(int tier) { upgradeTier = net.smartinfrastructure.UpgradeTiers.clamp(tier); markDirty(); }
 }

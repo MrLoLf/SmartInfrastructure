@@ -10,10 +10,11 @@ import net.minecraft.world.World;
 import net.smartinfrastructure.SmartInfrastructure;
 
 /** Burns coal/charcoal from adjacent chests: one coal = 2400 ticks of 10 FE/t. */
-public class CoalReactorBlockEntity extends BlockEntity implements TickableBlockEntity {
+public class CoalReactorBlockEntity extends BlockEntity implements TickableBlockEntity, Upgradeable {
     public static final int FUEL_PER_COAL = 2400;
     public static final int GENERATION_PER_TICK = 10;
     private int fuel;
+    private int upgradeTier;
 
     public CoalReactorBlockEntity(BlockPos pos, BlockState state) {
         super(SmartInfrastructure.COAL_REACTOR_BE, pos, state);
@@ -40,7 +41,7 @@ public class CoalReactorBlockEntity extends BlockEntity implements TickableBlock
             fuel--;
             for (Direction dir : Direction.values()) {
                 if (world.getBlockEntity(pos.offset(dir)) instanceof EnergyStorageBlockEntity storage) {
-                    storage.addEnergy(GENERATION_PER_TICK);
+                    storage.addEnergy((int) (GENERATION_PER_TICK * net.smartinfrastructure.UpgradeTiers.generationMultiplier(upgradeTier)));
                 }
             }
         }
@@ -50,11 +51,15 @@ public class CoalReactorBlockEntity extends BlockEntity implements TickableBlock
     public void writeNbt(net.minecraft.nbt.NbtCompound nbt, net.minecraft.registry.RegistryWrapper.WrapperLookup registryLookup) {
         super.writeNbt(nbt, registryLookup);
         nbt.putInt("fuel", fuel);
+        nbt.putInt("upgrade_tier", upgradeTier);
     }
 
     @Override
     public void readNbt(net.minecraft.nbt.NbtCompound nbt, net.minecraft.registry.RegistryWrapper.WrapperLookup registryLookup) {
         super.readNbt(nbt, registryLookup);
         fuel = nbt.getInt("fuel");
+        upgradeTier = net.smartinfrastructure.UpgradeTiers.clamp(nbt.getInt("upgrade_tier"));
     }
+    @Override public int upgradeTier() { return upgradeTier; }
+    @Override public void setUpgradeTier(int tier) { upgradeTier = net.smartinfrastructure.UpgradeTiers.clamp(tier); markDirty(); }
 }

@@ -45,6 +45,10 @@ public class CombatDroneEntity extends Entity {
         if (nbt.contains("station_pos")) stationPos = BlockPos.fromLong(nbt.getLong("station_pos"));
     }
 
+    private int upgradeTier() {
+        return getWorld().getBlockEntity(stationPos) instanceof net.smartinfrastructure.blockentity.CombatDroneStationBlockEntity be ? be.upgradeTier() : 0;
+    }
+
     @Override
     public void tick() {
         super.tick();
@@ -67,10 +71,10 @@ public class CombatDroneEntity extends Entity {
         Vec3d dest = target != null
                 ? target.getPos().add(new Vec3d(0, 1.2, 0))
                 : new Vec3d(stationPos.getX() + 0.5, stationPos.getY() + 1.5, stationPos.getZ() + 0.5);
-        Vec3d to = dest.subtract(getPos()).normalize().multiply(0.4);
+        Vec3d to = dest.subtract(getPos()).normalize().multiply(0.4 * net.smartinfrastructure.UpgradeTiers.speedMultiplier(upgradeTier()));
         setVelocity(to.x, to.y, to.z);
         if (target != null && getPos().distanceTo(target.getPos()) < 2.2 && ++attackCooldown % 10 == 0) {
-            target.damage(getWorld().getDamageSources().generic(), 4.0f);
+            target.damage(getWorld().getDamageSources().generic(), (float) (4.0 * net.smartinfrastructure.UpgradeTiers.damageMultiplier(upgradeTier())));
         }
     }
 }

@@ -73,6 +73,20 @@ public class SmartInfrastructure implements ModInitializer {
     public static final Item EXPLOSIVE_MINING_CHARGE = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "explosive_mining_charge"),
             new net.smartinfrastructure.item.ExplosiveMiningChargeItem(new Item.Settings()));
 
+    // Upgrade materials (crafting chain, one per tier)
+    public static final Item REINFORCED_ALLOY = registerMaterial("reinforced_alloy");
+    public static final Item ADVANCED_ALLOY = registerMaterial("advanced_alloy");
+    public static final Item NANO_ALLOY = registerMaterial("nano_alloy");
+    public static final Item QUANTUM_ALLOY = registerMaterial("quantum_alloy");
+    public static final Item SINGULARITY_ALLOY = registerMaterial("singularity_alloy");
+
+    // Upgrade cards (tier 1..5)
+    public static final Item UPGRADE_CARD_1 = registerUpgradeCard(1);
+    public static final Item UPGRADE_CARD_2 = registerUpgradeCard(2);
+    public static final Item UPGRADE_CARD_3 = registerUpgradeCard(3);
+    public static final Item UPGRADE_CARD_4 = registerUpgradeCard(4);
+    public static final Item UPGRADE_CARD_5 = registerUpgradeCard(5);
+
     // BlockEntities
     public static final BlockEntityType<WirelessTransmitterBlockEntity> WIRELESS_TRANSMITTER_BE =
             registerBlockEntity("wireless_transmitter", WirelessTransmitterBlockEntity::new, WIRELESS_TRANSMITTER);
@@ -148,6 +162,15 @@ public class SmartInfrastructure implements ModInitializer {
                     .dimensions(0.6f, 0.6f)
                     .build());
 
+    private static Item registerMaterial(String name) {
+        return net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, name), new Item(new Item.Settings()));
+    }
+
+    private static Item registerUpgradeCard(int tier) {
+        return net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "upgrade_card_" + tier),
+                new net.smartinfrastructure.item.UpgradeCardItem(new Item.Settings(), tier));
+    }
+
     private static Block registerBlock(String name, Block block) {
         Block registered = net.minecraft.registry.Registry.register(Registries.BLOCK, Identifier.of(MOD_ID, name), block);
         net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, name), new BlockItem(registered, new Item.Settings()));
@@ -162,7 +185,7 @@ public class SmartInfrastructure implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("SmartInfrastructure 1.4.0 initializing (1.21.1, node-based PLC, wireless redstone + energy)");
+        LOGGER.info("SmartInfrastructure 1.5.0 initializing (1.21.1, node-based PLC, wireless redstone + energy)");
         ModIntegration.check();
         Payloads.registerServer();
     }

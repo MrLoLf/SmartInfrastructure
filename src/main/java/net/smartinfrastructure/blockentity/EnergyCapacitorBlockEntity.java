@@ -12,6 +12,6 @@ public class EnergyCapacitorBlockEntity extends EnergyStorageBlockEntity {
 
     @Override
     public int capacity() {
-        return net.smartinfrastructure.ModConfig.ENERGY_CAPACITOR_CAPACITY;
+        return (int) (net.smartinfrastructure.ModConfig.ENERGY_CAPACITOR_CAPACITY * net.smartinfrastructure.UpgradeTiers.capacityMultiplier(upgradeTier));
     }
 }

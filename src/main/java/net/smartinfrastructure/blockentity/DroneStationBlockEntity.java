@@ -8,9 +8,10 @@ import net.smartinfrastructure.SmartInfrastructure;
 
 import java.util.UUID;
 
-public class DroneStationBlockEntity extends BlockEntity {
+public class DroneStationBlockEntity extends BlockEntity implements Upgradeable {
     private UUID droneUuid;
     private boolean upgraded;
+    private int upgradeTier;
 
     public DroneStationBlockEntity(BlockPos pos, BlockState state) {
         super(SmartInfrastructure.DRONE_STATION_BE, pos, state);
@@ -19,13 +20,14 @@ public class DroneStationBlockEntity extends BlockEntity {
     public UUID droneUuid() { return droneUuid; }
     public void setDroneUuid(UUID uuid) { droneUuid = uuid; markDirty(); }
     public boolean upgraded() { return upgraded; }
-    public void setUpgraded(boolean upgraded) { this.upgraded = upgraded; markDirty(); }
+    public void setUpgraded(boolean upgraded) { this.upgraded = upgraded; this.upgradeTier = upgraded ? Math.max(this.upgradeTier, 1) : 0; markDirty(); }
 
     @Override
     public void writeNbt(NbtCompound nbt, net.minecraft.registry.RegistryWrapper.WrapperLookup registryLookup) {
         super.writeNbt(nbt, registryLookup);
         if (droneUuid != null) nbt.putString("drone_uuid", droneUuid.toString());
         nbt.putBoolean("upgraded", upgraded);
+        nbt.putInt("upgrade_tier", upgradeTier);
     }
 
     @Override
@@ -36,5 +38,12 @@ public class DroneStationBlockEntity extends BlockEntity {
             catch (IllegalArgumentException ignored) { }
         }
         upgraded = nbt.getBoolean("upgraded");
+        upgradeTier = net.smartinfrastructure.UpgradeTiers.clamp(nbt.getInt("upgrade_tier"));
+    }
+    @Override public int upgradeTier() { return upgradeTier; }
+    @Override public void setUpgradeTier(int tier) {
+        upgradeTier = net.smartinfrastructure.UpgradeTiers.clamp(tier);
+        upgraded = upgradeTier > 0;
+        markDirty();
     }
 }

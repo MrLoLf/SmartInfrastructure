@@ -64,4 +64,9 @@ export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
   Reactor, Wind Turbine (weather-dependent), Water Turbine, Kinetic Wheel;
   Mining — Laser, Ore Detector, Drill (moves forward), drone upgrade item,
   explosive mining charge. Server-tested.
+- v1.5.0: Upgrade system — 5 tiers via Upgrade Cards I–V (crafted from
+  Reinforced/Advanced/Nano/Quantum/Singularity Alloy). Cards raise
+  generators, storage/capacitor, mining laser/drill and drone stations:
+  generation up to x7, capacity up to x32, speed/range/damage scaled.
+  Blocks drop themselves when mined and can be upgraded in place.
 - Next: NeoForge port for 1.21.1, then port to latest Minecraft (26.x).

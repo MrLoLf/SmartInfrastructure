@@ -38,5 +38,15 @@
   "block.smartinfrastructure.ore_detector": "Erz-Detektor",
   "block.smartinfrastructure.mining_drill": "Mining-Bohrer",
   "item.smartinfrastructure.mining_drone_upgrade": "Mining-Drohnen-Upgrade",
-  "item.smartinfrastructure.explosive_mining_charge": "Explosive Mining Charge"
+  "item.smartinfrastructure.explosive_mining_charge": "Explosive Mining Charge",
+  "item.smartinfrastructure.reinforced_alloy": "Verst\u00e4rkte Legierung",
+  "item.smartinfrastructure.advanced_alloy": "Fortschrittliche Legierung",
+  "item.smartinfrastructure.nano_alloy": "Nano-Legierung",
+  "item.smartinfrastructure.quantum_alloy": "Quantum-Legierung",
+  "item.smartinfrastructure.singularity_alloy": "Singularit\u00e4ts-Legierung",
+  "item.smartinfrastructure.upgrade_card_1": "Upgrade-Karte I",
+  "item.smartinfrastructure.upgrade_card_2": "Upgrade-Karte II",
+  "item.smartinfrastructure.upgrade_card_3": "Upgrade-Karte III",
+  "item.smartinfrastructure.upgrade_card_4": "Upgrade-Karte IV",
+  "item.smartinfrastructure.upgrade_card_5": "Upgrade-Karte V"
 }
