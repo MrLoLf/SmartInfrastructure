@@ -1,6 +1,136 @@
 {
-  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "smartinfrastructure:block/signal_amplifier"
-  }
+    "metal_dark": "smartinfrastructure:block/metal_dark",
+    "glow_cyan": "smartinfrastructure:block/glow_cyan"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        1,
+        12
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "texture": "#metal_dark"
+        },
+        "north": {
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        1,
+        5
+      ],
+      "to": [
+        11,
+        10,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glow_cyan"
+        },
+        "south": {
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        10,
+        7
+      ],
+      "to": [
+        9,
+        14,
+        9
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "texture": "#metal_dark"
+        },
+        "north": {
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        14,
+        7
+      ],
+      "to": [
+        9,
+        15,
+        9
+      ],
+      "faces": {
+        "down": {
+          "texture": "#glow_cyan"
+        },
+        "up": {
+          "texture": "#glow_cyan"
+        },
+        "north": {
+          "texture": "#glow_cyan"
+        },
+        "south": {
+          "texture": "#glow_cyan"
+        },
+        "east": {
+          "texture": "#glow_cyan"
+        },
+        "west": {
+          "texture": "#glow_cyan"
+        }
+      }
+    }
+  ]
 }

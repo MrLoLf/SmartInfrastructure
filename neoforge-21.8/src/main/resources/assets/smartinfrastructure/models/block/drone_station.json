@@ -1,6 +1,204 @@
 {
-  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "smartinfrastructure:block/drone_station"
-  }
+    "metal_dark": "smartinfrastructure:block/metal_dark",
+    "metal_light": "smartinfrastructure:block/metal_light",
+    "metal_purple": "smartinfrastructure:block/metal_purple",
+    "hazard": "smartinfrastructure:block/hazard",
+    "glow_purple": "smartinfrastructure:block/glow_purple",
+    "screen": "smartinfrastructure:block/screen"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hazard"
+        },
+        "down": {
+          "texture": "#metal_dark"
+        },
+        "north": {
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        3,
+        6
+      ],
+      "to": [
+        5,
+        5,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "texture": "#metal_dark"
+        },
+        "north": {
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        3,
+        6
+      ],
+      "to": [
+        14,
+        5,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "texture": "#metal_dark"
+        },
+        "north": {
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        1,
+        6
+      ],
+      "to": [
+        10,
+        9,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#screen"
+        },
+        "south": {
+          "texture": "#metal_light"
+        },
+        "east": {
+          "texture": "#metal_light"
+        },
+        "west": {
+          "texture": "#metal_light"
+        },
+        "up": {
+          "texture": "#metal_dark"
+        },
+        "down": {
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        9,
+        7
+      ],
+      "to": [
+        9,
+        13,
+        9
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_purple"
+        },
+        "up": {
+          "texture": "#metal_purple"
+        },
+        "north": {
+          "texture": "#metal_purple"
+        },
+        "south": {
+          "texture": "#metal_purple"
+        },
+        "east": {
+          "texture": "#metal_purple"
+        },
+        "west": {
+          "texture": "#metal_purple"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        13,
+        7
+      ],
+      "to": [
+        9,
+        15,
+        9
+      ],
+      "faces": {
+        "down": {
+          "texture": "#glow_purple"
+        },
+        "up": {
+          "texture": "#glow_purple"
+        },
+        "north": {
+          "texture": "#glow_purple"
+        },
+        "south": {
+          "texture": "#glow_purple"
+        },
+        "east": {
+          "texture": "#glow_purple"
+        },
+        "west": {
+          "texture": "#glow_purple"
+        }
+      }
+    }
+  ]
 }

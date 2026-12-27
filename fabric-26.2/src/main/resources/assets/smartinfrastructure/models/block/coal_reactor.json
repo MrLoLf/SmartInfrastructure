@@ -1,6 +1,137 @@
 {
-  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "smartinfrastructure:block/coal_reactor"
-  }
+    "metal_dark": "smartinfrastructure:block/metal_dark",
+    "metal_black": "smartinfrastructure:block/metal_black",
+    "coal_top": "smartinfrastructure:block/coal_top"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        1,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "texture": "#metal_dark"
+        },
+        "north": {
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        1,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_black"
+        },
+        "up": {
+          "texture": "#metal_black"
+        },
+        "north": {
+          "texture": "#metal_black"
+        },
+        "south": {
+          "texture": "#metal_black"
+        },
+        "east": {
+          "texture": "#metal_black"
+        },
+        "west": {
+          "texture": "#metal_black"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        12,
+        5
+      ],
+      "to": [
+        11,
+        13,
+        11
+      ],
+      "faces": {
+        "down": {
+          "texture": "#coal_top"
+        },
+        "up": {
+          "texture": "#coal_top"
+        },
+        "north": {
+          "texture": "#coal_top"
+        },
+        "south": {
+          "texture": "#coal_top"
+        },
+        "east": {
+          "texture": "#coal_top"
+        },
+        "west": {
+          "texture": "#coal_top"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        13,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "texture": "#metal_dark"
+        },
+        "north": {
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "texture": "#metal_dark"
+        }
+      }
+    }
+  ]
 }

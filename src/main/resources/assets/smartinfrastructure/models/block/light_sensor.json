@@ -1,6 +1,105 @@
 {
-  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "smartinfrastructure:block/light_sensor"
-  }
+    "metal_dark": "smartinfrastructure:block/metal_dark",
+    "metal_light": "smartinfrastructure:block/metal_light",
+    "glow_orange": "smartinfrastructure:block/glow_orange"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        1,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "texture": "#metal_dark"
+        },
+        "north": {
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        1,
+        7
+      ],
+      "to": [
+        9,
+        12,
+        9
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_light"
+        },
+        "up": {
+          "texture": "#metal_light"
+        },
+        "north": {
+          "texture": "#metal_light"
+        },
+        "south": {
+          "texture": "#metal_light"
+        },
+        "east": {
+          "texture": "#metal_light"
+        },
+        "west": {
+          "texture": "#metal_light"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        12,
+        5
+      ],
+      "to": [
+        11,
+        15,
+        11
+      ],
+      "faces": {
+        "down": {
+          "texture": "#glow_orange"
+        },
+        "up": {
+          "texture": "#glow_orange"
+        },
+        "north": {
+          "texture": "#glow_orange"
+        },
+        "south": {
+          "texture": "#glow_orange"
+        },
+        "east": {
+          "texture": "#glow_orange"
+        },
+        "west": {
+          "texture": "#glow_orange"
+        }
+      }
+    }
+  ]
 }

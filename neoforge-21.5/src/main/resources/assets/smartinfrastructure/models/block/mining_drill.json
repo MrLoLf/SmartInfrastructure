@@ -1,6 +1,136 @@
 {
-  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "smartinfrastructure:block/mining_drill"
-  }
+    "metal_dark": "smartinfrastructure:block/metal_dark",
+    "drill_bit": "smartinfrastructure:block/drill_bit"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        1,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "texture": "#metal_dark"
+        },
+        "north": {
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        1,
+        5
+      ],
+      "to": [
+        11,
+        11,
+        11
+      ],
+      "faces": {
+        "down": {
+          "texture": "#drill_bit"
+        },
+        "up": {
+          "texture": "#drill_bit"
+        },
+        "north": {
+          "texture": "#drill_bit"
+        },
+        "south": {
+          "texture": "#drill_bit"
+        },
+        "east": {
+          "texture": "#drill_bit"
+        },
+        "west": {
+          "texture": "#drill_bit"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        11,
+        6
+      ],
+      "to": [
+        10,
+        13,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_dark"
+        },
+        "up": {
+          "texture": "#metal_dark"
+        },
+        "north": {
+          "texture": "#metal_dark"
+        },
+        "south": {
+          "texture": "#metal_dark"
+        },
+        "east": {
+          "texture": "#metal_dark"
+        },
+        "west": {
+          "texture": "#metal_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        6,
+        6
+      ],
+      "to": [
+        6,
+        10,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#drill_bit"
+        },
+        "up": {
+          "texture": "#drill_bit"
+        },
+        "north": {
+          "texture": "#drill_bit"
+        },
+        "south": {
+          "texture": "#drill_bit"
+        },
+        "east": {
+          "texture": "#drill_bit"
+        },
+        "west": {
+          "texture": "#drill_bit"
+        }
+      }
+    }
+  ]
 }

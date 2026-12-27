@@ -1,6 +1,204 @@
 {
-  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "smartinfrastructure:block/combat_drone_station"
-  }
+    "metal_dark": "smartinfrastructure:block/metal_dark",
+    "metal_black": "smartinfrastructure:block/metal_black",
+    "metal_red": "smartinfrastructure:block/metal_red",
+    "weapon": "smartinfrastructure:block/weapon",
+    "radar": "smartinfrastructure:block/radar",
+    "glow_red": "smartinfrastructure:block/glow_red"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        1,
+        15
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_red"
+        },
+        "up": {
+          "texture": "#metal_red"
+        },
+        "north": {
+          "texture": "#metal_red"
+        },
+        "south": {
+          "texture": "#metal_red"
+        },
+        "east": {
+          "texture": "#metal_red"
+        },
+        "west": {
+          "texture": "#metal_red"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        1,
+        6
+      ],
+      "to": [
+        10,
+        10,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_black"
+        },
+        "up": {
+          "texture": "#metal_black"
+        },
+        "north": {
+          "texture": "#metal_black"
+        },
+        "south": {
+          "texture": "#metal_black"
+        },
+        "east": {
+          "texture": "#metal_black"
+        },
+        "west": {
+          "texture": "#metal_black"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        10,
+        0
+      ],
+      "to": [
+        9,
+        12,
+        6
+      ],
+      "faces": {
+        "down": {
+          "texture": "#weapon"
+        },
+        "up": {
+          "texture": "#weapon"
+        },
+        "north": {
+          "texture": "#weapon"
+        },
+        "south": {
+          "texture": "#weapon"
+        },
+        "east": {
+          "texture": "#weapon"
+        },
+        "west": {
+          "texture": "#weapon"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        10,
+        6
+      ],
+      "to": [
+        10,
+        12,
+        10
+      ],
+      "faces": {
+        "down": {
+          "texture": "#metal_black"
+        },
+        "up": {
+          "texture": "#metal_black"
+        },
+        "north": {
+          "texture": "#metal_black"
+        },
+        "south": {
+          "texture": "#metal_black"
+        },
+        "east": {
+          "texture": "#metal_black"
+        },
+        "west": {
+          "texture": "#metal_black"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        12,
+        5
+      ],
+      "to": [
+        11,
+        15,
+        11
+      ],
+      "faces": {
+        "down": {
+          "texture": "#radar"
+        },
+        "up": {
+          "texture": "#radar"
+        },
+        "north": {
+          "texture": "#radar"
+        },
+        "south": {
+          "texture": "#radar"
+        },
+        "east": {
+          "texture": "#radar"
+        },
+        "west": {
+          "texture": "#radar"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        15,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "down": {
+          "texture": "#glow_red"
+        },
+        "up": {
+          "texture": "#glow_red"
+        },
+        "north": {
+          "texture": "#glow_red"
+        },
+        "south": {
+          "texture": "#glow_red"
+        },
+        "east": {
+          "texture": "#glow_red"
+        },
+        "west": {
+          "texture": "#glow_red"
+        }
+      }
+    }
+  ]
 }
