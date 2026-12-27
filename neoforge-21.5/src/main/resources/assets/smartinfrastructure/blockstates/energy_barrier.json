@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "smartinfrastructure:block/energy_barrier"
+    },
+    "powered=true": {
+      "model": "smartinfrastructure:block/energy_barrier"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "smartinfrastructure:block/tnt_remote"
+    }
+  }
+}

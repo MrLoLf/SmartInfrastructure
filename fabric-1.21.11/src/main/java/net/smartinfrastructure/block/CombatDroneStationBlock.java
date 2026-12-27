@@ -1,0 +1,41 @@
+package net.smartinfrastructure.block;
+
+import net.minecraft.block.*;
+import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
+import net.smartinfrastructure.SmartInfrastructure;
+import net.smartinfrastructure.blockentity.CombatDroneStationBlockEntity;
+import net.smartinfrastructure.entity.CombatDroneEntity;
+
+public class CombatDroneStationBlock extends BlockWithEntity {
+    public static final com.mojang.serialization.MapCodec<CombatDroneStationBlock> CODEC = createCodec(settings -> new CombatDroneStationBlock(settings));
+
+    public CombatDroneStationBlock() { this(Settings.create().hardness(3.5f).resistance(6.0f).nonOpaque()); }
+    public CombatDroneStationBlock(AbstractBlock.Settings settings) { super(settings); }
+    @Override protected com.mojang.serialization.MapCodec<? extends CombatDroneStationBlock> getCodec() { return CODEC; }
+    @Override public BlockEntity createBlockEntity(BlockPos pos, BlockState state) { return new CombatDroneStationBlockEntity(pos, state); }
+
+    @Override
+    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, net.minecraft.util.hit.BlockHitResult hit) {
+        if (!world.isClient()&& world instanceof ServerWorld serverWorld
+                && world.getBlockEntity(pos) instanceof CombatDroneStationBlockEntity be) {
+            if (be.droneUuid() != null) {
+                Entity droneEntity = serverWorld.getEntity(be.droneUuid());
+                if (droneEntity != null) droneEntity.discard();
+                be.setDroneUuid(null);
+            } else {
+                CombatDroneEntity drone = new CombatDroneEntity(SmartInfrastructure.COMBAT_DRONE, serverWorld);
+                drone.setStationPos(pos);
+                drone.refreshPositionAndAngles(pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 0, 0);
+                serverWorld.spawnEntity(drone);
+                be.setDroneUuid(drone.getUuid());
+            }
+        }
+        return ActionResult.SUCCESS;
+    }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "smartinfrastructure:smart_door",
+    "count": 1
+  }
+}

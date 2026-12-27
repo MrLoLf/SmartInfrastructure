@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGI",
+    "GRG",
+    "IGI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:redstone_block",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "smartinfrastructure:plc_programmer",
+    "count": 1
+  }
+}

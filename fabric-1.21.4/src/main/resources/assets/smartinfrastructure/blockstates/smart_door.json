@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "smartinfrastructure:block/smart_door"
+    },
+    "open=true": {
+      "model": "smartinfrastructure:block/smart_door"
+    }
+  }
+}

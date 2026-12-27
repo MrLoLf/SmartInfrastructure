@@ -1,0 +1,50 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.152'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+dependencies {
+    implementation "net.neoforged:neoforge:${project.neoforge_version}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("META-INF/neoforge.mods.toml") {
+        expand "version": project.version, "file": [jarVersion: project.version]
+    }
+}
+
+neoForge {
+    version = project.neoforge_version
+
+    mods {
+        create("smartinfrastructure") {
+            sourceSet sourceSets.main
+        }
+    }
+
+    runs {
+        client {
+            client()
+            ideName = 'NeoForge Client'
+            programArgument('--username')
+            programArgument('Player')
+        }
+        server {
+            server()
+            ideName = 'NeoForge Server'
+            loadedMods.add(mods.getByName("smartinfrastructure"))
+        }
+    }
+}

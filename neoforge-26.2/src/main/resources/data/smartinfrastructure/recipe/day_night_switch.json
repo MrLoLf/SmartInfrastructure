@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "GGG",
+    "LLL"
+  ],
+  "key": {
+    "L": "minecraft:redstone_lamp",
+    "G": "minecraft:glass"
+  },
+  "result": {
+    "id": "smartinfrastructure:day_night_switch",
+    "count": 1
+  }
+}

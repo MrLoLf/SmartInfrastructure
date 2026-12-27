@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "RCR",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_block",
+    "R": "minecraft:redstone",
+    "C": "minecraft:coal_block"
+  },
+  "result": {
+    "id": "smartinfrastructure:coal_reactor",
+    "count": 1
+  }
+}

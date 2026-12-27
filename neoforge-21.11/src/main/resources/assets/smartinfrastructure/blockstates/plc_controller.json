@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "signal=0": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=1": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=2": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=3": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=4": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=5": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=6": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=7": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=8": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=9": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=10": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=11": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=12": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=13": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=14": {
+      "model": "smartinfrastructure:block/plc_controller"
+    },
+    "signal=15": {
+      "model": "smartinfrastructure:block/plc_controller"
+    }
+  }
+}

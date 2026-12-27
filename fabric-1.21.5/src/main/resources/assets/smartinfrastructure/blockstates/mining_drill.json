@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "smartinfrastructure:block/mining_drill"
+    },
+    "facing=south": {
+      "model": "smartinfrastructure:block/mining_drill"
+    },
+    "facing=east": {
+      "model": "smartinfrastructure:block/mining_drill"
+    },
+    "facing=west": {
+      "model": "smartinfrastructure:block/mining_drill"
+    }
+  }
+}

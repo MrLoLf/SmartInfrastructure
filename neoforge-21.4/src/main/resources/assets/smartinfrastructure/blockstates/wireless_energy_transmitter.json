@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "channel=0": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=1": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=2": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=3": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=4": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=5": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=6": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=7": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=8": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=9": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=10": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=11": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=12": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=13": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=14": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    },
+    "channel=15": {
+      "model": "smartinfrastructure:block/wireless_energy_transmitter"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "smartinfrastructure:block/energy_storage"
+    }
+  }
+}

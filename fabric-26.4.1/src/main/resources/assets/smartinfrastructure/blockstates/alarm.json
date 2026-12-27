@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "smartinfrastructure:block/alarm"
+    },
+    "powered=true": {
+      "model": "smartinfrastructure:block/alarm"
+    }
+  }
+}

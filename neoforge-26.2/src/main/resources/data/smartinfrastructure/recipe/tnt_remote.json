@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TTT",
+    "TRT",
+    "TTT"
+  ],
+  "key": {
+    "T": "minecraft:tnt",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "smartinfrastructure:tnt_remote",
+    "count": 1
+  }
+}

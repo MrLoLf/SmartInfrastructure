@@ -1,0 +1,91 @@
+package net.smartinfrastructure.entity;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.smartinfrastructure.OreBlocks;
+import net.smartinfrastructure.SmartInfrastructure;
+
+public class MiningDroneEntity extends Entity {
+    private BlockPos stationPos = BlockPos.ZERO;
+    private BlockPos targetPos;
+    private int scanCooldown;
+
+    public MiningDroneEntity(EntityType<?> type, Level level) {
+        super(type, level);
+        this.noPhysics = true;
+    }
+
+    public static MiningDroneEntity create(EntityType<MiningDroneEntity> type, Level level) {
+        return new MiningDroneEntity(type, level);
+    }
+
+    public void setStationPos(BlockPos pos) { stationPos = pos; }
+
+    private int upgradeTier() {
+        return level().getBlockEntity(stationPos) instanceof net.smartinfrastructure.blockentity.DroneStationBlockEntity be ? be.upgradeTier() : 0;
+    }
+
+    private int scanRadius() {
+        return (int) (net.smartinfrastructure.ModConfig.DRONE_SCAN_RADIUS * net.smartinfrastructure.UpgradeTiers.rangeMultiplier(upgradeTier()));
+    }
+
+    @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) { }
+
+    @Override
+    public boolean hurtServer(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        return false; // drones are invulnerable
+    }
+
+    @Override
+    protected void readAdditionalSaveData(CompoundTag tag) {
+        if (tag.contains("station_pos")) stationPos = BlockPos.of(tag.getLong("station_pos").orElse(0L));
+        if (tag.contains("target_pos")) targetPos = BlockPos.of(tag.getLong("target_pos").orElse(0L));
+    }
+
+    @Override
+    protected void addAdditionalSaveData(CompoundTag tag) {
+        tag.putLong("station_pos", stationPos.asLong());
+        if (targetPos != null) tag.putLong("target_pos", targetPos.asLong());
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide()) return;
+        if (!level().getBlockState(stationPos).is(SmartInfrastructure.DRONE_STATION)) {
+            discard();
+            return;
+        }
+        if (targetPos != null && !OreBlocks.isOre(level().getBlockState(targetPos).getBlock())) targetPos = null;
+        if (targetPos == null && ++scanCooldown % 20 == 0) {
+            targetPos = findOre();
+        }
+        Vec3 dest = targetPos != null
+                ? new Vec3(targetPos.getX() + 0.5, targetPos.getY() + 1.5, targetPos.getZ() + 0.5)
+                : new Vec3(stationPos.getX() + 0.5, stationPos.getY() + 1.5, stationPos.getZ() + 0.5);
+        Vec3 to = dest.subtract(position()).normalize().scale(0.35 * net.smartinfrastructure.UpgradeTiers.speedMultiplier(upgradeTier()));
+        setDeltaMovement(to.x, to.y, to.z);
+        if (targetPos != null && position().distanceTo(dest) < 1.2) {
+            level().destroyBlock(targetPos, true);
+            targetPos = null;
+        }
+    }
+
+    private BlockPos findOre() {
+        int r = scanRadius();
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dy = -8; dy <= 8; dy++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    BlockPos p = stationPos.offset(dx, dy, dz);
+                    if (OreBlocks.isOre(level().getBlockState(p).getBlock())) return p;
+                }
+            }
+        }
+        return null;
+    }
+}

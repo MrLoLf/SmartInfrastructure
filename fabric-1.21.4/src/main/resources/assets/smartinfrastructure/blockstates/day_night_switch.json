@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "smartinfrastructure:block/day_night_switch"
+    }
+  }
+}

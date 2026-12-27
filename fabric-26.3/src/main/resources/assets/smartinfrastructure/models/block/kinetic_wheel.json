@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "smartinfrastructure:block/kinetic_wheel"
+  }
+}

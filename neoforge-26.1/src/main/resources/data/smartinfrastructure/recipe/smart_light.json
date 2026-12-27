@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GLG",
+    "LLL",
+    "GLG"
+  ],
+  "key": {
+    "G": "minecraft:glowstone",
+    "L": "minecraft:lantern"
+  },
+  "result": {
+    "id": "smartinfrastructure:smart_light",
+    "count": 1
+  }
+}

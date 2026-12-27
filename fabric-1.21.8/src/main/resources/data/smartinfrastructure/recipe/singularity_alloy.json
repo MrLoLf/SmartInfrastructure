@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QQQ",
+    "QAN",
+    "QQQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "smartinfrastructure:quantum_alloy"
+    },
+    "A": {
+      "item": "minecraft:ancient_debris"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "id": "smartinfrastructure:singularity_alloy",
+    "count": 2
+  }
+}

@@ -1,0 +1,34 @@
+package net.smartinfrastructure.block;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.smartinfrastructure.blockentity.MiningLaserBlockEntity;
+import net.smartinfrastructure.blockentity.TickableBlockEntity;
+
+public class MiningLaserBlock extends BaseEntityBlock {
+    public static final com.mojang.serialization.MapCodec<MiningLaserBlock> CODEC = simpleCodec(MiningLaserBlock::new);
+
+
+    public MiningLaserBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends MiningLaserBlock> codec() { return CODEC; }
+
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new MiningLaserBlockEntity(pos, state);
+    }
+
+    @Override
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return (w, pos, s, be) -> { if (be instanceof TickableBlockEntity t) t.tick(w, pos, s); };
+    }
+}

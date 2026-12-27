@@ -1,0 +1,28 @@
+modLoader = "javafml"
+loaderVersion = "[3,)"
+license = "MIT"
+iconFile = "assets/smartinfrastructure/icon.png"
+
+[[mods]]
+modId = "smartinfrastructure"
+version = "${file.jarVersion}"
+license = "MIT"
+displayName = "SmartInfrastructure"
+authors = "Fabian Roscher"
+description = "Wireless Redstone 2.0, node-based PLC editor, sensors, smart home, mining drones and energy grid SCADA for Minecraft 1.21.1 (NeoForge)."
+
+[[mixins]]
+config = "smartinfrastructure.mixins.json"
+required = false
+
+[[dependencies.smartinfrastructure]]
+modId = "neoforge"
+mandatory = true
+versionRange = [26.2,)
+side = "BOTH"
+
+[[dependencies.smartinfrastructure]]
+modId = "minecraft"
+mandatory = true
+versionRange = [26.2,26.3)
+side = "BOTH"

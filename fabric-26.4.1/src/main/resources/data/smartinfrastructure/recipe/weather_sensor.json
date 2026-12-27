@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GLG",
+    "OGO",
+    "GLG"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "L": "minecraft:lantern",
+    "O": "minecraft:observer"
+  },
+  "result": {
+    "id": "smartinfrastructure:weather_sensor",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "RCR",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:obsidian",
+    "R": "minecraft:redstone",
+    "C": "minecraft:magma_block"
+  },
+  "result": {
+    "id": "smartinfrastructure:lava_reactor",
+    "count": 1
+  }
+}

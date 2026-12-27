@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "AGA",
+    "AAA"
+  ],
+  "key": {
+    "A": "smartinfrastructure:reinforced_alloy",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "smartinfrastructure:advanced_alloy",
+    "count": 2
+  }
+}

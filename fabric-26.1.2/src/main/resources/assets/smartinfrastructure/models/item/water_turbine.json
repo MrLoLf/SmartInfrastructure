@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "smartinfrastructure:item/water_turbine"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "smartinfrastructure:block/combat_drone_station"
+  }
+}
