@@ -22,6 +22,7 @@ public class WirelessEnergyTransmitterBlockEntity extends BlockEntity implements
                 drained += storage.drainEnergy(net.smartinfrastructure.ModConfig.WIRELESS_ENERGY_RATE);
             }
         }
+        drained += net.smartinfrastructure.EnergyBridge.drainFromProviders(net.smartinfrastructure.ModConfig.WIRELESS_ENERGY_RATE);
         WirelessEnergyState.setChannel(state.getValue(net.smartinfrastructure.block.WirelessEnergyTransmitterBlock.CHANNEL), drained);
     }
 }

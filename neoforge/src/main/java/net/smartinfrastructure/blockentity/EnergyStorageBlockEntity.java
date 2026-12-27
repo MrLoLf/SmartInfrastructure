@@ -17,7 +17,6 @@ public class EnergyStorageBlockEntity extends BlockEntity implements Upgradeable
         super(type, pos, state);
     }
 
-    public static final int CAPACITY = net.smartinfrastructure.ModConfig.ENERGY_STORAGE_CAPACITY;
     private int energy;
     private int upgradeTier;
 

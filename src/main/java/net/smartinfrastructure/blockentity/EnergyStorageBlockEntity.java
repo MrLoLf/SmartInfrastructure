@@ -8,7 +8,6 @@ import net.smartinfrastructure.SmartInfrastructure;
 
 public class EnergyStorageBlockEntity extends BlockEntity implements Upgradeable {
     protected int upgradeTier;
-    public static final int CAPACITY = net.smartinfrastructure.ModConfig.ENERGY_STORAGE_CAPACITY;
     private int energy;
 
     public EnergyStorageBlockEntity(BlockPos pos, BlockState state) {
@@ -22,7 +21,7 @@ public class EnergyStorageBlockEntity extends BlockEntity implements Upgradeable
     public int energy() { return energy; }
 
     /** Storage capacity; subclasses (e.g. Energy Capacitor) override this. */
-    public int capacity() { return CAPACITY; }
+    public int capacity() { return net.smartinfrastructure.ModConfig.ENERGY_STORAGE_CAPACITY; }
 
     public void addEnergy(int amount) {
         int before = energy;

@@ -24,7 +24,7 @@ public class EnergyDisplayBlock extends Block {
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
             int energy = 0;
-            int capacity = EnergyStorageBlockEntity.CAPACITY;
+            int capacity = net.smartinfrastructure.ModConfig.ENERGY_STORAGE_CAPACITY;
             for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
                 if (level.getBlockEntity(pos.relative(dir)) instanceof EnergyStorageBlockEntity storage) {
                     energy = storage.energy();

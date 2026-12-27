@@ -165,6 +165,7 @@ public class SmartInfrastructure {
                     .sized(0.6f, 0.6f).eyeHeight(0.4f).clientTrackingRange(64).build("smartinfrastructure:combat_drone"));
 
     public SmartInfrastructure(IEventBus modEventBus) {
+        ModConfig.load(net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get());
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);

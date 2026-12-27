@@ -15,7 +15,6 @@ import java.util.List;
 
 /** Hostile-hunting drone: flies to nearest Monster within radius 16 and damages it. */
 public class CombatDroneEntity extends Entity {
-    private static final int ATTACK_RADIUS = 16;
     private BlockPos stationPos = BlockPos.ORIGIN;
     private LivingEntity target;
     private int attackCooldown;
@@ -57,11 +56,11 @@ public class CombatDroneEntity extends Entity {
             discard();
             return;
         }
-        if (target != null && (!target.isAlive() || getPos().distanceTo(target.getPos()) > ATTACK_RADIUS)) {
+        if (target != null && (!target.isAlive() || getPos().distanceTo(target.getPos()) > net.smartinfrastructure.ModConfig.COMBAT_DRONE_ATTACK_RADIUS)) {
             target = null;
         }
         if (target == null) {
-            Box box = new Box(getBlockPos()).expand(ATTACK_RADIUS);
+            Box box = new Box(getBlockPos()).expand(net.smartinfrastructure.ModConfig.COMBAT_DRONE_ATTACK_RADIUS);
             List<LivingEntity> candidates = getWorld().getEntitiesByType(
                     TypeFilter.instanceOf(LivingEntity.class), box, e -> e instanceof Monster && e.isAlive());
             if (!candidates.isEmpty()) {

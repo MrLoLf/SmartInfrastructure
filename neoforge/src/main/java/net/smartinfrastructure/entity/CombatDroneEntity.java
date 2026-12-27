@@ -13,7 +13,6 @@ import net.minecraft.world.phys.Vec3;
 import net.smartinfrastructure.SmartInfrastructure;
 
 public class CombatDroneEntity extends Entity {
-    private static final int ATTACK_RADIUS = 16;
     private BlockPos stationPos = BlockPos.ZERO;
     private LivingEntity target;
     private int attackCooldown;
@@ -54,11 +53,11 @@ public class CombatDroneEntity extends Entity {
             discard();
             return;
         }
-        if (target != null && (!target.isAlive() || position().distanceTo(target.position()) > ATTACK_RADIUS)) {
+        if (target != null && (!target.isAlive() || position().distanceTo(target.position()) > net.smartinfrastructure.ModConfig.COMBAT_DRONE_ATTACK_RADIUS)) {
             target = null;
         }
         if (target == null) {
-            AABB box = new AABB(position(), position()).inflate(ATTACK_RADIUS);
+            AABB box = new AABB(position(), position()).inflate(net.smartinfrastructure.ModConfig.COMBAT_DRONE_ATTACK_RADIUS);
             java.util.List<LivingEntity> candidates = level().getEntities(EntityTypeTest.forClass(LivingEntity.class), box, e -> e instanceof Monster && e.isAlive());
             if (!candidates.isEmpty()) {
                 target = candidates.stream().min(java.util.Comparator.comparingDouble(e -> position().distanceTo(e.position()))).orElse(null);
