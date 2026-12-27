@@ -37,8 +37,10 @@ public class CombatDroneEntityRenderer extends EntityRenderer<CombatDroneEntity,
     public void render(DroneRenderState state, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         model.setupAnim(state);
         poseStack.pushPose();
-        poseStack.translate(0.0F, 1.0F, 0.0F);
+        poseStack.translate(0.0F, 1.0F + (float) Math.sin(state.rotorPhase * 0.35) * 0.08, 0.0F);
         poseStack.mulPose(Axis.YP.rotationDegrees(state.yaw));
+        poseStack.mulPose(Axis.ZP.rotationDegrees((float) (Math.sin(state.rotorPhase * 0.35) * 4.0)));
+        poseStack.mulPose(Axis.XP.rotationDegrees((float) (Math.sin(state.rotorPhase * 0.35 + 1.2) * 2.0)));
         VertexConsumer vc = buffer.getBuffer(RenderType.entityCutout(TEXTURE));
         model.renderToBuffer(poseStack, vc, packedLight, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();

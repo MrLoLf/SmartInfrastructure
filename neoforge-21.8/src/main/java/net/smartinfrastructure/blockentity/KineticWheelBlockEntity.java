@@ -17,15 +17,15 @@ public class KineticWheelBlockEntity extends BlockEntity implements TickableBloc
     @Override
     public void tick(Level level, BlockPos pos, BlockState state) {
         if (level.isClientSide()) return;
-        boolean nearTurbine = false;
+        boolean hasWater = false;
         for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
-            var block = level.getBlockState(pos.relative(dir)).getBlock();
-            if (block == SmartInfrastructure.WIND_TURBINE.get() || block == SmartInfrastructure.WATER_TURBINE.get()) {
-                nearTurbine = true;
+            if (level.getFluidState(pos.relative(dir)).getType()
+                    == net.minecraft.world.level.material.Fluids.WATER) {
+                hasWater = true;
                 break;
             }
         }
-        int rate = nearTurbine ? 15 : 2;
+        int rate = hasWater ? 15 : 2;
         int scaled = (int) (rate * net.smartinfrastructure.UpgradeTiers.generationMultiplier(upgradeTier));
         for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
             if (level.getBlockEntity(pos.relative(dir)) instanceof EnergyStorageBlockEntity storage) {

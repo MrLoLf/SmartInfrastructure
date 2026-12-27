@@ -7,7 +7,7 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 import net.smartinfrastructure.SmartInfrastructure;
 
-/** Kinetic wheel: 15 FE/t next to a wind/water turbine, otherwise 2 FE/t. */
+/** Kinetic wheel: 15 FE/t in flowing water, otherwise 2 FE/t. */
 public class KineticWheelBlockEntity extends BlockEntity implements TickableBlockEntity, Upgradeable {
     private int upgradeTier;
     public KineticWheelBlockEntity(BlockPos pos, BlockState state) {
@@ -17,15 +17,15 @@ public class KineticWheelBlockEntity extends BlockEntity implements TickableBloc
     @Override
     public void tick(World world, BlockPos pos, BlockState state) {
         if (world.isClient) return;
-        boolean nearTurbine = false;
+        boolean hasWater = false;
         for (Direction dir : Direction.values()) {
-            var block = world.getBlockState(pos.offset(dir)).getBlock();
-            if (block == SmartInfrastructure.WIND_TURBINE || block == SmartInfrastructure.WATER_TURBINE) {
-                nearTurbine = true;
+            if (world.getFluidState(pos.offset(dir)).getFluid()
+                    == net.minecraft.fluid.Fluids.WATER) {
+                hasWater = true;
                 break;
             }
         }
-        int rate = nearTurbine ? 15 : 2;
+        int rate = hasWater ? 15 : 2;
         for (Direction dir : Direction.values()) {
             if (world.getBlockEntity(pos.offset(dir)) instanceof EnergyStorageBlockEntity storage) {
                 storage.addEnergy((int) (rate * net.smartinfrastructure.UpgradeTiers.generationMultiplier(upgradeTier)));

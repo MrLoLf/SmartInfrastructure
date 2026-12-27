@@ -30,9 +30,10 @@ public class DroneModel extends Model {
         };
     }
 
-    public void animateRotors(float angle) {
-        for (ModelPart rotor : rotors) {
-            rotor.yRot = angle;
+    public void animateRotors(float phase) {
+        float[] spinDir = {1.0f, -1.0f, -1.0f, 1.0f};
+        for (int i = 0; i < rotors.length; i++) {
+            rotors[i].yRot = spinDir[i] * phase * 1.6f;
         }
     }
 
@@ -47,9 +48,30 @@ public class DroneModel extends Model {
         root.addOrReplaceChild("body",
             CubeListBuilder.create().addBox("body", -3, -2, -3, 6, 4, 6, new CubeDeformation(0), 0, 0),
             PartPose.ZERO);
+        root.addOrReplaceChild("canopy",
+            CubeListBuilder.create().addBox("canopy", -2, 2, -3, 4, 2, 3, new CubeDeformation(0), 0, 0),
+            PartPose.ZERO);
+        root.addOrReplaceChild("camera",
+            CubeListBuilder.create().addBox("camera", -1, -1, -4, 2, 2, 1, new CubeDeformation(0), 0, 0),
+            PartPose.ZERO);
+        root.addOrReplaceChild("cargo",
+            CubeListBuilder.create().addBox("cargo", -2, -3, -1, 4, 1, 3, new CubeDeformation(0), 0, 0),
+            PartPose.ZERO);
+        root.addOrReplaceChild("gear_l",
+            CubeListBuilder.create().addBox("gear_l", -2, -4, -2, 1, 2, 1, new CubeDeformation(0), 0, 0),
+            PartPose.ZERO);
+        root.addOrReplaceChild("gear_r",
+            CubeListBuilder.create().addBox("gear_r", 2, -4, 2, 1, 2, 1, new CubeDeformation(0), 0, 0),
+            PartPose.ZERO);
+        root.addOrReplaceChild("antenna",
+            CubeListBuilder.create().addBox("antenna", -1, 2, 2, 1, 3, 1, new CubeDeformation(0), 0, 0),
+            PartPose.ZERO);
         if (combat) {
             root.addOrReplaceChild("gun",
                 CubeListBuilder.create().addBox("gun", -1, -3, 1, 2, 2, 4, new CubeDeformation(0), 0, 0),
+                PartPose.ZERO);
+            root.addOrReplaceChild("radar",
+                CubeListBuilder.create().addBox("radar", -2, 2, 0, 4, 1, 3, new CubeDeformation(0), 0, 0),
                 PartPose.ZERO);
         }
         int[][] corners = {{-4, -4}, {4, -4}, {-4, 4}, {4, 4}};
@@ -59,10 +81,24 @@ public class DroneModel extends Model {
             var arm = root.addOrReplaceChild("arm_" + names[i],
                 CubeListBuilder.create().addBox("arm", dx - 1, -1, dz - 1, 2, 1, 2, new CubeDeformation(0), 0, 0),
                 PartPose.ZERO);
-            arm.addOrReplaceChild("rotor_" + names[i],
-                CubeListBuilder.create().addBox("rotor", -1.5f, 1, -1.5f, 3, 1, 3, new CubeDeformation(0), 0, 0),
+            arm.addOrReplaceChild("motor_" + names[i],
+                CubeListBuilder.create().addBox("motor", -1, 0, -1, 2, 2, 2, new CubeDeformation(0), 0, 0),
                 PartPose.ZERO);
+            var rotor = arm.addOrReplaceChild("rotor_" + names[i],
+                CubeListBuilder.create().addBox("rotor", -1, 2, -1, 2, 1, 2, new CubeDeformation(0), 0, 0),
+                PartPose.ZERO);
+            rotor.addOrReplaceChild("blade_x_" + names[i],
+                CubeListBuilder.create().addBox("blade_x", -3, 3, -0.5f, 6, 1, 1, new CubeDeformation(0), 0, 0),
+                PartPose.ZERO);
+            rotor.addOrReplaceChild("blade_z_" + names[i],
+                CubeListBuilder.create().addBox("blade_z", -0.5f, 3, -3, 1, 1, 6, new CubeDeformation(0), 0, 0),
+                PartPose.ZERO);
+            if (combat) {
+                arm.addOrReplaceChild("missile_" + names[i],
+                    CubeListBuilder.create().addBox("missile", -0.5f, -2, -0.5f, 1, 2, 1, new CubeDeformation(0), 0, 0),
+                    PartPose.ZERO);
+            }
         }
-        return LayerDefinition.create(mesh, 16, 16);
+        return LayerDefinition.create(mesh, 64, 32);
     }
 }

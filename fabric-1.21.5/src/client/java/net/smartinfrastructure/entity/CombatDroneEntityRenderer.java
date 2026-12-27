@@ -24,20 +24,41 @@ public class CombatDroneEntityRenderer extends EntityRenderer<CombatDroneEntity>
         TexturedModelData data = TexturedModelData.create();
         ModelPartData root = data.root();
         ModelPartData body = root.addChild("body", ModelPartBuilder.create()
-                .cuboid(-3.0f, -2.0f, -3.0f, 6.0f, 4.0f, 6.0f, TexturedModelData.getDefaultUvTransform()));
-        // Arms + rotors (same layout as mining drone)
-        int[][] corners = {{-4, -4}, {4, -4}, {-4, 4}, {4, 4}};
-        String[] names = {"nw", "ne", "sw", "se"};
-        for (int i = 0; i < corners.length; i++) {
-            int dx = corners[i][0], dz = corners[i][1];
-            ModelPartData arm = root.addChild("arm_" + names[i], ModelPartBuilder.create()
-                    .cuboid(dx - 1.0f, -1.0f, dz - 1.0f, 2.0f, 1.0f, 2.0f, TexturedModelData.getDefaultUvTransform()));
-            arm.addChild("rotor_" + names[i], ModelPartBuilder.create()
-                    .cuboid(-1.5f, 1.0f, -1.5f, 3.0f, 1.0f, 3.0f, TexturedModelData.getDefaultUvTransform()));
-        }
-        body.addChild("gun", ModelPartBuilder.create()
-                .cuboid(-1.0f, -3.0f, 1.0f, 2.0f, 2.0f, 4.0f, TexturedModelData.getDefaultUvTransform()));
-        this.model = new ModelPart(data, context);
+        .cuboid(-3.0f, -2.0f, -3.0f, 6.0f, 4.0f, 6.0f, TexturedModelData.getDefaultUvTransform()));
+body.addChild("canopy", ModelPartBuilder.create()
+        .cuboid(-2.0f, 2.0f, -3.0f, 4.0f, 2.0f, 3.0f, TexturedModelData.getDefaultUvTransform()));
+body.addChild("camera", ModelPartBuilder.create()
+        .cuboid(-1.0f, -1.0f, -4.0f, 2.0f, 2.0f, 1.0f, TexturedModelData.getDefaultUvTransform()));
+body.addChild("cargo", ModelPartBuilder.create()
+        .cuboid(-2.0f, -3.0f, -1.0f, 4.0f, 1.0f, 3.0f, TexturedModelData.getDefaultUvTransform()));
+body.addChild("gear_l", ModelPartBuilder.create()
+        .cuboid(-2.0f, -4.0f, -2.0f, 1.0f, 2.0f, 1.0f, TexturedModelData.getDefaultUvTransform()));
+body.addChild("gear_r", ModelPartBuilder.create()
+        .cuboid(2.0f, -4.0f, 2.0f, 1.0f, 2.0f, 1.0f, TexturedModelData.getDefaultUvTransform()));
+body.addChild("antenna", ModelPartBuilder.create()
+        .cuboid(-0.5f, 2.0f, 2.0f, 1.0f, 3.0f, 1.0f, TexturedModelData.getDefaultUvTransform()));
+int[][] corners = {{-4, -4}, {4, -4}, {-4, 4}, {4, 4}};
+String[] names = {"nw", "ne", "sw", "se"};
+for (int i = 0; i < corners.length; i++) {
+    int dx = corners[i][0], dz = corners[i][1];
+    ModelPartData arm = root.addChild("arm_" + names[i], ModelPartBuilder.create()
+            .cuboid(dx - 1.0f, -1.0f, dz - 1.0f, 2.0f, 1.0f, 2.0f, TexturedModelData.getDefaultUvTransform()));
+    arm.addChild("motor_" + names[i], ModelPartBuilder.create()
+            .cuboid(-1.0f, 0.0f, -1.0f, 2.0f, 2.0f, 2.0f, TexturedModelData.getDefaultUvTransform()));
+    ModelPartData rotor = arm.addChild("rotor_" + names[i], ModelPartBuilder.create()
+            .cuboid(-1.0f, 2.0f, -1.0f, 2.0f, 1.0f, 2.0f, TexturedModelData.getDefaultUvTransform()));
+    rotor.addChild("blade_x_" + names[i], ModelPartBuilder.create()
+            .cuboid(-3.0f, 3.0f, -0.5f, 6.0f, 0.5f, 1.0f, TexturedModelData.getDefaultUvTransform()));
+    rotor.addChild("blade_z_" + names[i], ModelPartBuilder.create()
+            .cuboid(-0.5f, 3.0f, -3.0f, 1.0f, 0.5f, 6.0f, TexturedModelData.getDefaultUvTransform()));
+    arm.addChild("missile_" + names[i], ModelPartBuilder.create()
+            .cuboid(-0.5f, -2.0f, -0.5f, 1.0f, 2.0f, 1.0f, TexturedModelData.getDefaultUvTransform()));
+}
+body.addChild("gun", ModelPartBuilder.create()
+        .cuboid(-1.0f, -3.0f, 1.0f, 2.0f, 2.0f, 4.0f, TexturedModelData.getDefaultUvTransform()));
+body.addChild("radar", ModelPartBuilder.create()
+        .cuboid(-2.0f, 2.0f, 0.0f, 4.0f, 1.0f, 3.0f, TexturedModelData.getDefaultUvTransform()));
+this.model = new ModelPart(data, context);
         this.rotors = List.of(
             root.getChild("arm_nw").getChild("rotor_nw"),
             root.getChild("arm_ne").getChild("rotor_ne"),
@@ -47,11 +68,15 @@ public class CombatDroneEntityRenderer extends EntityRenderer<CombatDroneEntity>
 
     @Override
     public void render(CombatDroneEntity entity, float yaw, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light) {
-        for (ModelPart rotor : rotors) {
-            rotor.yaw = (entity.age + 1.0f) * 0.8f;
+        float phase = entity.age + 1.0f;
+        float[] spinDir = {1.0f, -1.0f, -1.0f, 1.0f};
+        for (int i = 0; i < rotors.size(); i++) {
+            rotors.get(i).yaw = spinDir[i] * phase * 1.6f;
         }
         matrices.push();
-        matrices.translate(0.0, 0.5, 0.0);
+        matrices.translate(0.0, 0.5 + (float) Math.sin(phase * 0.35) * 0.08, 0.0);
+        matrices.multiply(net.minecraft.util.math.RotationAxis.Z_NEGATIVE.rotationDegrees((float) (Math.sin(phase * 0.35) * 4.0)));
+        matrices.multiply(net.minecraft.util.math.RotationAxis.X_NEGATIVE.rotationDegrees((float) (Math.sin(phase * 0.35 + 1.2) * 2.0)));
         VertexConsumer vc = vertexConsumers.getBuffer(RenderLayer.getEntitySolid(Identifier.of("smartinfrastructure", "textures/entity/combat_drone.png")));
         model.render(matrices, vc, light, ModelTransformationMode.GUI);
         matrices.pop();

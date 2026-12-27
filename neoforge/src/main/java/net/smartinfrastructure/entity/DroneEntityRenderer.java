@@ -24,8 +24,11 @@ public class DroneEntityRenderer extends EntityRenderer<MiningDroneEntity> {
                        MultiBufferSource buffer, int packedLight) {
         model.animateRotors(entity.tickCount + partialTicks);
         poseStack.pushPose();
-        poseStack.translate(0.0F, 1.0F, 0.0F);
+        float phase = entity.tickCount + partialTicks;
+        poseStack.translate(0.0F, 1.0F + (float) Math.sin(phase * 0.35) * 0.08, 0.0F);
         poseStack.mulPose(Axis.YP.rotationDegrees(-yaw));
+        poseStack.mulPose(Axis.ZP.rotationDegrees((float) (Math.sin(phase * 0.35) * 4.0)));
+        poseStack.mulPose(Axis.XP.rotationDegrees((float) (Math.sin(phase * 0.35 + 1.2) * 2.0)));
         VertexConsumer vc = buffer.getBuffer(RenderType.entityCutout(getTextureLocation(entity)));
         model.renderToBuffer(poseStack, vc, packedLight, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();

@@ -225,15 +225,22 @@ public class ScreenshotHarness implements ClientModInitializer {
         for (int x = -6; x <= -3; x++) {
             world.setBlockState(new BlockPos(x, gy + 1, -10), SmartInfrastructure.SOLAR_PANEL.getDefaultState(), 3);
         }
-        // Kinetic wheel + water turbine at z=-10.
+        // Kinetic wheel + water turbine at z=-10, each in a flowing-water channel:
+        // water sources on the ring edges, air in the middle so water actually flows.
         world.setBlockState(new BlockPos(4, gy + 1, -10), SmartInfrastructure.KINETIC_WHEEL.getDefaultState(), 3);
         world.setBlockState(new BlockPos(8, gy + 1, -10), SmartInfrastructure.WATER_TURBINE.getDefaultState(), 3);
-        for (int dx = 7; dx <= 9; dx++) {
+        for (int dx : new int[] {3, 5}) {
             for (int dz = -11; dz <= -9; dz++) {
-                if (dx == 8 && dz == -10) continue;
                 world.setBlockState(new BlockPos(dx, gy, dz), Blocks.WATER.getDefaultState(), 3);
             }
         }
+        world.setBlockState(new BlockPos(4, gy, -10), Blocks.WATER.getDefaultState(), 3);
+        for (int dx : new int[] {7, 9}) {
+            for (int dz = -11; dz <= -9; dz++) {
+                world.setBlockState(new BlockPos(dx, gy, dz), Blocks.WATER.getDefaultState(), 3);
+            }
+        }
+        world.setBlockState(new BlockPos(8, gy, -10), Blocks.WATER.getDefaultState(), 3);
         // Drone stations at z=+8 and drones hovering above them.
         BlockPos miningStation = new BlockPos(-4, gy + 1, 8);
         BlockPos combatStation = new BlockPos(3, gy + 1, 8);
