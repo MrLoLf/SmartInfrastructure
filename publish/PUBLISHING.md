@@ -24,11 +24,17 @@ name:
 
 ## CurseForge
 
-1. Create project: name **SmartInfrastructure**, slug `smartinfrastructure`,
-   categories from `publish/curseforge.json`.
-2. Upload each jar from `~/builds/`; set game version + loader per file
-   (see `curseforge.json`).
-3. Upload `publish/icons/curseforge-icon.png` as project icon.
+Project creation and icon upload are web-UI only (no API):
+https://authors.curseforge.com/#/projects/create/choose-game
+
+1. Create project: name **SmartInfrastructure**, slug `smartinfrastructure`.
+   Summary: "Wireless Redstone 2.0, node-based PLC editor, sensors, smart home,
+   mining drones and energy grid SCADA."
+   Main category: **Technology** (id 412). Additional: Redstone, Energy, Fluid,
+   and Item Transport, Processing.
+2. Upload `publish/icons/curseforge-icon.png` (128×128) as project icon.
+3. Upload each jar from `~/builds/` with `tools/publish_curseforge.py`
+   (see `curseforge.json` for game versions/loaders).
 4. Add gallery images from `publish/gallery/`.
 
 ## Modrinth

@@ -2,9 +2,12 @@
   "name": "SmartInfrastructure",
   "slug": "smartinfrastructure",
   "author": "MrLoLf",
+  "summary": "Wireless Redstone 2.0, node-based PLC editor, sensors, smart home, mining drones and energy grid SCADA.",
   "description": "Wireless Redstone 2.0, node-based PLC editor, sensors, smart home, mining drones and energy grid SCADA for Minecraft.",
-  "longDescription": "SmartInfrastructure is a tech-focused automation mod for Minecraft 1.21.1 (Fabric + NeoForge) and 26.4.1 (NeoForge). Build wireless redstone networks, program node-based PLC controllers, run energy grids with solar/fusion/coal/lava/wind/water generation, deploy mining and combat drones, and upgrade everything in five tiers with Upgrade Cards I-V.",
-  "categories": ["Automation", "Redstone", "Technology", "Power Generation"],
+  "longDescription": "SmartInfrastructure is a tech-focused automation mod for Minecraft 1.21.1–1.21.11 (Fabric + NeoForge) and 26.1.2–26.4.1 (Fabric + NeoForge). Build wireless redstone networks, program node-based PLC controllers, run energy grids with solar/fusion/coal/lava/wind/water generation, deploy mining and combat drones, and upgrade everything in five tiers with Upgrade Cards I–V.",
+  "mainCategory": "Technology",
+  "mainCategoryId": 412,
+  "categories": ["Technology", "Redstone", "Energy, Fluid, and Item Transport", "Processing"],
   "license": "MIT",
   "gameVersions": [
     {
@@ -13,9 +16,49 @@
       "file": "smartinfrastructure-1.5.0-{loader}-minecraft-1.21.1.jar"
     },
     {
+      "minecraft": "1.21.4",
+      "loaders": ["Fabric", "NeoForge"],
+      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-1.21.4.jar"
+    },
+    {
+      "minecraft": "1.21.5",
+      "loaders": ["Fabric", "NeoForge"],
+      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-1.21.5.jar"
+    },
+    {
+      "minecraft": "1.21.8",
+      "loaders": ["Fabric", "NeoForge"],
+      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-1.21.8.jar"
+    },
+    {
+      "minecraft": "1.21.10",
+      "loaders": ["Fabric", "NeoForge"],
+      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-1.21.10.jar"
+    },
+    {
+      "minecraft": "1.21.11",
+      "loaders": ["Fabric", "NeoForge"],
+      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-1.21.11.jar"
+    },
+    {
+      "minecraft": "26.1.2",
+      "loaders": ["Fabric", "NeoForge"],
+      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-26.1.2.jar"
+    },
+    {
+      "minecraft": "26.2",
+      "loaders": ["Fabric", "NeoForge"],
+      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-26.2.jar"
+    },
+    {
+      "minecraft": "26.3",
+      "loaders": ["Fabric", "NeoForge"],
+      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-26.3.jar"
+    },
+    {
       "minecraft": "26.4.1",
-      "loaders": ["NeoForge"],
-      "file": "smartinfrastructure-1.5.0-neoforge-minecraft-26.4.1.jar"
+      "loaders": ["Fabric", "NeoForge"],
+      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-26.4.1.jar"
     }
   ],
   "icon": "publish/icons/curseforge-icon.png (128x128)",
