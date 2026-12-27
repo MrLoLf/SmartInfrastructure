@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.world.level.block.RenderShape;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
@@ -13,6 +15,11 @@ import net.smartinfrastructure.blockentity.RemoteTriggerBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class RemoteTriggerBlock extends BaseEntityBlock {
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<RemoteTriggerBlock> CODEC = simpleCodec(RemoteTriggerBlock::new);
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty SIGNAL =
             net.minecraft.world.level.block.state.properties.IntegerProperty.create("signal", 0, 15);

@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.block.BlockRenderType;
+
 import net.minecraft.block.*;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.IntProperty;
@@ -14,6 +16,11 @@ import net.smartinfrastructure.blockentity.WirelessReceiverBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class WirelessReceiverBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<WirelessReceiverBlock> CODEC = createCodec(settings -> new WirelessReceiverBlock(settings));
 
     @Override

@@ -11,6 +11,11 @@ import net.smartinfrastructure.blockentity.ItemSensorBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class ItemSensorBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final IntProperty SIGNAL = IntProperty.of("signal", 0, 15);
     public static final com.mojang.serialization.MapCodec<ItemSensorBlock> CODEC = createCodec(settings -> new ItemSensorBlock(settings));
 

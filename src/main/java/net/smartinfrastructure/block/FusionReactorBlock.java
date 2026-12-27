@@ -9,6 +9,11 @@ import net.smartinfrastructure.blockentity.FusionReactorBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class FusionReactorBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<FusionReactorBlock> CODEC = createCodec(settings -> new FusionReactorBlock(settings));
 
     public FusionReactorBlock() { this(Settings.create().hardness(4.0f).resistance(8.0f).nonOpaque()); }

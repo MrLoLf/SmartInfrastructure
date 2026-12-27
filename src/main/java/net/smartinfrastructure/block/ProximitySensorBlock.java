@@ -12,6 +12,11 @@ import net.smartinfrastructure.blockentity.ProximitySensorBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class ProximitySensorBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<ProximitySensorBlock> CODEC = createCodec(settings -> new ProximitySensorBlock(settings));
 
     @Override

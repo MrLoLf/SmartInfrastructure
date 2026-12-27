@@ -11,6 +11,11 @@ import net.smartinfrastructure.blockentity.OreDetectorBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class OreDetectorBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final IntProperty SIGNAL = IntProperty.of("signal", 0, 15);
     public static final com.mojang.serialization.MapCodec<OreDetectorBlock> CODEC = createCodec(settings -> new OreDetectorBlock(settings));
 

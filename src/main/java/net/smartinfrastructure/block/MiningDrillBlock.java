@@ -9,6 +9,11 @@ import net.smartinfrastructure.blockentity.MiningDrillBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class MiningDrillBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<MiningDrillBlock> CODEC = createCodec(settings -> new MiningDrillBlock(settings));
 
     public static final net.minecraft.state.property.DirectionProperty FACING = net.minecraft.state.property.Properties.HORIZONTAL_FACING;

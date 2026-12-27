@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.block.BlockRenderType;
+
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
@@ -9,6 +11,11 @@ import net.smartinfrastructure.blockentity.LavaReactorBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class LavaReactorBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<LavaReactorBlock> CODEC = createCodec(settings -> new LavaReactorBlock(settings));
 
     public LavaReactorBlock() { this(Settings.create().hardness(4.0f).resistance(6.0f).nonOpaque()); }

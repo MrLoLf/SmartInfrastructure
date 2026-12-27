@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.block.BlockRenderType;
+
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
@@ -9,6 +11,11 @@ import net.smartinfrastructure.blockentity.MobGrinderBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class MobGrinderBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<MobGrinderBlock> CODEC = createCodec(settings -> new MobGrinderBlock(settings));
 
     public MobGrinderBlock() { this(Settings.create().hardness(3.5f).resistance(6.0f).nonOpaque()); }

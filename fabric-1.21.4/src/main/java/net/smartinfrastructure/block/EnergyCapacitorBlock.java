@@ -1,11 +1,18 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.block.BlockRenderType;
+
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.util.math.BlockPos;
 import net.smartinfrastructure.blockentity.EnergyCapacitorBlockEntity;
 
 public class EnergyCapacitorBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<EnergyCapacitorBlock> CODEC = createCodec(settings -> new EnergyCapacitorBlock(settings));
 
     public EnergyCapacitorBlock() { this(Settings.create().hardness(5.0f).resistance(10.0f)); }

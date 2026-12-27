@@ -11,6 +11,11 @@ import net.smartinfrastructure.blockentity.RemoteTriggerBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class RemoteTriggerBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final IntProperty SIGNAL = IntProperty.of("signal", 0, 15);
     public static final com.mojang.serialization.MapCodec<RemoteTriggerBlock> CODEC = createCodec(settings -> new RemoteTriggerBlock(settings));
 

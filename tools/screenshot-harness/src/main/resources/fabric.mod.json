@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "screenshot_harness",
+  "version": "${version}",
+  "name": "Screenshot Harness",
+  "description": "Dev-only harness that builds a scene and takes in-game screenshots of SmartInfrastructure blocks.",
+  "authors": [
+    "Fabian Roscher"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "net.smartinfrastructure.harness.ScreenshotHarness"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "~1.21.1",
+    "fabric-api": "*",
+    "smartinfrastructure": ">=1.5.0"
+  }
+}

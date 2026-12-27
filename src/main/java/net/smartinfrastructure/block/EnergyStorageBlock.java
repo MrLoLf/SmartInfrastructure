@@ -6,6 +6,11 @@ import net.minecraft.util.math.BlockPos;
 import net.smartinfrastructure.blockentity.EnergyStorageBlockEntity;
 
 public class EnergyStorageBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<EnergyStorageBlock> CODEC = createCodec(settings -> new EnergyStorageBlock(settings));
 
     @Override

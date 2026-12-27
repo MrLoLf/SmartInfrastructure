@@ -13,6 +13,11 @@ import net.smartinfrastructure.blockentity.DroneStationBlockEntity;
 import net.smartinfrastructure.entity.MiningDroneEntity;
 
 public class DroneStationBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<DroneStationBlock> CODEC = createCodec(settings -> new DroneStationBlock(settings));
 
     @Override

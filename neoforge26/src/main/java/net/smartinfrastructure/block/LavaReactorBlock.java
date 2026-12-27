@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.world.level.block.RenderShape;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -11,6 +13,11 @@ import net.smartinfrastructure.blockentity.LavaReactorBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class LavaReactorBlock extends BaseEntityBlock {
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
 
 
     public LavaReactorBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {

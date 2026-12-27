@@ -9,6 +9,11 @@ import net.smartinfrastructure.blockentity.AutoFarmBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class AutoFarmBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<AutoFarmBlock> CODEC = createCodec(settings -> new AutoFarmBlock(settings));
 
     public AutoFarmBlock() {

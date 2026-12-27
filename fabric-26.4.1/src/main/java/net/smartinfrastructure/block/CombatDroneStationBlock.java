@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.world.level.block.RenderShape;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -15,6 +17,11 @@ import net.smartinfrastructure.blockentity.CombatDroneStationBlockEntity;
 import net.smartinfrastructure.entity.CombatDroneEntity;
 
 public class CombatDroneStationBlock extends BaseEntityBlock {
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
 
 
     public CombatDroneStationBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {

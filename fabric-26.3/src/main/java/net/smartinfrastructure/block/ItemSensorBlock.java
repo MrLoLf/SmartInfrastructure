@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.world.level.block.RenderShape;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
@@ -13,6 +15,11 @@ import net.smartinfrastructure.blockentity.ItemSensorBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class ItemSensorBlock extends BaseEntityBlock {
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty SIGNAL =
             net.minecraft.world.level.block.state.properties.IntegerProperty.create("signal", 0, 15);
 

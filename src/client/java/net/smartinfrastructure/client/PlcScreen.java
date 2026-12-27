@@ -111,8 +111,8 @@ public class PlcScreen extends Screen {
         Payloads.NodeData n = selected();
         if (n != null) {
             ctx.drawText(textRenderer, Text.literal("Selected #" + n.id() + " " + n.type().name()
-                    + " param=" + n.param() + " inputs=" + n.inputs()), 220, height - 30, 0xFFFFFF);
+                    + " param=" + n.param() + " inputs=" + n.inputs()), 220, height - 30, 0xFFFFFF, false);
         }
-        ctx.drawText(textRenderer, Text.literal("PLC at " + pos + " — nodes: " + nodes.size()), 10, height - 30, 0xAAAAAA);
+        ctx.drawText(textRenderer, Text.literal("PLC at " + pos + " — nodes: " + nodes.size()), 10, height - 30, 0xAAAAAA, false);
     }
 }

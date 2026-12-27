@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.block.BlockRenderType;
+
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
@@ -9,6 +11,11 @@ import net.smartinfrastructure.blockentity.WindTurbineBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class WindTurbineBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<WindTurbineBlock> CODEC = createCodec(settings -> new WindTurbineBlock(settings));
 
     public WindTurbineBlock() { this(Settings.create().hardness(2.0f).resistance(4.0f).nonOpaque()); }

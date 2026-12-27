@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.block.BlockRenderType;
+
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
@@ -11,6 +13,11 @@ import net.smartinfrastructure.blockentity.TickableBlockEntity;
 import net.smartinfrastructure.blockentity.WeatherSensorBlockEntity;
 
 public class WeatherSensorBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final IntProperty SIGNAL = IntProperty.of("signal", 0, 15);
 
     public static final com.mojang.serialization.MapCodec<WeatherSensorBlock> CODEC = createCodec(settings -> new WeatherSensorBlock(settings));

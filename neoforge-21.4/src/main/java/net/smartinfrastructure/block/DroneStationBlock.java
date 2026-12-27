@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.world.level.block.RenderShape;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -15,6 +17,11 @@ import net.smartinfrastructure.blockentity.DroneStationBlockEntity;
 import net.smartinfrastructure.entity.MiningDroneEntity;
 
 public class DroneStationBlock extends BaseEntityBlock {
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<DroneStationBlock> CODEC = simpleCodec(DroneStationBlock::new);
 
     public DroneStationBlock() {

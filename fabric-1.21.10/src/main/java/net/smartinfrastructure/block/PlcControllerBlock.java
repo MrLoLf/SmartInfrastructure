@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.block.BlockRenderType;
+
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.block.*;
 import net.minecraft.state.StateManager;
@@ -17,6 +19,11 @@ import net.smartinfrastructure.blockentity.TickableBlockEntity;
 import net.smartinfrastructure.network.Payloads;
 
 public class PlcControllerBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<PlcControllerBlock> CODEC = createCodec(settings -> new PlcControllerBlock(settings));
 
     @Override

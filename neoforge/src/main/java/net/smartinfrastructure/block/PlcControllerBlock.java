@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.world.level.block.RenderShape;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -18,6 +20,11 @@ import net.smartinfrastructure.blockentity.TickableBlockEntity;
 import net.smartinfrastructure.network.Payloads;
 
 public class PlcControllerBlock extends BaseEntityBlock {
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty SIGNAL =
             net.minecraft.world.level.block.state.properties.IntegerProperty.create("signal", 0, 15);
     public static final com.mojang.serialization.MapCodec<PlcControllerBlock> CODEC = simpleCodec(PlcControllerBlock::new);

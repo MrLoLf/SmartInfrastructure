@@ -12,6 +12,11 @@ import net.smartinfrastructure.blockentity.LightSensorBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class LightSensorBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<LightSensorBlock> CODEC = createCodec(settings -> new LightSensorBlock(settings));
 
     @Override

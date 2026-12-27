@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.block.BlockRenderType;
+
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.Entity;
@@ -13,6 +15,11 @@ import net.smartinfrastructure.blockentity.CombatDroneStationBlockEntity;
 import net.smartinfrastructure.entity.CombatDroneEntity;
 
 public class CombatDroneStationBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<CombatDroneStationBlock> CODEC = createCodec(settings -> new CombatDroneStationBlock(settings));
 
     public CombatDroneStationBlock() { this(Settings.create().hardness(3.5f).resistance(6.0f).nonOpaque()); }

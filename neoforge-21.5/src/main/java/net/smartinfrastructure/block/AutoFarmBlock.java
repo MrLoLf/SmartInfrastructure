@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.world.level.block.RenderShape;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -11,6 +13,11 @@ import net.smartinfrastructure.blockentity.AutoFarmBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class AutoFarmBlock extends BaseEntityBlock {
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<AutoFarmBlock> CODEC = simpleCodec(AutoFarmBlock::new);
 
     public AutoFarmBlock() {

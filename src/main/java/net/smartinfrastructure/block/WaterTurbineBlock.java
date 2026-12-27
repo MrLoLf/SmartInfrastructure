@@ -9,6 +9,11 @@ import net.smartinfrastructure.blockentity.WaterTurbineBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class WaterTurbineBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<WaterTurbineBlock> CODEC = createCodec(settings -> new WaterTurbineBlock(settings));
 
     public WaterTurbineBlock() { this(Settings.create().hardness(2.0f).resistance(4.0f).nonOpaque()); }

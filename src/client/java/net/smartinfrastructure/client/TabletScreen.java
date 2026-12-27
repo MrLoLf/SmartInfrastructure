@@ -57,6 +57,6 @@ public class TabletScreen extends Screen {
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         super.render(ctx, mouseX, mouseY, delta);
-        ctx.drawText(textRenderer, Text.literal("Smart Infrastructure — Remote Tablet"), 20, height - 20, 0xAAAAAA);
+        ctx.drawText(textRenderer, Text.literal("Smart Infrastructure — Remote Tablet"), 20, height - 20, 0xAAAAAA, false);
     }
 }

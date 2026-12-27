@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.block.BlockRenderType;
+
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.block.entity.BlockEntityTicker;
@@ -10,6 +12,11 @@ import net.smartinfrastructure.blockentity.SolarPanelBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class SolarPanelBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<SolarPanelBlock> CODEC = createCodec(settings -> new SolarPanelBlock(settings));
 
     @Override

@@ -16,6 +16,11 @@ import net.smartinfrastructure.blockentity.WirelessTransmitterBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class WirelessTransmitterBlock extends BlockWithEntity {
+
+    @Override
+    protected BlockRenderType getRenderType(BlockState state) {
+        return BlockRenderType.MODEL;
+    }
     public static final com.mojang.serialization.MapCodec<WirelessTransmitterBlock> CODEC = createCodec(settings -> new WirelessTransmitterBlock(settings));
 
     @Override

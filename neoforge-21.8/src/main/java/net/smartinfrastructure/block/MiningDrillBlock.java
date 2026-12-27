@@ -1,5 +1,7 @@
 package net.smartinfrastructure.block;
 
+import net.minecraft.world.level.block.RenderShape;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -15,6 +17,11 @@ import net.smartinfrastructure.blockentity.MiningDrillBlockEntity;
 import net.smartinfrastructure.blockentity.TickableBlockEntity;
 
 public class MiningDrillBlock extends BaseEntityBlock {
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
     public static final EnumProperty<net.minecraft.core.Direction> FACING = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
     public static final com.mojang.serialization.MapCodec<MiningDrillBlock> CODEC = simpleCodec(MiningDrillBlock::new);
 
