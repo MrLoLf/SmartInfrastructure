@@ -27,7 +27,7 @@ public class DroneStationBlock extends BlockWithEntity {
         return CODEC;
     }
     public DroneStationBlock() {
-        this(Settings.create().hardness(3.5f).resistance(6.0f).nonOpaque());
+        this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "drone_station"))).hardness(3.5f).resistance(6.0f).nonOpaque());
     }
 
     public DroneStationBlock(AbstractBlock.Settings settings) {
@@ -43,6 +43,12 @@ public class DroneStationBlock extends BlockWithEntity {
     public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, net.minecraft.util.hit.BlockHitResult hit) {
         if (!world.isClient()&& world instanceof ServerWorld serverWorld
                 && world.getBlockEntity(pos) instanceof DroneStationBlockEntity be) {
+            if (player.isSneaking()) {
+                be.addWaypoint(player.getBlockPos());
+                player.sendMessage(net.minecraft.text.Text.literal(
+                        "Waypoint added (" + be.waypoints().size() + " total)"), false);
+                return ActionResult.SUCCESS;
+            }
             if (be.droneUuid() != null) {
                 Entity droneEntity = serverWorld.getEntity(be.droneUuid());
                 if (droneEntity != null) {

@@ -19,7 +19,7 @@ public class AutoFarmBlock extends BlockWithEntity {
     public static final com.mojang.serialization.MapCodec<AutoFarmBlock> CODEC = createCodec(settings -> new AutoFarmBlock(settings));
 
     public AutoFarmBlock() {
-        this(Settings.create().hardness(2.0f).resistance(4.0f).nonOpaque());
+        this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "auto_farm"))).hardness(2.0f).resistance(4.0f).nonOpaque());
     }
 
     public AutoFarmBlock(AbstractBlock.Settings settings) {

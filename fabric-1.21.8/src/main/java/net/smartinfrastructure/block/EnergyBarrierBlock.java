@@ -23,7 +23,7 @@ public class EnergyBarrierBlock extends BlockWithEntity {
             net.minecraft.state.property.BooleanProperty.of("powered");
     public static final com.mojang.serialization.MapCodec<EnergyBarrierBlock> CODEC = createCodec(settings -> new EnergyBarrierBlock(settings));
 
-    public EnergyBarrierBlock() { this(Settings.create().hardness(1.0f).resistance(3.0f).nonOpaque()); }
+    public EnergyBarrierBlock() { this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "energy_barrier"))).hardness(1.0f).resistance(3.0f).nonOpaque()); }
     public EnergyBarrierBlock(AbstractBlock.Settings settings) {
         super(settings);
         setDefaultState(getStateManager().getDefaultState().with(POWERED, false));

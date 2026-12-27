@@ -11,6 +11,7 @@ import net.neoforged.fml.ModList;
 public final class ModIntegration {
     public static boolean CREATE_PRESENT;
     public static boolean JEI_PRESENT;
+    public static boolean KUBEJS_PRESENT;
     public static boolean AE2_PRESENT;
     public static boolean MEKANISM_PRESENT;
     public static boolean COMPUTER_CRAFT_PRESENT;
@@ -32,6 +33,7 @@ public final class ModIntegration {
     private static final java.util.Set<String> DETECTED = new java.util.HashSet<>();
 
     private static final String[][] INTEGRATIONS = {
+            {"kubejs", "KubeJS (scripting via vanilla registries by id)"},
             {"jei", "JEI (recipe browsing: all recipes are vanilla crafting recipes)"},
             {"create", "Create (FE energy storage interop via EnergyHandler)"},
             {"ae2", "Applied Energistics 2 (FE energy storage interop)"},
@@ -63,6 +65,7 @@ public final class ModIntegration {
             if (ModList.get().isLoaded(entry[0])) {
                 SmartInfrastructure.LOGGER.info("Integration detected: {} - {}", entry[0], entry[1]);
             switch (entry[0]) {
+                    case "kubejs" -> KUBEJS_PRESENT = true;
                     case "jei" -> JEI_PRESENT = true;
                     case "create" -> CREATE_PRESENT = true;
                     case "ae2", "applied-energistics-2" -> AE2_PRESENT = true;

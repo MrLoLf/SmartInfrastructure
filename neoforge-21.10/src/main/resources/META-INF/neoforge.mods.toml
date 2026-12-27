@@ -18,11 +18,11 @@ required = false
 [[dependencies.smartinfrastructure]]
 modId = "neoforge"
 mandatory = true
-versionRange = [21.10,)
+versionRange = "[21.10,)"
 side = "BOTH"
 
 [[dependencies.smartinfrastructure]]
 modId = "minecraft"
 mandatory = true
-versionRange = [1.21.10,1.21.12)
+versionRange = "[1.21.10,1.21.12)"
 side = "BOTH"

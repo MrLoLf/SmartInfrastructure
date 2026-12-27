@@ -10,6 +10,8 @@ built in a visual editor and drive the controller's redstone output.
 
 ![PLC Node Editor](images/plc-editor.png)
 
+![PLC Editor (in-game)](images/ingame/plc-gui.png)
+
 ## Editing
 
 - **Add \<node\>** buttons create nodes. New nodes get the next free ID.

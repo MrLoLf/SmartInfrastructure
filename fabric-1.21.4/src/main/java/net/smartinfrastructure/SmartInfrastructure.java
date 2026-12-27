@@ -61,17 +61,17 @@ public class SmartInfrastructure implements ModInitializer {
 
     // Items
     public static final Item REMOTE_TABLET = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "remote_tablet"),
-            new RemoteTabletItem(new Item.Settings()));
+            new RemoteTabletItem(new Item.Settings().registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.item.Item>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "item")), Identifier.of(MOD_ID, "remote_tablet")))));
     public static final Item ENERGY_CELL = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "energy_cell"),
-            new net.smartinfrastructure.item.EnergyCellItem(new Item.Settings()));
+            new net.smartinfrastructure.item.EnergyCellItem(new Item.Settings().registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.item.Item>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "item")), Identifier.of(MOD_ID, "energy_cell")))));
     public static final Item WIRELESS_REMOTE = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "wireless_remote"),
-            new net.smartinfrastructure.item.WirelessRemoteItem(new Item.Settings()));
+            new net.smartinfrastructure.item.WirelessRemoteItem(new Item.Settings().registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.item.Item>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "item")), Identifier.of(MOD_ID, "wireless_remote")))));
     public static final Item PLC_PROGRAMMER = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "plc_programmer"),
-            new net.smartinfrastructure.item.PlcProgrammerItem(new Item.Settings()));
+            new net.smartinfrastructure.item.PlcProgrammerItem(new Item.Settings().registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.item.Item>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "item")), Identifier.of(MOD_ID, "plc_programmer")))));
     public static final Item MINING_DRONE_UPGRADE = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "mining_drone_upgrade"),
-            new net.smartinfrastructure.item.MiningDroneUpgradeItem(new Item.Settings()));
+            new net.smartinfrastructure.item.MiningDroneUpgradeItem(new Item.Settings().registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.item.Item>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "item")), Identifier.of(MOD_ID, "mining_drone_upgrade")))));
     public static final Item EXPLOSIVE_MINING_CHARGE = net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "explosive_mining_charge"),
-            new net.smartinfrastructure.item.ExplosiveMiningChargeItem(new Item.Settings()));
+            new net.smartinfrastructure.item.ExplosiveMiningChargeItem(new Item.Settings().registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.item.Item>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "item")), Identifier.of(MOD_ID, "explosive_mining_charge")))));
 
     // Upgrade materials (crafting chain, one per tier)
     public static final Item REINFORCED_ALLOY = registerMaterial("reinforced_alloy");
@@ -163,17 +163,17 @@ public class SmartInfrastructure implements ModInitializer {
                     .build(net.minecraft.registry.RegistryKey.of(Registries.ENTITY_TYPE.getKey(), Identifier.of(MOD_ID, "combat_drone"))));
 
     private static Item registerMaterial(String name) {
-        return net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, name), new Item(new Item.Settings()));
+        return net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, name), new Item(new Item.Settings().registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.item.Item>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "item")), Identifier.of(MOD_ID, "combat_drone"))).registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.item.Item>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "item")), Identifier.of(MOD_ID, name)))));
     }
 
     private static Item registerUpgradeCard(int tier) {
         return net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "upgrade_card_" + tier),
-                new net.smartinfrastructure.item.UpgradeCardItem(new Item.Settings(), tier));
+                new net.smartinfrastructure.item.UpgradeCardItem(new Item.Settings().registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.item.Item>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "item")), Identifier.of(MOD_ID, "upgrade_card_" + tier))), tier));
     }
 
     private static Block registerBlock(String name, Block block) {
         Block registered = net.minecraft.registry.Registry.register(Registries.BLOCK, Identifier.of(MOD_ID, name), block);
-        net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, name), new BlockItem(registered, new Item.Settings()));
+        net.minecraft.registry.Registry.register(Registries.ITEM, Identifier.of(MOD_ID, name), new BlockItem(registered, new Item.Settings().registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.item.Item>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "item")), Identifier.of(MOD_ID, name)))));
         return registered;
     }
 

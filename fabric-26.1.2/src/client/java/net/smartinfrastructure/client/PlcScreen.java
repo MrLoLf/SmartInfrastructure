@@ -33,25 +33,35 @@ public class PlcScreen extends Screen {
         PlcNodeType[] allTypes = PlcNodeType.values();
         for (int i = 0; i < allTypes.length; i++) {
             PlcNodeType type = allTypes[i];
-            int col = i / 9;
-            int row = i % 9;
+            int col = i % 3;
+            int row = i / 3;
             addRenderableWidget(Button.builder(Component.literal("Add " + type.name()), b -> addNode(type))
-                    .bounds(10 + col * 200, 24 + row * 22, 190, 20).build());
+                    .bounds(10 + col * 155, 12 + row * 20, 145, 18).build());
         }
-        int by = height - 130;
-        addRenderableWidget(Button.builder(Component.literal("Param -"), b -> adjustParam(-1)).bounds(10, by, 80, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Param +"), b -> adjustParam(1)).bounds(100, by, 80, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Input 0: next source"), b -> cycleInput(0)).bounds(10, by + 24, 170, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Input 1: next source"), b -> cycleInput(1)).bounds(10, by + 48, 170, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Remove selected"), b -> removeSelected()).bounds(10, by + 72, 170, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Send program"), b -> send()).bounds(10, by + 96, 170, 20).build());
+        int by = height - 46;
+        addRenderableWidget(Button.builder(Component.literal("Param -"), b -> adjustParam(-1)).bounds(10, by, 120, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Param +"), b -> adjustParam(1)).bounds(140, by, 120, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Input 0: next source"), b -> cycleInput(0)).bounds(270, by, 120, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Input 1: next source"), b -> cycleInput(1)).bounds(10, height - 24, 120, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Remove selected"), b -> removeSelected()).bounds(140, height - 24, 120, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Send program"), b -> send()).bounds(270, height - 24, 120, 20).build());
 
-        int lx = 430, ly = 24;
-        for (Payloads.NodeData n : nodes) {
-            addRenderableWidget(Button.builder(Component.literal("#" + n.id() + " " + n.type().name()), b -> selectedId = n.id())
-                    .bounds(lx, ly, 260, 20).build());
-            ly += 22;
-            if (ly > height - 40) break;
+        if (width < 520) {
+            int lx2 = 10;
+            for (Payloads.NodeData n : nodes) {
+                addRenderableWidget(Button.builder(Component.literal("#" + n.id() + " " + n.type().name()), b -> selectedId = n.id())
+                        .bounds(lx2, height - 70, 95, 18).build());
+                lx2 += 100;
+                if (lx2 > width - 95) break;
+            }
+        } else {
+            int lx = Math.max(10, width - 175), ly = 12;
+            for (Payloads.NodeData n : nodes) {
+                addRenderableWidget(Button.builder(Component.literal("#" + n.id() + " " + n.type().name()), b -> selectedId = n.id())
+                        .bounds(lx, ly, 165, 18).build());
+                ly += 20;
+                if (ly > height - 52) break;
+            }
         }
     }
 

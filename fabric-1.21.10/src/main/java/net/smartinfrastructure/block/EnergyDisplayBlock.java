@@ -14,7 +14,7 @@ import net.smartinfrastructure.network.Payloads;
 
 public class EnergyDisplayBlock extends Block {
     public EnergyDisplayBlock() {
-        super(Settings.create().hardness(1.0f).resistance(3.0f).nonOpaque());
+        super(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.block.Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "energy_display"))).hardness(1.0f).resistance(3.0f).nonOpaque());
     }
 
     @Override

@@ -13,7 +13,7 @@ import net.smartinfrastructure.entity.TntEntityHelper;
 
 public class TntRemoteBlock extends Block {
     public TntRemoteBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(2.0f, 4.0f).noCollission());
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "tnt_remote"))).strength(2.0f, 4.0f).noCollission());
     }
 
     public TntRemoteBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {

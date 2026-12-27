@@ -20,7 +20,7 @@ public class EnergyStorageBlock extends BlockWithEntity {
         return CODEC;
     }
     public EnergyStorageBlock() {
-        this(Settings.create().hardness(4.0f).resistance(8.0f));
+        this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "energy_storage"))).hardness(4.0f).resistance(8.0f));
     }
 
     public EnergyStorageBlock(AbstractBlock.Settings settings) {

@@ -14,7 +14,7 @@ import net.smartinfrastructure.entity.TntEntityHelper;
 
 public class TntRemoteBlock extends Block {
     public TntRemoteBlock() {
-        super(Settings.create().hardness(2.0f).resistance(4.0f).nonOpaque());
+        super(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.block.Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "tnt_remote"))).hardness(2.0f).resistance(4.0f).nonOpaque());
     }
 
     @Override

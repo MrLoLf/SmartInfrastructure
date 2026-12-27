@@ -23,7 +23,7 @@ public class WeatherSensorBlock extends BlockWithEntity {
     public static final com.mojang.serialization.MapCodec<WeatherSensorBlock> CODEC = createCodec(settings -> new WeatherSensorBlock(settings));
 
     public WeatherSensorBlock() {
-        this(Settings.create().hardness(3.5f).resistance(6.0f).nonOpaque());
+        this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "weather_sensor"))).hardness(3.5f).resistance(6.0f).nonOpaque());
     }
 
     public WeatherSensorBlock(AbstractBlock.Settings settings) {

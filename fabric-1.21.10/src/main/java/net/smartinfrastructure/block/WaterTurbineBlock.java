@@ -18,7 +18,7 @@ public class WaterTurbineBlock extends BlockWithEntity {
     }
     public static final com.mojang.serialization.MapCodec<WaterTurbineBlock> CODEC = createCodec(settings -> new WaterTurbineBlock(settings));
 
-    public WaterTurbineBlock() { this(Settings.create().hardness(2.0f).resistance(4.0f).nonOpaque()); }
+    public WaterTurbineBlock() { this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "water_turbine"))).hardness(2.0f).resistance(4.0f).nonOpaque()); }
     public WaterTurbineBlock(AbstractBlock.Settings settings) { super(settings); }
     @Override protected com.mojang.serialization.MapCodec<? extends WaterTurbineBlock> getCodec() { return CODEC; }
     @Override public BlockEntity createBlockEntity(BlockPos pos, BlockState state) { return new WaterTurbineBlockEntity(pos, state); }

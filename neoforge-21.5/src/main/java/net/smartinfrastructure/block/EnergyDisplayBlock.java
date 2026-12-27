@@ -13,7 +13,7 @@ import net.smartinfrastructure.network.Payloads;
 
 public class EnergyDisplayBlock extends Block {
     public EnergyDisplayBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(1.0f, 3.0f).noCollission());
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "energy_display"))).strength(1.0f, 3.0f).noCollission());
     }
 
     public EnergyDisplayBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {

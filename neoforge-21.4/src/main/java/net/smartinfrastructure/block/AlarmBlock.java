@@ -14,7 +14,7 @@ public class AlarmBlock extends Block {
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
 
     public AlarmBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(1.0f, 3.0f).noCollission());
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "alarm"))).strength(1.0f, 3.0f).noCollission());
     }
 
     public AlarmBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {

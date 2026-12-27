@@ -21,7 +21,7 @@ public class AutoFarmBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<AutoFarmBlock> CODEC = simpleCodec(AutoFarmBlock::new);
 
     public AutoFarmBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "auto_farm")))
             .strength(2.0f, 4.0f).noCollission());
     }
 

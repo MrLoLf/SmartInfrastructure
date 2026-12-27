@@ -31,7 +31,7 @@ public class WirelessReceiverBlock extends BlockWithEntity {
     public static final IntProperty POWER = IntProperty.of("power", 0, 15);
 
     public WirelessReceiverBlock() {
-        this(Settings.create().hardness(3.5f).resistance(6.0f).nonOpaque());
+        this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "wireless_receiver"))).hardness(3.5f).resistance(6.0f).nonOpaque());
         setDefaultState(getStateManager().getDefaultState().with(CHANNEL, 0).with(POWER, 0));
     }
 

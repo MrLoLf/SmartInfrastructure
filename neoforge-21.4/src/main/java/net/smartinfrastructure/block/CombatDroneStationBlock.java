@@ -25,7 +25,7 @@ public class CombatDroneStationBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<CombatDroneStationBlock> CODEC = simpleCodec(CombatDroneStationBlock::new);
 
     public CombatDroneStationBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(3.5f, 5.5f).noCollission());
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "combat_drone_station"))).strength(3.5f, 5.5f).noCollission());
     }
 
     public CombatDroneStationBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {

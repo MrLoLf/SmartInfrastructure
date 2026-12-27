@@ -21,7 +21,7 @@ public class SignalAmplifierBlock extends BlockWithEntity {
     public static final IntProperty SIGNAL = IntProperty.of("signal", 0, 15);
     public static final com.mojang.serialization.MapCodec<SignalAmplifierBlock> CODEC = createCodec(settings -> new SignalAmplifierBlock(settings));
 
-    public SignalAmplifierBlock() { this(Settings.create().hardness(3.5f).resistance(6.0f).nonOpaque()); }
+    public SignalAmplifierBlock() { this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "signal_amplifier"))).hardness(3.5f).resistance(6.0f).nonOpaque()); }
     public SignalAmplifierBlock(AbstractBlock.Settings settings) {
         super(settings);
         setDefaultState(getStateManager().getDefaultState().with(SIGNAL, 0));

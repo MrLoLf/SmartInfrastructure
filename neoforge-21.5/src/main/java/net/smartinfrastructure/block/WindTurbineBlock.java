@@ -21,7 +21,7 @@ public class WindTurbineBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<WindTurbineBlock> CODEC = simpleCodec(WindTurbineBlock::new);
 
     public WindTurbineBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "wind_turbine")))
             .strength(2.0f, 4.0f).noCollission());
     }
 

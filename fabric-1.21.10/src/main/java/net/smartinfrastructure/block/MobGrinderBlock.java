@@ -18,7 +18,7 @@ public class MobGrinderBlock extends BlockWithEntity {
     }
     public static final com.mojang.serialization.MapCodec<MobGrinderBlock> CODEC = createCodec(settings -> new MobGrinderBlock(settings));
 
-    public MobGrinderBlock() { this(Settings.create().hardness(3.5f).resistance(6.0f).nonOpaque()); }
+    public MobGrinderBlock() { this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "mob_grinder"))).hardness(3.5f).resistance(6.0f).nonOpaque()); }
     public MobGrinderBlock(AbstractBlock.Settings settings) { super(settings); }
     @Override protected com.mojang.serialization.MapCodec<? extends MobGrinderBlock> getCodec() { return CODEC; }
     @Override public BlockEntity createBlockEntity(BlockPos pos, BlockState state) { return new MobGrinderBlockEntity(pos, state); }

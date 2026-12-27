@@ -28,9 +28,23 @@ registerDefaultState(this.stateDefinition.any().setValue(POWERED, false));
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide()) {
-            level.setBlock(pos, state.setValue(POWERED, !state.getValue(POWERED)), 3);
+            boolean next = !state.getValue(POWERED);
+            if (next && !hasPower(level, pos)) return InteractionResult.FAIL; // blackout: grid empty
+            level.setBlock(pos, state.setValue(POWERED, next), 3);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** Blackout check: lights stay off while adjacent energy storage is empty. */
+    private static boolean hasPower(Level level, BlockPos pos) {
+        boolean foundStorage = false;
+        for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
+            if (level.getBlockEntity(pos.relative(dir)) instanceof net.smartinfrastructure.blockentity.EnergyStorageBlockEntity storage) {
+                foundStorage = true;
+                if (storage.energy() > 0) return true;
+            }
+        }
+        return !foundStorage; // no storage adjacent: standalone toggle
     }
 
     public static void toggle(Level level, BlockPos pos) {

@@ -21,7 +21,7 @@ public class EnergyCapacitorBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<EnergyCapacitorBlock> CODEC = simpleCodec(EnergyCapacitorBlock::new);
 
     public EnergyCapacitorBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "energy_capacitor")))
             .strength(5.0f, 7.0f).noCollission());
     }
 

@@ -32,7 +32,7 @@ public class WirelessTransmitterBlock extends BlockWithEntity {
     public static final IntProperty CHANNEL = IntProperty.of("channel", 0, 15);
 
     public WirelessTransmitterBlock() {
-        this(Settings.create().hardness(3.5f).resistance(6.0f).nonOpaque());
+        this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "wireless_transmitter"))).hardness(3.5f).resistance(6.0f).nonOpaque());
         setDefaultState(getStateManager().getDefaultState().with(CHANNEL, 0));
     }
 

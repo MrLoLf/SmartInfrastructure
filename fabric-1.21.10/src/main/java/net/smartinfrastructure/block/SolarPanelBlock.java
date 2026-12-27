@@ -24,7 +24,7 @@ public class SolarPanelBlock extends BlockWithEntity {
         return CODEC;
     }
     public SolarPanelBlock() {
-        this(Settings.create().hardness(2.0f).resistance(4.0f).nonOpaque());
+        this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "solar_panel"))).hardness(2.0f).resistance(4.0f).nonOpaque());
     }
 
     public SolarPanelBlock(AbstractBlock.Settings settings) {

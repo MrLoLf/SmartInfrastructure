@@ -15,8 +15,11 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
 import net.smartinfrastructure.SmartInfrastructure;
+import net.smartinfrastructure.client.PlcScreen;
 import net.smartinfrastructure.entity.CombatDroneEntity;
 import net.smartinfrastructure.entity.MiningDroneEntity;
+import net.smartinfrastructure.network.Payloads;
+import net.smartinfrastructure.plc.PlcNodeType;
 
 import java.io.File;
 import java.lang.reflect.Field;
@@ -146,11 +149,36 @@ public class ScreenshotHarness implements ClientModInitializer {
             case 8 -> {
                 if (++counter >= 40) {
                     shoot(client, "drones.png");
-                    stage = 9;
+                    stage = 10;
                     counter = 0;
                 }
             }
-            case 9 -> {
+            case 10 -> {
+                if (++counter >= 20) {
+                    // Place a PLC controller and open its editor GUI.
+                    BlockPos plcPos = new BlockPos(0, groundY + 1, 2);
+                    client.getServer().getWorld(World.OVERWORLD).setBlockState(
+                            plcPos, SmartInfrastructure.PLC_CONTROLLER.getDefaultState(), 3);
+                    var sp = client.getServer().getPlayerManager().getPlayerList().get(0);
+                    sp.teleport(client.getServer().getWorld(World.OVERWORLD), 0.5, groundY + 1.0, 4.5, 180, 0);
+                    java.util.List<Payloads.NodeData> sample = java.util.List.of(
+                            new Payloads.NodeData(1, PlcNodeType.CONSTANT, 7, java.util.List.of()),
+                            new Payloads.NodeData(2, PlcNodeType.INPUT_REDSTONE, 0, java.util.List.of()),
+                            new Payloads.NodeData(3, PlcNodeType.AND, 0, java.util.List.of(1, 2)),
+                            new Payloads.NodeData(4, PlcNodeType.OUTPUT, 0, java.util.List.of(3)));
+                    client.setScreen(new PlcScreen(plcPos, sample));
+                    stage = 11;
+                    counter = 0;
+                }
+            }
+            case 11 -> {
+                if (++counter >= 30) {
+                    shoot(client, "plc-gui.png");
+                    stage = 12;
+                    counter = 0;
+                }
+            }
+            case 12 -> {
                 if (++counter >= 20) {
                     LOGGER.warning("Screenshot harness done - stopping client");
                     client.stop();

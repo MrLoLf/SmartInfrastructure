@@ -25,7 +25,7 @@ public class DroneStationBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<DroneStationBlock> CODEC = simpleCodec(DroneStationBlock::new);
 
     public DroneStationBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(3.5f, 5.5f).noCollission());
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "drone_station"))).strength(3.5f, 5.5f).noCollission());
     }
 
     public DroneStationBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
@@ -43,6 +43,12 @@ public class DroneStationBlock extends BaseEntityBlock {
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof DroneStationBlockEntity be) {
+            if (player.isCrouching()) {
+                be.addWaypoint(player.blockPosition());
+                player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                        "Waypoint added (" + be.waypoints().size() + " total)"), false);
+                return InteractionResult.SUCCESS;
+            }
             if (be.droneUuid() != null) {
                 Entity droneEntity = level instanceof net.minecraft.server.level.ServerLevel serverLevel ? serverLevel.getEntity(be.droneUuid()) : null;
                 if (droneEntity != null) droneEntity.discard();

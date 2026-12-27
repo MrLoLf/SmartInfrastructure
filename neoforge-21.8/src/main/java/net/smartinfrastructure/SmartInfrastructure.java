@@ -74,27 +74,27 @@ public class SmartInfrastructure {
     public static final DeferredHolder<Block, MiningDrillBlock> MINING_DRILL = BLOCKS.register("mining_drill", () -> new MiningDrillBlock());
 
     // Items
-    public static final DeferredHolder<Item, RemoteTabletItem> REMOTE_TABLET = ITEMS.register("remote_tablet", () -> new RemoteTabletItem(new Item.Properties()));
-    public static final DeferredHolder<Item, EnergyCellItem> ENERGY_CELL = ITEMS.register("energy_cell", () -> new EnergyCellItem(new Item.Properties()));
-    public static final DeferredHolder<Item, WirelessRemoteItem> WIRELESS_REMOTE = ITEMS.register("wireless_remote", () -> new WirelessRemoteItem(new Item.Properties()));
-    public static final DeferredHolder<Item, PlcProgrammerItem> PLC_PROGRAMMER = ITEMS.register("plc_programmer", () -> new PlcProgrammerItem(new Item.Properties()));
-    public static final DeferredHolder<Item, MiningDroneUpgradeItem> MINING_DRONE_UPGRADE = ITEMS.register("mining_drone_upgrade", () -> new MiningDroneUpgradeItem(new Item.Properties()));
-    public static final DeferredHolder<Item, ExplosiveMiningChargeItem> EXPLOSIVE_MINING_CHARGE = ITEMS.register("explosive_mining_charge", () -> new ExplosiveMiningChargeItem(new Item.Properties()));
-    public static final DeferredHolder<Item, UpgradeCardItem> UPGRADE_CARD_1 = ITEMS.register("upgrade_card_1", () -> new UpgradeCardItem(new Item.Properties(), 1));
-    public static final DeferredHolder<Item, UpgradeCardItem> UPGRADE_CARD_2 = ITEMS.register("upgrade_card_2", () -> new UpgradeCardItem(new Item.Properties(), 2));
-    public static final DeferredHolder<Item, UpgradeCardItem> UPGRADE_CARD_3 = ITEMS.register("upgrade_card_3", () -> new UpgradeCardItem(new Item.Properties(), 3));
-    public static final DeferredHolder<Item, UpgradeCardItem> UPGRADE_CARD_4 = ITEMS.register("upgrade_card_4", () -> new UpgradeCardItem(new Item.Properties(), 4));
-    public static final DeferredHolder<Item, UpgradeCardItem> UPGRADE_CARD_5 = ITEMS.register("upgrade_card_5", () -> new UpgradeCardItem(new Item.Properties(), 5));
-    public static final DeferredHolder<Item, Item> REINFORCED_ALLOY = ITEMS.register("reinforced_alloy", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> ADVANCED_ALLOY = ITEMS.register("advanced_alloy", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> NANO_ALLOY = ITEMS.register("nano_alloy", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> QUANTUM_ALLOY = ITEMS.register("quantum_alloy", () -> new Item(new Item.Properties()));
-    public static final DeferredHolder<Item, Item> SINGULARITY_ALLOY = ITEMS.register("singularity_alloy", () -> new Item(new Item.Properties()));
+    public static final DeferredHolder<Item, RemoteTabletItem> REMOTE_TABLET = ITEMS.register("remote_tablet", () -> new RemoteTabletItem(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "remote_tablet")))));
+    public static final DeferredHolder<Item, EnergyCellItem> ENERGY_CELL = ITEMS.register("energy_cell", () -> new EnergyCellItem(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "energy_cell")))));
+    public static final DeferredHolder<Item, WirelessRemoteItem> WIRELESS_REMOTE = ITEMS.register("wireless_remote", () -> new WirelessRemoteItem(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "wireless_remote")))));
+    public static final DeferredHolder<Item, PlcProgrammerItem> PLC_PROGRAMMER = ITEMS.register("plc_programmer", () -> new PlcProgrammerItem(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "plc_programmer")))));
+    public static final DeferredHolder<Item, MiningDroneUpgradeItem> MINING_DRONE_UPGRADE = ITEMS.register("mining_drone_upgrade", () -> new MiningDroneUpgradeItem(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "mining_drone_upgrade")))));
+    public static final DeferredHolder<Item, ExplosiveMiningChargeItem> EXPLOSIVE_MINING_CHARGE = ITEMS.register("explosive_mining_charge", () -> new ExplosiveMiningChargeItem(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "explosive_mining_charge")))));
+    public static final DeferredHolder<Item, UpgradeCardItem> UPGRADE_CARD_1 = ITEMS.register("upgrade_card_1", () -> new UpgradeCardItem(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "upgrade_card_1"))), 1));
+    public static final DeferredHolder<Item, UpgradeCardItem> UPGRADE_CARD_2 = ITEMS.register("upgrade_card_2", () -> new UpgradeCardItem(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "upgrade_card_2"))), 2));
+    public static final DeferredHolder<Item, UpgradeCardItem> UPGRADE_CARD_3 = ITEMS.register("upgrade_card_3", () -> new UpgradeCardItem(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "upgrade_card_3"))), 3));
+    public static final DeferredHolder<Item, UpgradeCardItem> UPGRADE_CARD_4 = ITEMS.register("upgrade_card_4", () -> new UpgradeCardItem(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "upgrade_card_4"))), 4));
+    public static final DeferredHolder<Item, UpgradeCardItem> UPGRADE_CARD_5 = ITEMS.register("upgrade_card_5", () -> new UpgradeCardItem(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "upgrade_card_5"))), 5));
+    public static final DeferredHolder<Item, Item> REINFORCED_ALLOY = ITEMS.register("reinforced_alloy", () -> new Item(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "reinforced_alloy")))));
+    public static final DeferredHolder<Item, Item> ADVANCED_ALLOY = ITEMS.register("advanced_alloy", () -> new Item(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "advanced_alloy")))));
+    public static final DeferredHolder<Item, Item> NANO_ALLOY = ITEMS.register("nano_alloy", () -> new Item(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "nano_alloy")))));
+    public static final DeferredHolder<Item, Item> QUANTUM_ALLOY = ITEMS.register("quantum_alloy", () -> new Item(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "quantum_alloy")))));
+    public static final DeferredHolder<Item, Item> SINGULARITY_ALLOY = ITEMS.register("singularity_alloy", () -> new Item(new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MOD_ID, "singularity_alloy")))));
 
     // Block items for all blocks (registered after blocks)
     static {
         for (DeferredHolder<Block, ?> holder : BLOCKS.getEntries()) {
-            ITEMS.register(holder.getId().getPath(), () -> new BlockItem(holder.get(), new Item.Properties()));
+            ITEMS.register(holder.getId().getPath(), () -> new BlockItem(holder.get(), new Item.Properties().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, holder.getId()))));
         }
     }
 

@@ -28,7 +28,7 @@ public class LightSensorBlock extends BlockWithEntity {
     public static final IntProperty SIGNAL = IntProperty.of("signal", 0, 15);
 
     public LightSensorBlock() {
-        this(Settings.create().hardness(3.5f).resistance(6.0f).nonOpaque());
+        this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "light_sensor"))).hardness(3.5f).resistance(6.0f).nonOpaque());
         setDefaultState(getStateManager().getDefaultState().with(SIGNAL, 0));
     }
 

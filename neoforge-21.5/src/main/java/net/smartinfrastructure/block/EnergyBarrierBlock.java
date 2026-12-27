@@ -28,7 +28,7 @@ public class EnergyBarrierBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<EnergyBarrierBlock> CODEC = simpleCodec(EnergyBarrierBlock::new);
 
     public EnergyBarrierBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(1.0f, 3.0f).noCollission());
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "energy_barrier"))).strength(1.0f, 3.0f).noCollission());
     }
 
     public EnergyBarrierBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {

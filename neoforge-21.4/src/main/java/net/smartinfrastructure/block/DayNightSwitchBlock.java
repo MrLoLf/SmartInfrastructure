@@ -10,7 +10,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 public class DayNightSwitchBlock extends Block {
     public DayNightSwitchBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(1.0f, 3.0f).noCollission());
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "day_night_switch"))).strength(1.0f, 3.0f).noCollission());
     }
 
     public DayNightSwitchBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {

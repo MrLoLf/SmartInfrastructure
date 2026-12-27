@@ -21,7 +21,7 @@ public class SolarPanelBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<SolarPanelBlock> CODEC = simpleCodec(SolarPanelBlock::new);
 
     public SolarPanelBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "solar_panel")))
             .strength(2.0f, 4.0f).noCollission());
     }
 

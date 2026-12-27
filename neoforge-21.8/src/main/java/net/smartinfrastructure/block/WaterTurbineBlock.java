@@ -21,7 +21,7 @@ public class WaterTurbineBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<WaterTurbineBlock> CODEC = simpleCodec(WaterTurbineBlock::new);
 
     public WaterTurbineBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "water_turbine")))
             .strength(2.0f, 4.0f).noCollission());
     }
 

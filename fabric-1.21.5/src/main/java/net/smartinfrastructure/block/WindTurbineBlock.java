@@ -18,7 +18,7 @@ public class WindTurbineBlock extends BlockWithEntity {
     }
     public static final com.mojang.serialization.MapCodec<WindTurbineBlock> CODEC = createCodec(settings -> new WindTurbineBlock(settings));
 
-    public WindTurbineBlock() { this(Settings.create().hardness(2.0f).resistance(4.0f).nonOpaque()); }
+    public WindTurbineBlock() { this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "wind_turbine"))).hardness(2.0f).resistance(4.0f).nonOpaque()); }
     public WindTurbineBlock(AbstractBlock.Settings settings) { super(settings); }
     @Override protected com.mojang.serialization.MapCodec<? extends WindTurbineBlock> getCodec() { return CODEC; }
     @Override public BlockEntity createBlockEntity(BlockPos pos, BlockState state) { return new WindTurbineBlockEntity(pos, state); }

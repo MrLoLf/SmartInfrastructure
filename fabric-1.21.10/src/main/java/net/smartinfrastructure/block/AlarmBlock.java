@@ -16,7 +16,7 @@ public class AlarmBlock extends Block {
             net.minecraft.state.property.BooleanProperty.of("powered");
 
     public AlarmBlock() {
-        super(Settings.create().hardness(1.0f).resistance(3.0f).nonOpaque());
+        super(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.block.Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "alarm"))).hardness(1.0f).resistance(3.0f).nonOpaque());
         setDefaultState(getStateManager().getDefaultState().with(POWERED, false));
     }
 

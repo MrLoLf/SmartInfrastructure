@@ -18,7 +18,7 @@ public class CoalReactorBlock extends BlockWithEntity {
     }
     public static final com.mojang.serialization.MapCodec<CoalReactorBlock> CODEC = createCodec(settings -> new CoalReactorBlock(settings));
 
-    public CoalReactorBlock() { this(Settings.create().hardness(4.0f).resistance(6.0f).nonOpaque()); }
+    public CoalReactorBlock() { this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "coal_reactor"))).hardness(4.0f).resistance(6.0f).nonOpaque()); }
     public CoalReactorBlock(AbstractBlock.Settings settings) { super(settings); }
     @Override protected com.mojang.serialization.MapCodec<? extends CoalReactorBlock> getCodec() { return CODEC; }
     @Override public BlockEntity createBlockEntity(BlockPos pos, BlockState state) { return new CoalReactorBlockEntity(pos, state); }

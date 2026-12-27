@@ -25,7 +25,7 @@ public class RemoteTriggerBlock extends BaseEntityBlock {
             net.minecraft.world.level.block.state.properties.IntegerProperty.create("signal", 0, 15);
 
     public RemoteTriggerBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "remote_trigger")))
             .strength(3.5f, 5.5f).noCollission());
     }
 

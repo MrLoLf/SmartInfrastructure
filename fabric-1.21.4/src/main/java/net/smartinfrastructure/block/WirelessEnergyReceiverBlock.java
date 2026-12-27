@@ -23,7 +23,7 @@ public class WirelessEnergyReceiverBlock extends BlockWithEntity {
     public static final com.mojang.serialization.MapCodec<WirelessEnergyReceiverBlock> CODEC = createCodec(settings -> new WirelessEnergyReceiverBlock(settings));
 
     public WirelessEnergyReceiverBlock() {
-        this(Settings.create().hardness(3.5f).resistance(6.0f).nonOpaque());
+        this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "wireless_energy_receiver"))).hardness(3.5f).resistance(6.0f).nonOpaque());
     }
 
     public WirelessEnergyReceiverBlock(AbstractBlock.Settings settings) {

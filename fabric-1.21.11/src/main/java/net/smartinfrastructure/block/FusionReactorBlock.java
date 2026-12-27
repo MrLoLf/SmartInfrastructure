@@ -18,7 +18,7 @@ public class FusionReactorBlock extends BlockWithEntity {
     }
     public static final com.mojang.serialization.MapCodec<FusionReactorBlock> CODEC = createCodec(settings -> new FusionReactorBlock(settings));
 
-    public FusionReactorBlock() { this(Settings.create().hardness(4.0f).resistance(8.0f).nonOpaque()); }
+    public FusionReactorBlock() { this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "fusion_reactor"))).hardness(4.0f).resistance(8.0f).nonOpaque()); }
     public FusionReactorBlock(AbstractBlock.Settings settings) { super(settings); }
     @Override protected com.mojang.serialization.MapCodec<? extends FusionReactorBlock> getCodec() { return CODEC; }
     @Override public BlockEntity createBlockEntity(BlockPos pos, BlockState state) { return new FusionReactorBlockEntity(pos, state); }

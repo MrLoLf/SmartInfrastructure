@@ -21,7 +21,7 @@ public class EnergyStorageBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<EnergyStorageBlock> CODEC = simpleCodec(EnergyStorageBlock::new);
 
     public EnergyStorageBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "energy_storage")))
             .strength(4.0f, 6.0f).noCollission());
     }
 

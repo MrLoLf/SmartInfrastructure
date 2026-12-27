@@ -21,7 +21,7 @@ public class KineticWheelBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<KineticWheelBlock> CODEC = simpleCodec(KineticWheelBlock::new);
 
     public KineticWheelBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "kinetic_wheel")))
             .strength(2.0f, 4.0f).noCollission());
     }
 

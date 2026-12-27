@@ -3,6 +3,7 @@ package net.smartinfrastructure;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.BlockItem;
@@ -130,15 +131,16 @@ public class SmartInfrastructure implements ModInitializer {
     private static <T extends Block> T registerBlock(String name,
             java.util.function.Function<net.minecraft.world.level.block.state.BlockBehaviour.Properties, T> factory,
             java.util.function.Function<net.minecraft.world.level.block.state.BlockBehaviour.Properties, net.minecraft.world.level.block.state.BlockBehaviour.Properties> propsFn) {
-        T block = factory.apply(propsFn.apply(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()));
+        ResourceKey<Block> key = ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, name));
+        T block = factory.apply(propsFn.apply(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(key)));
         Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(MOD_ID, name), block);
-        Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name), new BlockItem(block, new Item.Properties()));
+        Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name), new BlockItem(block, new Item.Properties().setId(ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name)))));
         return block;
     }
 
     private static <T extends Item> T registerItem(String name,
             java.util.function.Function<Item.Properties, T> factory) {
-        T item = factory.apply(new Item.Properties());
+        T item = factory.apply(new Item.Properties().setId(ResourceKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name))));
         Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, name), item);
         return item;
     }

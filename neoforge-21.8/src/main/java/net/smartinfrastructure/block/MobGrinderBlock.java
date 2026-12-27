@@ -21,7 +21,7 @@ public class MobGrinderBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<MobGrinderBlock> CODEC = simpleCodec(MobGrinderBlock::new);
 
     public MobGrinderBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "mob_grinder")))
             .strength(3.0f, 5.0f).noCollission());
     }
 

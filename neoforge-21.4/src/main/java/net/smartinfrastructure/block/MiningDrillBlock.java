@@ -26,7 +26,7 @@ public class MiningDrillBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<MiningDrillBlock> CODEC = simpleCodec(MiningDrillBlock::new);
 
     public MiningDrillBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(3.0f, 5.0f).noCollission());
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "mining_drill"))).strength(3.0f, 5.0f).noCollission());
     }
 
     public MiningDrillBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {

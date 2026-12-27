@@ -30,7 +30,7 @@ public class PlcControllerBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<PlcControllerBlock> CODEC = simpleCodec(PlcControllerBlock::new);
 
     public PlcControllerBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(3.5f, 5.5f).noCollission());
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "plc_controller"))).strength(3.5f, 5.5f).noCollission());
     }
 
     public PlcControllerBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {

@@ -18,7 +18,7 @@ public class SmartDoorBlock extends Block {
             net.minecraft.state.property.BooleanProperty.of("open");
 
     public SmartDoorBlock() {
-        super(Settings.create().hardness(2.5f).resistance(4.0f).nonOpaque());
+        super(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<net.minecraft.block.Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "smart_door"))).hardness(2.5f).resistance(4.0f).nonOpaque());
         setDefaultState(getStateManager().getDefaultState().with(OPEN, false));
     }
 

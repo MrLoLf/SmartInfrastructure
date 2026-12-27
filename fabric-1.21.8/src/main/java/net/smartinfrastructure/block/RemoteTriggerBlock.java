@@ -21,7 +21,7 @@ public class RemoteTriggerBlock extends BlockWithEntity {
     public static final IntProperty SIGNAL = IntProperty.of("signal", 0, 15);
     public static final com.mojang.serialization.MapCodec<RemoteTriggerBlock> CODEC = createCodec(settings -> new RemoteTriggerBlock(settings));
 
-    public RemoteTriggerBlock() { this(Settings.create().hardness(2.0f).resistance(4.0f).nonOpaque()); }
+    public RemoteTriggerBlock() { this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "remote_trigger"))).hardness(2.0f).resistance(4.0f).nonOpaque()); }
     public RemoteTriggerBlock(AbstractBlock.Settings settings) {
         super(settings);
         setDefaultState(getStateManager().getDefaultState().with(SIGNAL, 0));

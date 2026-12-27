@@ -12,6 +12,23 @@ public class DroneStationBlockEntity extends BlockEntity implements Upgradeable 
     private UUID droneUuid;
     private boolean upgraded;
     private int upgradeTier;
+    private final java.util.List<BlockPos> waypoints = new java.util.ArrayList<>();
+
+    public java.util.List<BlockPos> waypoints() {
+        return java.util.Collections.unmodifiableList(waypoints);
+    }
+
+    /** Add a patrol waypoint (max 8). */
+    public void addWaypoint(BlockPos pos) {
+        if (pos != null && waypoints.size() < 8 && !waypoints.contains(pos)) {
+            waypoints.add(pos);
+            markDirty();
+        }
+    }
+
+    public void clearWaypoints() {
+        if (!waypoints.isEmpty()) { waypoints.clear(); markDirty(); }
+    }
 
     public DroneStationBlockEntity(BlockPos pos, BlockState state) {
         super(SmartInfrastructure.DRONE_STATION_BE, pos, state);

@@ -18,7 +18,7 @@ public class SmartDoorBlock extends Block {
     public static final BooleanProperty OPEN = BooleanProperty.create("open");
 
     public SmartDoorBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(2.5f, 4.0f));
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "smart_door"))).strength(2.5f, 4.0f));
     }
 
     public SmartDoorBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {

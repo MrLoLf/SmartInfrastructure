@@ -21,7 +21,7 @@ public class OreDetectorBlock extends BlockWithEntity {
     public static final IntProperty SIGNAL = IntProperty.of("signal", 0, 15);
     public static final com.mojang.serialization.MapCodec<OreDetectorBlock> CODEC = createCodec(settings -> new OreDetectorBlock(settings));
 
-    public OreDetectorBlock() { this(Settings.create().hardness(3.5f).resistance(6.0f).nonOpaque()); }
+    public OreDetectorBlock() { this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "ore_detector"))).hardness(3.5f).resistance(6.0f).nonOpaque()); }
     public OreDetectorBlock(AbstractBlock.Settings settings) {
         super(settings);
         setDefaultState(getStateManager().getDefaultState().with(SIGNAL, 0));

@@ -19,10 +19,18 @@ public class WirelessEnergyReceiverBlockEntity extends BlockEntity implements Ti
         if (world.isClient) return;
         int rate = WirelessEnergyState.getChannel(state.get(WirelessEnergyReceiverBlock.CHANNEL));
         if (rate <= 0) return;
+        // Load balancing: split the channel rate evenly among adjacent storage.
+        java.util.List<SmartInfrastructureAPI.EnergyHandler> targets = new java.util.ArrayList<>();
         for (Direction dir : Direction.values()) {
             if (world.getBlockEntity(pos.offset(dir)) instanceof SmartInfrastructureAPI.EnergyHandler handler) {
-                handler.receiveEnergy(rate, false);
+                targets.add(handler);
             }
+        }
+        if (targets.isEmpty()) return;
+        int per = rate / targets.size();
+        int remainder = rate % targets.size();
+        for (int i = 0; i < targets.size(); i++) {
+            targets.get(i).receiveEnergy(per + (i < remainder ? 1 : 0), false);
         }
     }
 }

@@ -19,10 +19,18 @@ public class WirelessEnergyReceiverBlockEntity extends BlockEntity implements Ti
         if (level.isClientSide()) return;
         int rate = WirelessEnergyState.getChannel(state.getValue(net.smartinfrastructure.block.WirelessEnergyReceiverBlock.CHANNEL));
         if (rate <= 0) return;
+        // Load balancing: split the channel rate evenly among adjacent storage.
+        java.util.List<SmartInfrastructureAPI.EnergyHandler> targets = new java.util.ArrayList<>();
         for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
             if (level.getBlockEntity(pos.relative(dir)) instanceof SmartInfrastructureAPI.EnergyHandler handler) {
-                handler.receiveEnergy(rate, false);
+                targets.add(handler);
             }
+        }
+        if (targets.isEmpty()) return;
+        int per = rate / targets.size();
+        int remainder = rate % targets.size();
+        for (int i = 0; i < targets.size(); i++) {
+            targets.get(i).receiveEnergy(per + (i < remainder ? 1 : 0), false);
         }
     }
 }

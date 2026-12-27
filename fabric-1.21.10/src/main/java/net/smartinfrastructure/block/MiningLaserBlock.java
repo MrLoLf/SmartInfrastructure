@@ -18,7 +18,7 @@ public class MiningLaserBlock extends BlockWithEntity {
     }
     public static final com.mojang.serialization.MapCodec<MiningLaserBlock> CODEC = createCodec(settings -> new MiningLaserBlock(settings));
 
-    public MiningLaserBlock() { this(Settings.create().hardness(3.0f).resistance(5.0f).nonOpaque()); }
+    public MiningLaserBlock() { this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "mining_laser"))).hardness(3.0f).resistance(5.0f).nonOpaque()); }
     public MiningLaserBlock(AbstractBlock.Settings settings) { super(settings); }
     @Override protected com.mojang.serialization.MapCodec<? extends MiningLaserBlock> getCodec() { return CODEC; }
     @Override public BlockEntity createBlockEntity(BlockPos pos, BlockState state) { return new MiningLaserBlockEntity(pos, state); }

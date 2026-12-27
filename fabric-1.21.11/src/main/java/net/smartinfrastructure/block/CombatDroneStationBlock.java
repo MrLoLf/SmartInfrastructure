@@ -22,7 +22,7 @@ public class CombatDroneStationBlock extends BlockWithEntity {
     }
     public static final com.mojang.serialization.MapCodec<CombatDroneStationBlock> CODEC = createCodec(settings -> new CombatDroneStationBlock(settings));
 
-    public CombatDroneStationBlock() { this(Settings.create().hardness(3.5f).resistance(6.0f).nonOpaque()); }
+    public CombatDroneStationBlock() { this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "combat_drone_station"))).hardness(3.5f).resistance(6.0f).nonOpaque()); }
     public CombatDroneStationBlock(AbstractBlock.Settings settings) { super(settings); }
     @Override protected com.mojang.serialization.MapCodec<? extends CombatDroneStationBlock> getCodec() { return CODEC; }
     @Override public BlockEntity createBlockEntity(BlockPos pos, BlockState state) { return new CombatDroneStationBlockEntity(pos, state); }

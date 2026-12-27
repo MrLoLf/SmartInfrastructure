@@ -18,7 +18,7 @@ public class KineticWheelBlock extends BlockWithEntity {
     }
     public static final com.mojang.serialization.MapCodec<KineticWheelBlock> CODEC = createCodec(settings -> new KineticWheelBlock(settings));
 
-    public KineticWheelBlock() { this(Settings.create().hardness(2.0f).resistance(4.0f).nonOpaque()); }
+    public KineticWheelBlock() { this(Settings.create().registryKey(net.minecraft.registry.RegistryKey.<Block>of(net.minecraft.registry.RegistryKey.ofRegistry(net.minecraft.util.Identifier.of("minecraft", "block")), net.minecraft.util.Identifier.of("smartinfrastructure", "kinetic_wheel"))).hardness(2.0f).resistance(4.0f).nonOpaque()); }
     public KineticWheelBlock(AbstractBlock.Settings settings) { super(settings); }
     @Override protected com.mojang.serialization.MapCodec<? extends KineticWheelBlock> getCodec() { return CODEC; }
     @Override public BlockEntity createBlockEntity(BlockPos pos, BlockState state) { return new KineticWheelBlockEntity(pos, state); }

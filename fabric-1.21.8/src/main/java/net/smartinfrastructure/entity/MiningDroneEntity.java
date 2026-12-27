@@ -14,6 +14,9 @@ public class MiningDroneEntity extends Entity {
 
     private BlockPos stationPos = BlockPos.ORIGIN;
     private BlockPos targetPos;
+    private BlockPos pickupTarget;
+    private net.minecraft.item.ItemStack carried = net.minecraft.item.ItemStack.EMPTY;
+    private int waypointIndex;
     private int scanCooldown;
 
     public MiningDroneEntity(EntityType<?> type, World world) {
@@ -58,14 +61,51 @@ public class MiningDroneEntity extends Entity {
         if (targetPos == null && ++scanCooldown % 20 == 0) {
             targetPos = findOre();
         }
-        Vec3d dest = targetPos != null
-                ? new Vec3d(targetPos.getX() + 0.5, targetPos.getY() + 1.5, targetPos.getZ() + 0.5)
-                : new Vec3d(stationPos.getX() + 0.5, stationPos.getY() + 1.5, stationPos.getZ() + 0.5);
+        // Ore first, then item pickup (delivery), then carried-item deposit,
+        // then waypoint patrol, then hover at the station.
+        if (targetPos != null && !net.smartinfrastructure.OreBlocks.isOre(getWorld().getBlockState(targetPos).getBlock())) {
+            targetPos = null;
+        }
+        if (targetPos == null && ++scanCooldown % 20 == 0) {
+            targetPos = findOre();
+            if (targetPos == null) pickupTarget = findItemPickup();
+        }
+        if (targetPos != null) pickupTarget = null;
+        java.util.List<BlockPos> waypoints = stationWaypoints();
+        Vec3d dest;
+        if (targetPos != null) {
+            dest = new Vec3d(targetPos.getX() + 0.5, targetPos.getY() + 1.5, targetPos.getZ() + 0.5);
+        } else if (pickupTarget != null) {
+            dest = new Vec3d(pickupTarget.getX() + 0.5, pickupTarget.getY() + 1.0, pickupTarget.getZ() + 0.5);
+        } else if (!carried.isEmpty()) {
+            dest = new Vec3d(stationPos.getX() + 0.5, stationPos.getY() + 1.5, stationPos.getZ() + 0.5);
+        } else if (!waypoints.isEmpty()) {
+            BlockPos wp = waypoints.get(waypointIndex % waypoints.size());
+            dest = new Vec3d(wp.getX() + 0.5, wp.getY() + 1.5, wp.getZ() + 0.5);
+        } else {
+            dest = new Vec3d(stationPos.getX() + 0.5, stationPos.getY() + 1.5, stationPos.getZ() + 0.5);
+        }
         Vec3d to = dest.subtract(getPos()).normalize().multiply(0.35 * net.smartinfrastructure.UpgradeTiers.speedMultiplier(upgradeTier()));
         setVelocity(to.x, to.y, to.z);
         if (targetPos != null && getPos().distanceTo(dest) < 1.2) {
             getWorld().breakBlock(targetPos, true);
             targetPos = null;
+        } else if (pickupTarget != null && getPos().distanceTo(dest) < 1.2) {
+            for (net.minecraft.entity.ItemEntity item : getWorld().getEntitiesByType(
+                    net.minecraft.util.TypeFilter.instanceOf(net.minecraft.entity.ItemEntity.class),
+                    new net.minecraft.util.math.Box(pickupTarget.getX() - 1.5, pickupTarget.getY() - 1.5,
+                            pickupTarget.getZ() - 1.5, pickupTarget.getX() + 1.5, pickupTarget.getY() + 1.5,
+                            pickupTarget.getZ() + 1.5),
+                    e -> !e.getStack().isEmpty())) {
+                carried = item.getStack().copy();
+                item.discard();
+                break;
+            }
+            pickupTarget = null;
+        } else if (!carried.isEmpty() && getPos().distanceTo(dest) < 1.2) {
+            depositCarried();
+        } else if (!waypoints.isEmpty() && getPos().distanceTo(dest) < 1.2) {
+            waypointIndex++;
         }
     }
 
@@ -79,6 +119,46 @@ public class MiningDroneEntity extends Entity {
 
     private int scanRadius() {
         return (int) (net.smartinfrastructure.ModConfig.DRONE_SCAN_RADIUS * net.smartinfrastructure.UpgradeTiers.rangeMultiplier(upgradeTier()));
+    }
+
+
+    private java.util.List<BlockPos> stationWaypoints() {
+        return getWorld().getBlockEntity(stationPos) instanceof net.smartinfrastructure.blockentity.DroneStationBlockEntity be
+                ? be.waypoints() : java.util.List.of();
+    }
+
+    /** Find a dropped item near the station (delivery pickup). */
+    private BlockPos findItemPickup() {
+        int r = scanRadius();
+        net.minecraft.util.math.Box box = new net.minecraft.util.math.Box(
+                stationPos.getX() - r - 0.5, stationPos.getY() - 4.0, stationPos.getZ() - r - 0.5,
+                stationPos.getX() + r + 1.5, stationPos.getY() + 4.0, stationPos.getZ() + r + 1.5);
+        for (net.minecraft.entity.ItemEntity item : getWorld().getEntitiesByType(
+                net.minecraft.util.TypeFilter.instanceOf(net.minecraft.entity.ItemEntity.class), box,
+                e -> !e.getStack().isEmpty())) {
+            return item.getBlockPos();
+        }
+        return null;
+    }
+
+    /** Deposit carried items into an adjacent chest, or drop them at the station. */
+    private void depositCarried() {
+        for (net.minecraft.util.math.Direction dir : net.minecraft.util.math.Direction.values()) {
+            if (getWorld().getBlockEntity(stationPos.offset(dir)) instanceof net.minecraft.inventory.Inventory inv) {
+                for (int slot = 0; slot < inv.size(); slot++) {
+                    if (inv.getStack(slot).isEmpty()) {
+                        inv.setStack(slot, carried.copy());
+                        inv.markDirty();
+                        carried = net.minecraft.item.ItemStack.EMPTY;
+                        return;
+                    }
+                }
+            }
+        }
+        net.minecraft.entity.ItemEntity drop = new net.minecraft.entity.ItemEntity(
+                getWorld(), stationPos.getX() + 0.5, stationPos.getY() + 1.0, stationPos.getZ() + 0.5, carried.copy());
+        getWorld().spawnEntity(drop);
+        carried = net.minecraft.item.ItemStack.EMPTY;
     }
 
     private BlockPos findOre() {

@@ -21,7 +21,7 @@ public class MiningLaserBlock extends BaseEntityBlock {
     public static final com.mojang.serialization.MapCodec<MiningLaserBlock> CODEC = simpleCodec(MiningLaserBlock::new);
 
     public MiningLaserBlock() {
-        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+        this(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().setId(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("smartinfrastructure", "mining_laser")))
             .strength(3.0f, 5.0f).noCollission());
     }
 
