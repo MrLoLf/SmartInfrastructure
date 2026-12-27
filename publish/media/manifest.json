@@ -1,0 +1,104 @@
+[
+  {
+    "order": 1,
+    "file": "publish/media/drones.png",
+    "title": "Drones",
+    "featured": true
+  },
+  {
+    "order": 2,
+    "file": "publish/media/solar-panel.png",
+    "title": "Solar Panel",
+    "featured": true
+  },
+  {
+    "order": 3,
+    "file": "publish/media/kinetic-wheel-water-turbine.png",
+    "title": "Kinetic Wheel Water Turbine",
+    "featured": true
+  },
+  {
+    "order": 4,
+    "file": "publish/media/plc-gui.png",
+    "title": "Plc Gui",
+    "featured": true
+  },
+  {
+    "order": 5,
+    "file": "publish/media/energy-scada.png",
+    "title": "Energy Scada",
+    "featured": true
+  },
+  {
+    "order": 6,
+    "file": "publish/media/wind-turbine.png",
+    "title": "Wind Turbine",
+    "featured": false
+  },
+  {
+    "order": 7,
+    "file": "publish/media/water-turbine.png",
+    "title": "Water Turbine",
+    "featured": false
+  },
+  {
+    "order": 8,
+    "file": "publish/media/mining-drone.png",
+    "title": "Mining Drone",
+    "featured": false
+  },
+  {
+    "order": 9,
+    "file": "publish/media/combat-drone.png",
+    "title": "Combat Drone",
+    "featured": false
+  },
+  {
+    "order": 10,
+    "file": "publish/media/coal-lava-reactor.png",
+    "title": "Coal Lava Reactor",
+    "featured": false
+  },
+  {
+    "order": 11,
+    "file": "publish/media/smart-home.png",
+    "title": "Smart Home",
+    "featured": false
+  },
+  {
+    "order": 12,
+    "file": "publish/media/wireless-network.png",
+    "title": "Wireless Network",
+    "featured": false
+  },
+  {
+    "order": 13,
+    "file": "publish/media/plc-editor.png",
+    "title": "Plc Editor",
+    "featured": false
+  },
+  {
+    "order": 14,
+    "file": "publish/media/plc-logic-diagram.png",
+    "title": "Plc Logic Diagram",
+    "featured": false
+  },
+  {
+    "order": 15,
+    "file": "publish/media/energy-flow-diagram.png",
+    "title": "Energy Flow Diagram",
+    "featured": false
+  },
+  {
+    "order": 16,
+    "file": "publish/media/remote-tablet.png",
+    "title": "Remote Tablet",
+    "featured": false
+  },
+  {
+    "order": 17,
+    "file": "publish/media/upgrade-cards.png",
+    "title": "Upgrade Cards",
+    "featured": false
+  }
+]

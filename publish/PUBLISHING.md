@@ -36,7 +36,9 @@ https://authors.curseforge.com/#/projects/create/choose-game
 2. Upload `publish/icons/curseforge-icon.png` (128×128) as project icon.
 3. Upload each jar from `~/builds/` with `tools/publish_curseforge.py`
    (see `curseforge.json` for game versions/loaders).
-4. Add gallery images from `publish/gallery/`.
+4. Media/screenshots: upload from `publish/media/` in `manifest.json` order
+   (first 5 featured). No API exists — authors web UI (Media tab) only,
+   requires a logged-in browser session.
 
 ## Modrinth
 
