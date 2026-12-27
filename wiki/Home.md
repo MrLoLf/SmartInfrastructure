@@ -36,6 +36,14 @@ Loaders: **Fabric** (Loader 0.16.14, Fabric API 0.116.19) and **NeoForge**
 
 ![Upgrade Cards I–V](images/upgrade-cards.png)
 
+## In-game screenshots
+
+![Solar Panels](images/ingame/solar-panel.png)
+
+![Kinetic Wheel and Water Turbine](images/ingame/kinetic-wheel-water-turbine.png)
+
+![Drones](images/ingame/drones.png)
+
 ## Wiki
 
 - [[Blocks]] — every block: behaviour, signals, interaction

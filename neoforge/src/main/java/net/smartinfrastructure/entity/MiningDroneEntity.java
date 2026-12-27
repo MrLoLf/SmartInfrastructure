@@ -73,14 +73,33 @@ public class MiningDroneEntity extends Entity {
 
     private BlockPos findOre() {
         int r = scanRadius();
+        BlockPos best = null;
+        int bestPriority = 0;
         for (int dx = -r; dx <= r; dx++) {
             for (int dy = -8; dy <= 8; dy++) {
                 for (int dz = -r; dz <= r; dz++) {
                     BlockPos p = stationPos.offset(dx, dy, dz);
-                    if (OreBlocks.isOre(level().getBlockState(p).getBlock())) return p;
+                    int priority = orePriority(level().getBlockState(p).getBlock());
+                    if (priority > bestPriority) { bestPriority = priority; best = p; }
                 }
             }
         }
-        return null;
+        return best;
     }
+
+    /** Ore value priority: diamond > debris > gold > emerald > iron > redstone/lapis > coal/quartz. */
+    private static int orePriority(net.minecraft.world.level.block.Block block) {
+        if (block == net.minecraft.world.level.block.Blocks.DIAMOND_ORE || block == net.minecraft.world.level.block.Blocks.DEEPSLATE_DIAMOND_ORE) return 100;
+        if (block == net.minecraft.world.level.block.Blocks.ANCIENT_DEBRIS) return 90;
+        if (block == net.minecraft.world.level.block.Blocks.GOLD_ORE || block == net.minecraft.world.level.block.Blocks.DEEPSLATE_GOLD_ORE
+                || block == net.minecraft.world.level.block.Blocks.NETHER_GOLD_ORE) return 80;
+        if (block == net.minecraft.world.level.block.Blocks.EMERALD_ORE || block == net.minecraft.world.level.block.Blocks.DEEPSLATE_EMERALD_ORE) return 70;
+        if (block == net.minecraft.world.level.block.Blocks.IRON_ORE || block == net.minecraft.world.level.block.Blocks.DEEPSLATE_IRON_ORE) return 40;
+        if (block == net.minecraft.world.level.block.Blocks.REDSTONE_ORE || block == net.minecraft.world.level.block.Blocks.DEEPSLATE_REDSTONE_ORE
+                || block == net.minecraft.world.level.block.Blocks.LAPIS_ORE || block == net.minecraft.world.level.block.Blocks.DEEPSLATE_LAPIS_ORE) return 25;
+        if (block == net.minecraft.world.level.block.Blocks.COAL_ORE || block == net.minecraft.world.level.block.Blocks.DEEPSLATE_COAL_ORE
+                || block == net.minecraft.world.level.block.Blocks.NETHER_QUARTZ_ORE) return 15;
+        return net.smartinfrastructure.OreBlocks.isOre(block) ? 10 : 0;
+    }
+
 }

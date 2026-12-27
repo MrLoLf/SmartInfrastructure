@@ -26,5 +26,23 @@ public class WirelessEnergyTransmitterBlockEntity extends BlockEntity implements
         }
         drained += net.smartinfrastructure.EnergyBridge.drainFromProviders(net.smartinfrastructure.ModConfig.WIRELESS_ENERGY_RATE);
         WirelessEnergyState.setChannel(state.get(WirelessEnergyTransmitterBlock.CHANNEL), drained);
+
+    }
+    @Override
+    public void setWorld(World world) {
+        super.setWorld(world);
+        if (world != null && !world.isClient()) {
+            BlockState state = world.getBlockState(getPos());
+            if (state != null) WirelessEnergyState.registerTransmitter(state.get(WirelessEnergyTransmitterBlock.CHANNEL));
+        }
+    }
+
+    @Override
+    public void markRemoved() {
+        try {
+            BlockState state = getCachedState();
+            if (state != null) WirelessEnergyState.unregisterTransmitter(state.get(WirelessEnergyTransmitterBlock.CHANNEL));
+        } catch (Exception ignored) { }
+        super.markRemoved();
     }
 }

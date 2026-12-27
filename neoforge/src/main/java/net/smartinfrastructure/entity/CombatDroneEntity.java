@@ -58,7 +58,7 @@ public class CombatDroneEntity extends Entity {
         }
         if (target == null) {
             AABB box = new AABB(position(), position()).inflate(net.smartinfrastructure.ModConfig.COMBAT_DRONE_ATTACK_RADIUS);
-            java.util.List<LivingEntity> candidates = level().getEntities(EntityTypeTest.forClass(LivingEntity.class), box, e -> e instanceof Monster && e.isAlive());
+            java.util.List<LivingEntity> candidates = level().getEntities(EntityTypeTest.forClass(LivingEntity.class), box, e -> e instanceof net.minecraft.world.entity.monster.Monster && e.isAlive());
             if (!candidates.isEmpty()) {
                 target = candidates.stream().min(java.util.Comparator.comparingDouble(e -> position().distanceTo(e.position()))).orElse(null);
             }

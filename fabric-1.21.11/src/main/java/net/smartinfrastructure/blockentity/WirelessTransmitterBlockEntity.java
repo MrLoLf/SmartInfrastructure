@@ -16,7 +16,29 @@ public class WirelessTransmitterBlockEntity extends BlockEntity implements Ticka
     @Override
     public void tick(World world, BlockPos pos, BlockState state) {
         if (world.isClient()|| !(world instanceof ServerWorld serverWorld)) return;
+        if (!WirelessNetworkState.loaded()) {
+            WirelessNetworkState.load(net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir()
+                    .resolve("smartinfrastructure_wireless.properties"));
+        }
         int signal = world.getReceivedRedstonePower(pos.down());
         WirelessNetworkState.setChannel(state.get(WirelessTransmitterBlock.CHANNEL), signal);
+
+    }
+    @Override
+    public void setWorld(World world) {
+        super.setWorld(world);
+        if (world != null && !world.isClient()) {
+            BlockState state = world.getBlockState(getPos());
+            if (state != null) WirelessNetworkState.registerTransmitter(state.get(WirelessTransmitterBlock.CHANNEL));
+        }
+    }
+
+    @Override
+    public void markRemoved() {
+        try {
+            BlockState state = getCachedState();
+            if (state != null) WirelessNetworkState.unregisterTransmitter(state.get(WirelessTransmitterBlock.CHANNEL));
+        } catch (Exception ignored) { }
+        super.markRemoved();
     }
 }

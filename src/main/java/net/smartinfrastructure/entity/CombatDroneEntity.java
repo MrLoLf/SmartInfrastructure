@@ -62,7 +62,7 @@ public class CombatDroneEntity extends Entity {
         if (target == null) {
             Box box = new Box(getBlockPos()).expand(net.smartinfrastructure.ModConfig.COMBAT_DRONE_ATTACK_RADIUS);
             List<LivingEntity> candidates = getWorld().getEntitiesByType(
-                    TypeFilter.instanceOf(LivingEntity.class), box, e -> e instanceof Monster && e.isAlive());
+                    TypeFilter.instanceOf(LivingEntity.class), box, e -> e instanceof net.minecraft.entity.mob.HostileEntity && e.isAlive());
             if (!candidates.isEmpty()) {
                 target = candidates.stream().min(java.util.Comparator.comparingDouble(e -> getPos().distanceTo(e.getPos()))).orElse(null);
             }

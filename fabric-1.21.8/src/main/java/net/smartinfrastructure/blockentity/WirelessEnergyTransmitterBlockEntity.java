@@ -18,6 +18,10 @@ public class WirelessEnergyTransmitterBlockEntity extends BlockEntity implements
     @Override
     public void tick(World world, BlockPos pos, BlockState state) {
         if (world.isClient) return;
+        if (!WirelessEnergyState.loaded()) {
+            WirelessEnergyState.load(net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir()
+                    .resolve("smartinfrastructure_wireless_energy.properties"));
+        }
         int drained = 0;
         for (Direction dir : Direction.values()) {
             if (world.getBlockEntity(pos.offset(dir)) instanceof SmartInfrastructureAPI.EnergyHandler handler) {
@@ -26,5 +30,23 @@ public class WirelessEnergyTransmitterBlockEntity extends BlockEntity implements
         }
         drained += net.smartinfrastructure.EnergyBridge.drainFromProviders(net.smartinfrastructure.ModConfig.WIRELESS_ENERGY_RATE);
         WirelessEnergyState.setChannel(state.get(WirelessEnergyTransmitterBlock.CHANNEL), drained);
+
+    }
+    @Override
+    public void setWorld(World world) {
+        super.setWorld(world);
+        if (world != null && !world.isClient) {
+            BlockState state = world.getBlockState(getPos());
+            if (state != null) WirelessEnergyState.registerTransmitter(state.get(WirelessEnergyTransmitterBlock.CHANNEL));
+        }
+    }
+
+    @Override
+    public void markRemoved() {
+        try {
+            BlockState state = getCachedState();
+            if (state != null) WirelessEnergyState.unregisterTransmitter(state.get(WirelessEnergyTransmitterBlock.CHANNEL));
+        } catch (Exception ignored) { }
+        super.markRemoved();
     }
 }

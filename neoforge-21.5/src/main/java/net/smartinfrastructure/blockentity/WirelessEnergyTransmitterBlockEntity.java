@@ -17,6 +17,10 @@ public class WirelessEnergyTransmitterBlockEntity extends BlockEntity implements
     @Override
     public void tick(Level level, BlockPos pos, BlockState state) {
         if (level.isClientSide()) return;
+        if (!WirelessEnergyState.loaded()) {
+            WirelessEnergyState.load(net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get()
+                    .resolve("smartinfrastructure_wireless_energy.properties"));
+        }
         int drained = 0;
         for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
             if (level.getBlockEntity(pos.relative(dir)) instanceof SmartInfrastructureAPI.EnergyHandler handler) {
@@ -25,5 +29,23 @@ public class WirelessEnergyTransmitterBlockEntity extends BlockEntity implements
         }
         drained += net.smartinfrastructure.EnergyBridge.drainFromProviders(net.smartinfrastructure.ModConfig.WIRELESS_ENERGY_RATE);
         WirelessEnergyState.setChannel(state.getValue(net.smartinfrastructure.block.WirelessEnergyTransmitterBlock.CHANNEL), drained);
+
+    }
+    @Override
+    public void setLevel(Level level) {
+        super.setLevel(level);
+        if (level != null && !level.isClientSide()) {
+            BlockState state = level.getBlockState(getBlockPos());
+            if (state != null) WirelessEnergyState.registerTransmitter(state.getValue(net.smartinfrastructure.block.WirelessEnergyTransmitterBlock.CHANNEL));
+        }
+    }
+
+    @Override
+    public void setRemoved() {
+        try {
+            BlockState state = getBlockState();
+            if (state != null) WirelessEnergyState.unregisterTransmitter(state.getValue(net.smartinfrastructure.block.WirelessEnergyTransmitterBlock.CHANNEL));
+        } catch (Exception ignored) { }
+        super.setRemoved();
     }
 }

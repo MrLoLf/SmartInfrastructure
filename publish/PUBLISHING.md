@@ -43,4 +43,6 @@ name:
 ## Gallery
 
 `publish/gallery/` contains screenshots rendered from the mod's real textures
-(also in `wiki/images/`). Regenerate with `python3 wiki/render_screenshots.py`.
+(also in `wiki/images/`) plus real in-game screenshots (`solar-panel.png`,
+`kinetic-wheel-water-turbine.png`, `drones.png`, also in `wiki/images/ingame/`).
+Regenerate rendered images with `python3 wiki/render_screenshots.py`.

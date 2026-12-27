@@ -16,13 +16,17 @@ Generators only feed **Energy Storage / Energy Capacitor placed directly adjacen
 | Lava Reactor | 50 FE/t | Lava (or lava cauldron) adjacent |
 | Wind Turbine | 10 FE/t clear, 25 rain, 40 thunder | Weather-dependent |
 | Water Turbine | 30 FE/t | Water adjacent |
-| Kinetic Wheel | 15 FE/t near a turbine, else 2 FE/t | Adjacent wind/water turbine boosts it |
+| Kinetic Wheel | 15 FE/t in flowing water, else 2 FE/t | Water adjacent (water wheel) |
 
 ![Fusion Reactor](images/fusion-reactor.png)
 
 ![Wind Turbine](images/wind-turbine.png)
 
 ![Water Turbine](images/water-turbine.png)
+
+![Solar Panels (in-game)](images/ingame/solar-panel.png)
+
+![Kinetic Wheel and Water Turbine (in-game)](images/ingame/kinetic-wheel-water-turbine.png)
 
 ![Coal and Lava Reactor](images/coal-lava-reactor.png)
 
@@ -113,6 +117,8 @@ Devices can also be toggled with the **Remote Tablet** (see [[Items]]).
 ![Mining Drone](images/mining-drone.png)
 
 ![Combat Drone](images/combat-drone.png)
+
+![Drones (in-game)](images/ingame/drones.png)
 
 ## Automation & misc
 
