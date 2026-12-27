@@ -7,15 +7,9 @@
     "III"
   ],
   "key": {
-    "I": {
-      "item": "minecraft:obsidian"
-    },
-    "R": {
-      "item": "minecraft:redstone"
-    },
-    "C": {
-      "item": "minecraft:magma_block"
-    }
+    "I": "minecraft:obsidian",
+    "R": "minecraft:redstone",
+    "C": "minecraft:magma_block"
   },
   "result": {
     "id": "smartinfrastructure:lava_reactor",

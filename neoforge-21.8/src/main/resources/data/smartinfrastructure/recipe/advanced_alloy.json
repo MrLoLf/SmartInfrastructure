@@ -7,12 +7,8 @@
     "AAA"
   ],
   "key": {
-    "A": {
-      "item": "smartinfrastructure:reinforced_alloy"
-    },
-    "G": {
-      "item": "minecraft:gold_ingot"
-    }
+    "A": "smartinfrastructure:reinforced_alloy",
+    "G": "minecraft:gold_ingot"
   },
   "result": {
     "id": "smartinfrastructure:advanced_alloy",

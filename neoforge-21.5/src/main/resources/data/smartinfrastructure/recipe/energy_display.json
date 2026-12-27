@@ -7,12 +7,8 @@
     "GGG"
   ],
   "key": {
-    "G": {
-      "item": "minecraft:glass"
-    },
-    "I": {
-      "item": "minecraft:iron_ingot"
-    }
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot"
   },
   "result": {
     "id": "smartinfrastructure:energy_display",

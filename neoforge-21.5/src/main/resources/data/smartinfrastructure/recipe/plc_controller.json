@@ -7,15 +7,9 @@
     "IGI"
   ],
   "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "G": {
-      "item": "minecraft:redstone_block"
-    },
-    "R": {
-      "item": "minecraft:redstone"
-    }
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:redstone_block",
+    "R": "minecraft:redstone"
   },
   "result": {
     "id": "smartinfrastructure:plc_controller",

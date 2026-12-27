@@ -7,15 +7,9 @@
     "IDI"
   ],
   "key": {
-    "I": {
-      "item": "minecraft:iron_block"
-    },
-    "D": {
-      "item": "minecraft:diamond_block"
-    },
-    "N": {
-      "item": "minecraft:nether_star"
-    }
+    "I": "minecraft:iron_block",
+    "D": "minecraft:diamond_block",
+    "N": "minecraft:nether_star"
   },
   "result": {
     "id": "smartinfrastructure:fusion_reactor",

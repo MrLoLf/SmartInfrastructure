@@ -7,12 +7,8 @@
     "RRR"
   ],
   "key": {
-    "R": {
-      "item": "minecraft:redstone"
-    },
-    "T": {
-      "item": "minecraft:tnt"
-    }
+    "R": "minecraft:redstone",
+    "T": "minecraft:tnt"
   },
   "result": {
     "id": "smartinfrastructure:remote_trigger",

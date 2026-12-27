@@ -7,15 +7,9 @@
     "GLG"
   ],
   "key": {
-    "G": {
-      "item": "minecraft:glass"
-    },
-    "L": {
-      "item": "minecraft:lantern"
-    },
-    "O": {
-      "item": "minecraft:observer"
-    }
+    "G": "minecraft:glass",
+    "L": "minecraft:lantern",
+    "O": "minecraft:observer"
   },
   "result": {
     "id": "smartinfrastructure:weather_sensor",

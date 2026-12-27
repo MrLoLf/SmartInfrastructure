@@ -7,12 +7,8 @@
     "GLG"
   ],
   "key": {
-    "G": {
-      "item": "minecraft:glowstone"
-    },
-    "L": {
-      "item": "minecraft:lantern"
-    }
+    "G": "minecraft:glowstone",
+    "L": "minecraft:lantern"
   },
   "result": {
     "id": "smartinfrastructure:light_sensor",

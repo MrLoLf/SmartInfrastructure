@@ -7,15 +7,9 @@
     "QQQ"
   ],
   "key": {
-    "Q": {
-      "item": "smartinfrastructure:quantum_alloy"
-    },
-    "A": {
-      "item": "minecraft:ancient_debris"
-    },
-    "N": {
-      "item": "minecraft:nether_star"
-    }
+    "Q": "smartinfrastructure:quantum_alloy",
+    "A": "minecraft:ancient_debris",
+    "N": "minecraft:nether_star"
   },
   "result": {
     "id": "smartinfrastructure:singularity_alloy",

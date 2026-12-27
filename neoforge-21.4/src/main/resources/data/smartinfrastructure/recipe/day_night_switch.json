@@ -7,12 +7,8 @@
     "LLL"
   ],
   "key": {
-    "L": {
-      "item": "minecraft:redstone_lamp"
-    },
-    "G": {
-      "item": "minecraft:glass"
-    }
+    "L": "minecraft:redstone_lamp",
+    "G": "minecraft:glass"
   },
   "result": {
     "id": "smartinfrastructure:day_night_switch",

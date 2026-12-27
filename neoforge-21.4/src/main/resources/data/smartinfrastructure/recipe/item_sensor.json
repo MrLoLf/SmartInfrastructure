@@ -7,15 +7,9 @@
     "ICI"
   ],
   "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "C": {
-      "item": "minecraft:chest"
-    },
-    "R": {
-      "item": "minecraft:redstone"
-    }
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:chest",
+    "R": "minecraft:redstone"
   },
   "result": {
     "id": "smartinfrastructure:item_sensor",

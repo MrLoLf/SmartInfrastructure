@@ -7,12 +7,8 @@
     "SSS"
   ],
   "key": {
-    "S": {
-      "item": "minecraft:wheat_seeds"
-    },
-    "W": {
-      "item": "minecraft:water_bucket"
-    }
+    "S": "minecraft:wheat_seeds",
+    "W": "minecraft:water_bucket"
   },
   "result": {
     "id": "smartinfrastructure:auto_farm",
