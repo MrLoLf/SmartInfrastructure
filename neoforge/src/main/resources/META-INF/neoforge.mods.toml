@@ -1,6 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "[3,)"
 license = "MIT"
+iconFile = "assets/smartinfrastructure/icon.png"
 
 [[mods]]
 modId = "smartinfrastructure"

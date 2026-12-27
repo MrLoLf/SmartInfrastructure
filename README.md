@@ -80,4 +80,12 @@ MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Fabian Roscher.
   generators, storage/capacitor, mining laser/drill and drone stations:
   generation up to x7, capacity up to x32, speed/range/damage scaled.
   Blocks drop themselves when mined and can be upgraded in place.
-- Next: NeoForge port for 1.21.1, then port to latest Minecraft (26.x).
+- NeoForge 1.21.1 port delivered (same feature set, server- and client-tested).
+- Server config (`config/smartinfrastructure.properties`), integration layer
+  (Create/AE2/Mekanism/CC:Tweaked soft detection + EnergyBridge), real drone
+  models.
+- NeoForge 26.4.1 port delivered (Java 25; `neoforge26/`, branch
+  `neoforge-26.x`) — server-tested.
+- Publish-ready: mod icon + CurseForge/Modrinth metadata in `publish/`;
+  release jars in `~/builds/` named with Minecraft version range.
+- Branches: `main` (all), `fabric-1.21.1`, `neoforge-1.21.1`, `neoforge-26.x`.

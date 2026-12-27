@@ -4,20 +4,27 @@
   "version": "${version}",
   "name": "SmartInfrastructure",
   "description": "Wireless Redstone 2.0, node-based PLC editor, sensors, smart home, mining drones and energy grid SCADA for Minecraft 1.21.1.",
-  "authors": ["Fabian Roscher"],
+  "authors": [
+    "Fabian Roscher"
+  ],
   "contact": {
     "sources": "https://github.com/MrLoLf/SmartInfrastructure"
   },
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["net.smartinfrastructure.SmartInfrastructure"],
-    "client": ["net.smartinfrastructure.client.ClientModInitializer"]
+    "main": [
+      "net.smartinfrastructure.SmartInfrastructure"
+    ],
+    "client": [
+      "net.smartinfrastructure.client.ClientModInitializer"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.16.14",
     "minecraft": "~1.21.1",
     "fabric-api": "*"
   },
-  "mixins": []
+  "mixins": [],
+  "icon": "assets/smartinfrastructure/icon.png"
 }

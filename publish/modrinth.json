@@ -1,0 +1,38 @@
+{
+  "name": "SmartInfrastructure",
+  "slug": "smartinfrastructure",
+  "team": "MrLoLf",
+  "description": "Wireless Redstone 2.0, node-based PLC editor, sensors, smart home, mining drones and energy grid SCADA.",
+  "body": "SmartInfrastructure is a tech-focused automation mod for Minecraft 1.21.1 (Fabric + NeoForge) and 26.4.1 (NeoForge). Wireless redstone networks, node-based PLC controllers (21 node types), energy grids (solar, fusion, coal, lava, wind, water, kinetic), sensors, smart home automation, mining and combat drones, and a 5-tier upgrade system.\n\nFull documentation: https://github.com/MrLoLf/SmartInfrastructure/wiki",
+  "categories": ["automation", "redstone", "technology", "power generation"],
+  "license": "MIT",
+  "clientSide": "required",
+  "serverSide": "required",
+  "icon": "publish/icons/modrinth-icon.png (256x256)",
+  "gallery": "publish/gallery/",
+  "source": "https://github.com/MrLoLf/SmartInfrastructure",
+  "issues": "https://github.com/MrLoLf/SmartInfrastructure/issues",
+  "versions": [
+    {
+      "version_number": "1.5.0+1.21.1-fabric",
+      "name": "1.5.0 for Minecraft 1.21.1 (Fabric)",
+      "game_versions": ["1.21.1"],
+      "loaders": ["fabric"],
+      "files": ["smartinfrastructure-1.5.0-fabric-minecraft-1.21.1.jar"]
+    },
+    {
+      "version_number": "1.5.0+1.21.1-neoforge",
+      "name": "1.5.0 for Minecraft 1.21.1 (NeoForge)",
+      "game_versions": ["1.21.1"],
+      "loaders": ["neoforge"],
+      "files": ["smartinfrastructure-1.5.0-neoforge-minecraft-1.21.1.jar"]
+    },
+    {
+      "version_number": "1.5.0+26.4.1-neoforge",
+      "name": "1.5.0 for Minecraft 26.4.1 (NeoForge)",
+      "game_versions": ["26.4.1"],
+      "loaders": ["neoforge"],
+      "files": ["smartinfrastructure-1.5.0-neoforge-minecraft-26.4.1.jar"]
+    }
+  ]
+}

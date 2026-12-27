@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "ARA",
+    "AAA"
+  ],
+  "key": {
+    "A": "smartinfrastructure:singularity_alloy",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "smartinfrastructure:upgrade_card_5",
+    "count": 1
+  }
+}
