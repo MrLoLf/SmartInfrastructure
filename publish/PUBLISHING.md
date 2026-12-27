@@ -31,7 +31,8 @@ https://authors.curseforge.com/#/projects/create/choose-game
    Summary: "Wireless Redstone 2.0, node-based PLC editor, sensors, smart home,
    mining drones and energy grid SCADA."
    Main category: **Technology** (id 412). Additional: Redstone, Energy, Fluid,
-   and Item Transport, Processing.
+   and Item Transport, Processing. Description: `publish/curseforge-description.html`
+   (HTML/WYSIWYG).
 2. Upload `publish/icons/curseforge-icon.png` (128×128) as project icon.
 3. Upload each jar from `~/builds/` with `tools/publish_curseforge.py`
    (see `curseforge.json` for game versions/loaders).
