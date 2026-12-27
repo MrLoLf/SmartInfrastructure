@@ -7,6 +7,7 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 import net.smartinfrastructure.ModConfig;
 import net.smartinfrastructure.SmartInfrastructure;
+import net.smartinfrastructure.api.SmartInfrastructureAPI;
 import net.smartinfrastructure.block.WirelessEnergyTransmitterBlock;
 
 public class WirelessEnergyTransmitterBlockEntity extends BlockEntity implements TickableBlockEntity {
@@ -19,8 +20,8 @@ public class WirelessEnergyTransmitterBlockEntity extends BlockEntity implements
         if (world.isClient) return;
         int drained = 0;
         for (Direction dir : Direction.values()) {
-            if (world.getBlockEntity(pos.offset(dir)) instanceof EnergyStorageBlockEntity storage) {
-                drained += storage.drainEnergy(ModConfig.WIRELESS_ENERGY_RATE);
+            if (world.getBlockEntity(pos.offset(dir)) instanceof SmartInfrastructureAPI.EnergyHandler handler) {
+                drained += handler.extractEnergy(ModConfig.WIRELESS_ENERGY_RATE, false);
             }
         }
         drained += net.smartinfrastructure.EnergyBridge.drainFromProviders(net.smartinfrastructure.ModConfig.WIRELESS_ENERGY_RATE);

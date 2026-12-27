@@ -14,10 +14,7 @@ import java.util.Set;
 
 /** Plants seeds on farmland and harvests mature crops within a radius. */
 public class AutoFarmBlockEntity extends BlockEntity implements TickableBlockEntity {
-    private static final Set<Block> CROPS = Set.of(
-            net.minecraft.block.Blocks.WHEAT, net.minecraft.block.Blocks.POTATOES, net.minecraft.block.Blocks.CARROTS);
-
-    public AutoFarmBlockEntity(BlockPos pos, BlockState state) {
+        public AutoFarmBlockEntity(BlockPos pos, BlockState state) {
         super(SmartInfrastructure.AUTOFARM_BE, pos, state);
     }
 
@@ -33,7 +30,7 @@ public class AutoFarmBlockEntity extends BlockEntity implements TickableBlockEnt
                     BlockState at = world.getBlockState(p);
                     if (below.getBlock() instanceof FarmlandBlock && at.isAir()) {
                         world.setBlockState(p, net.minecraft.block.Blocks.WHEAT.getDefaultState(), 3);
-                    } else if (at.getBlock() instanceof CropBlock crop && CROPS.contains(at.getBlock())) {
+                    } else if (at.getBlock() instanceof CropBlock crop) {
                         if (at.get(CropBlock.AGE) >= crop.getMaxAge()) {
                             Block harvested = at.getBlock();
                             world.breakBlock(p, true);

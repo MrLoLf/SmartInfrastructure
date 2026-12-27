@@ -6,6 +6,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 import net.smartinfrastructure.SmartInfrastructure;
+import net.smartinfrastructure.api.SmartInfrastructureAPI;
 import net.smartinfrastructure.block.WirelessEnergyReceiverBlock;
 
 public class WirelessEnergyReceiverBlockEntity extends BlockEntity implements TickableBlockEntity {
@@ -19,8 +20,8 @@ public class WirelessEnergyReceiverBlockEntity extends BlockEntity implements Ti
         int rate = WirelessEnergyState.getChannel(state.get(WirelessEnergyReceiverBlock.CHANNEL));
         if (rate <= 0) return;
         for (Direction dir : Direction.values()) {
-            if (world.getBlockEntity(pos.offset(dir)) instanceof EnergyStorageBlockEntity storage) {
-                storage.addEnergy(rate);
+            if (world.getBlockEntity(pos.offset(dir)) instanceof SmartInfrastructureAPI.EnergyHandler handler) {
+                handler.receiveEnergy(rate, false);
             }
         }
     }

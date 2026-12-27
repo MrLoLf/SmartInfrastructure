@@ -22,8 +22,18 @@ Target: beat **OpenComputers** (53.4M CurseForge downloads).
   (radius 16), mines them and returns to the station.
 - **Energy Grid / SCADA** — Solar Panel feeds adjacent Energy Storage
   (100k FE). Energy Display shows stored energy in a dashboard GUI.
-- Integrations are planned (Create / AE2 / Mekanism / CC:Tweaked / KubeJS);
-  the mod is fully standalone.
+- **Mod compatibility** — Soft (no compile-time dependency) detection of
+  21 mods: Create, AE2, Mekanism, IC2, Extreme Reactors, NuclearCraft,
+  GregTech, Thermal Expansion, Ender IO, Immersive Engineering, Industrial
+  Foregoing, OpenComputers, CC:Tweaked, Railcraft, RFTools, Tinkers',
+  Quark, Applied Mekanistics, SecurityCraft. Energy storage interop via
+  the public API (`SmartInfrastructureAPI.EnergyHandler`, plus NeoForge
+  21.x `IEnergyStorage` capability): wireless energy transmitters and
+  receivers charge/drain any adjacent energy-storage BlockEntity, not
+  only SmartInfrastructure storage. AutoFarm harvests any `CropBlock`
+  (including other mods' crops); mining drones and the ore detector find
+  other mods' ores registered via `SmartInfrastructureAPI.registerOre`.
+  Fully standalone.
 
 ## Install
 

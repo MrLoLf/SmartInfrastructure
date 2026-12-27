@@ -14,9 +14,7 @@ import net.smartinfrastructure.SmartInfrastructure;
 import java.util.Set;
 
 public class AutoFarmBlockEntity extends BlockEntity implements TickableBlockEntity {
-    private static final Set<Block> CROPS = Set.of(Blocks.WHEAT, Blocks.POTATOES, Blocks.CARROTS);
-
-    public AutoFarmBlockEntity(BlockPos pos, BlockState state) {
+        public AutoFarmBlockEntity(BlockPos pos, BlockState state) {
         super(SmartInfrastructure.AUTOFARM_BE.get(), pos, state);
     }
 
@@ -32,7 +30,7 @@ public class AutoFarmBlockEntity extends BlockEntity implements TickableBlockEnt
                     BlockState at = level.getBlockState(p);
                     if (below.getBlock() instanceof FarmlandBlock && at.isAir()) {
                         level.setBlock(p, Blocks.WHEAT.defaultBlockState(), 3);
-                    } else if (at.getBlock() instanceof CropBlock crop && CROPS.contains(at.getBlock())) {
+                    } else if (at.getBlock() instanceof CropBlock crop) {
                         if (at.getValue(CropBlock.AGE) >= crop.getMaxAge()) {
                             Block harvested = at.getBlock();
                             level.destroyBlock(p, true);

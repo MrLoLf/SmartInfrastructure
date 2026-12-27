@@ -7,8 +7,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.smartinfrastructure.SmartInfrastructure;
+import net.smartinfrastructure.api.SmartInfrastructureAPI;
 
-public class EnergyStorageBlockEntity extends BlockEntity implements Upgradeable {
+public class EnergyStorageBlockEntity extends BlockEntity implements Upgradeable, SmartInfrastructureAPI.EnergyHandler {
     public EnergyStorageBlockEntity(BlockPos pos, BlockState state) {
         super(SmartInfrastructure.ENERGY_STORAGE_BE, pos, state);
     }
@@ -19,6 +20,30 @@ public class EnergyStorageBlockEntity extends BlockEntity implements Upgradeable
 
     private int energy;
     private int upgradeTier;
+
+
+    // EnergyHandler / IEnergyStorage (NeoForge 21.x) interop: other mods can
+    // read/write this storage via the loader energy API or SmartInfrastructureAPI.
+    @Override public int receiveEnergy(int amount, boolean simulate) {
+        if (simulate) return Math.min(amount, capacity() - energy);
+        int before = energy;
+        energy = Math.min(capacity(), energy + amount);
+        if (energy != before) setChanged();
+        return energy - before;
+    }
+    @Override public int extractEnergy(int amount, boolean simulate) {
+        if (simulate) return Math.min(amount, energy);
+        int drained = Math.min(amount, energy);
+        if (drained > 0) {
+            energy -= drained;
+            setChanged();
+        }
+        return drained;
+    }
+    @Override public int getEnergyStored() { return energy; }
+    @Override public int getMaxEnergyStored() { return capacity(); }
+    @Override public boolean canExtract() { return true; }
+    @Override public boolean canReceive() { return true; }
 
     public int energy() { return energy; }
 
