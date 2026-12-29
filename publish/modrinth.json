@@ -14,25 +14,25 @@
   "issues": "https://github.com/MrLoLf/SmartInfrastructure/issues",
   "versions": [
     {
-      "version_number": "1.5.0+1.21.1-fabric",
-      "name": "1.5.0 for Minecraft 1.21.1 (Fabric)",
+      "version_number": "1.5.1+1.21.1-fabric",
+      "name": "1.5.1 for Minecraft 1.21.1 (Fabric)",
       "game_versions": ["1.21.1"],
       "loaders": ["fabric"],
-      "files": ["smartinfrastructure-1.5.0-fabric-minecraft-1.21.1.jar"]
+      "files": ["smartinfrastructure-1.5.1-fabric-minecraft-1.21.1.jar"]
     },
     {
-      "version_number": "1.5.0+1.21.1-neoforge",
-      "name": "1.5.0 for Minecraft 1.21.1 (NeoForge)",
+      "version_number": "1.5.1+1.21.1-neoforge",
+      "name": "1.5.1 for Minecraft 1.21.1 (NeoForge)",
       "game_versions": ["1.21.1"],
       "loaders": ["neoforge"],
-      "files": ["smartinfrastructure-1.5.0-neoforge-minecraft-1.21.1.jar"]
+      "files": ["smartinfrastructure-1.5.1-neoforge-minecraft-1.21.1.jar"]
     },
     {
-      "version_number": "1.5.0+26.4.1-neoforge",
-      "name": "1.5.0 for Minecraft 26.4.1 (NeoForge)",
+      "version_number": "1.5.1+26.4.1-neoforge",
+      "name": "1.5.1 for Minecraft 26.4.1 (NeoForge)",
       "game_versions": ["26.4.1"],
       "loaders": ["neoforge"],
-      "files": ["smartinfrastructure-1.5.0-neoforge-minecraft-26.4.1.jar"]
+      "files": ["smartinfrastructure-1.5.1-neoforge-minecraft-26.4.1.jar"]
     }
   ]
 }

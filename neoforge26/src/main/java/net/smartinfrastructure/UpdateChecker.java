@@ -14,7 +14,7 @@ import java.util.regex.Pattern;
  * never blocks game startup and never crashes the client on network failure.
  */
 public final class UpdateChecker {
-    private static final String CURRENT_VERSION = "1.5.0";
+    private static final String CURRENT_VERSION = "1.5.1";
     private static final String RELEASES_URL =
             "https://api.github.com/repos/MrLoLf/SmartInfrastructure/releases/latest";
     private static final Pattern TAG_PATTERN = Pattern.compile("\"tag_name\"\\s*:\\s*\"([^\"]+)\"");

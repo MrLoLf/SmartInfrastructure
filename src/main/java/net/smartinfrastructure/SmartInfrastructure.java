@@ -186,7 +186,7 @@ public class SmartInfrastructure implements ModInitializer {
     @Override
     public void onInitialize() {
         ModConfig.load(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("config"));
-        LOGGER.info("SmartInfrastructure 1.5.0 initializing (1.21.1, node-based PLC, wireless redstone + energy)");
+        LOGGER.info("SmartInfrastructure 1.5.1 initializing (1.21.1, node-based PLC, wireless redstone + energy)");
         ModIntegration.check();
         Payloads.registerServer();
     }

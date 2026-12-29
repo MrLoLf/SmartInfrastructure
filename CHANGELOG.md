@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.1 — 2026-12-29
+
+- Modpack integration (Phase 0–2): native energy bridges for Create/Mekanism/AE2
+  and 12 other mods, reflection-based JEI plugin, Fabric Transfer API bridge,
+  client-side update checker (GitHub Releases).
+- KubeJS example scripts, JEI/KubeJS/FTB Quests integration guide, datapack
+  recipe overrides, config presets (vanilla-friendly / tech-heavy / hardcore),
+  dedicated-server guide, modpack pitch + outreach tracker (`MODPACKS.md`).
+- Translations: 20 most spoken languages (18 new) + full GUI/chat localization
+  (17 new GUI keys) — all 20 trees, 68 keys per language.
+- New in-game screenshots: redstone-wireless, energy-grid, drone combat/mining
+  action, auto-farm, mob-grinder, smart-home, mining-tools.
+- CurseForge: project approved, 20 files live. Modrinth: submitted, pending review.
+
 ## 1.5.0 — 2026-12-27
 
 - Version ladder: 20 builds (Fabric 1.21.1–1.21.11, 26.1.2–26.4.1;

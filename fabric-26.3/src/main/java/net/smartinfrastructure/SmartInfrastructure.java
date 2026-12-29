@@ -124,7 +124,7 @@ public class SmartInfrastructure implements ModInitializer {
     public void onInitialize() {
         ModConfig.load(FabricLoader.getInstance().getGameDir().resolve("config"));
         Payloads.registerServer();
-        LOGGER.info("SmartInfrastructure 1.5.0 initializing (Fabric 26.4.1, node-based PLC, wireless redstone + energy)");
+        LOGGER.info("SmartInfrastructure 1.5.1 initializing (Fabric 26.4.1, node-based PLC, wireless redstone + energy)");
         ModIntegration.check();
     }
 

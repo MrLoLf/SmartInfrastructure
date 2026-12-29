@@ -174,7 +174,7 @@ public class SmartInfrastructure {
         if (FMLEnvironment.getDist().isClient()) {
             modEventBus.addListener(this::onClientRenderers);
         }
-        LOGGER.info("SmartInfrastructure 1.5.0 initializing (NeoForge 1.21.1, node-based PLC, wireless redstone + energy)");
+        LOGGER.info("SmartInfrastructure 1.5.1 initializing (NeoForge 1.21.1, node-based PLC, wireless redstone + energy)");
         ModIntegration.check();
     }
 

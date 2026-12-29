@@ -177,7 +177,7 @@ public class SmartInfrastructure {
             entityRenderers.registerRenderer(COMBAT_DRONE, CombatDroneEntityRenderer::new);
             entityRenderers.register(modEventBus);
         }
-        LOGGER.info("SmartInfrastructure 1.5.0 initializing (NeoForge 1.21.1, node-based PLC, wireless redstone + energy)");
+        LOGGER.info("SmartInfrastructure 1.5.1 initializing (NeoForge 1.21.1, node-based PLC, wireless redstone + energy)");
         ModIntegration.check();
     }
 

@@ -13,52 +13,52 @@
     {
       "minecraft": "1.21.1",
       "loaders": ["Fabric", "NeoForge"],
-      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-1.21.1.jar"
+      "file": "smartinfrastructure-1.5.1-{loader}-minecraft-1.21.1.jar"
     },
     {
       "minecraft": "1.21.4",
       "loaders": ["Fabric", "NeoForge"],
-      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-1.21.4.jar"
+      "file": "smartinfrastructure-1.5.1-{loader}-minecraft-1.21.4.jar"
     },
     {
       "minecraft": "1.21.5",
       "loaders": ["Fabric", "NeoForge"],
-      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-1.21.5.jar"
+      "file": "smartinfrastructure-1.5.1-{loader}-minecraft-1.21.5.jar"
     },
     {
       "minecraft": "1.21.8",
       "loaders": ["Fabric", "NeoForge"],
-      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-1.21.8.jar"
+      "file": "smartinfrastructure-1.5.1-{loader}-minecraft-1.21.8.jar"
     },
     {
       "minecraft": "1.21.10",
       "loaders": ["Fabric", "NeoForge"],
-      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-1.21.10.jar"
+      "file": "smartinfrastructure-1.5.1-{loader}-minecraft-1.21.10.jar"
     },
     {
       "minecraft": "1.21.11",
       "loaders": ["Fabric", "NeoForge"],
-      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-1.21.11.jar"
+      "file": "smartinfrastructure-1.5.1-{loader}-minecraft-1.21.11.jar"
     },
     {
       "minecraft": "26.1.2",
       "loaders": ["Fabric", "NeoForge"],
-      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-26.1.2.jar"
+      "file": "smartinfrastructure-1.5.1-{loader}-minecraft-26.1.2.jar"
     },
     {
       "minecraft": "26.2",
       "loaders": ["Fabric", "NeoForge"],
-      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-26.2.jar"
+      "file": "smartinfrastructure-1.5.1-{loader}-minecraft-26.2.jar"
     },
     {
       "minecraft": "26.3",
       "loaders": ["Fabric", "NeoForge"],
-      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-26.3.jar"
+      "file": "smartinfrastructure-1.5.1-{loader}-minecraft-26.3.jar"
     },
     {
       "minecraft": "26.4.1",
       "loaders": ["Fabric", "NeoForge"],
-      "file": "smartinfrastructure-1.5.0-{loader}-minecraft-26.4.1.jar"
+      "file": "smartinfrastructure-1.5.1-{loader}-minecraft-26.4.1.jar"
     }
   ],
   "icon": "publish/icons/curseforge-icon.png (128x128)",
