@@ -181,6 +181,55 @@ public class ScreenshotHarness implements ClientModInitializer {
             case 23 -> {
                 if (++counter >= 40) {
                     shoot(client, "mining-drone.png");
+                    // Let drones act: mining drone flies to ore, combat drone hunts mobs.
+                    lookAt(client, new Vec3d(11, groundY + 2.5, 13));
+                    stage = 24;
+                    counter = 0;
+                }
+            }
+            case 24 -> {
+                if (++counter >= 200) {
+                    shoot(client, "drone-mining-action.png");
+                    lookAt(client, new Vec3d(-7, groundY + 2.5, 13));
+                    stage = 25;
+                    counter = 0;
+                }
+            }
+            case 25 -> {
+                if (++counter >= 200) {
+                    shoot(client, "drone-combat-action.png");
+                    lookAt(client, new Vec3d(-6, groundY + 1.5, -5));
+                    stage = 26;
+                    counter = 0;
+                }
+            }
+            case 26 -> {
+                if (++counter >= 40) {
+                    shoot(client, "auto-farm.png");
+                    lookAt(client, new Vec3d(-4, groundY + 2.0, -18));
+                    stage = 27;
+                    counter = 0;
+                }
+            }
+            case 27 -> {
+                if (++counter >= 40) {
+                    shoot(client, "mob-grinder.png");
+                    lookAt(client, new Vec3d(-3, groundY + 1.5, 5));
+                    stage = 28;
+                    counter = 0;
+                }
+            }
+            case 28 -> {
+                if (++counter >= 40) {
+                    shoot(client, "smart-home.png");
+                    lookAt(client, new Vec3d(-3, groundY + 1.5, 11));
+                    stage = 29;
+                    counter = 0;
+                }
+            }
+            case 29 -> {
+                if (++counter >= 40) {
+                    shoot(client, "mining-tools.png");
                     stage = 10;
                     counter = 0;
                 }
@@ -361,6 +410,37 @@ public class ScreenshotHarness implements ClientModInitializer {
         world.setBlockState(new BlockPos(11, gy + 2, 13), Blocks.ANCIENT_DEBRIS.getDefaultState(), 3);
         world.setBlockState(new BlockPos(10, gy + 1, 12), Blocks.IRON_ORE.getDefaultState(), 3);
         world.setBlockState(new BlockPos(11, gy + 1, 12), Blocks.LAPIS_ORE.getDefaultState(), 3);
+        // Auto farm at z=-5: auto farm block + mature wheat rows on farmland.
+        world.setBlockState(new BlockPos(-6, gy + 1, -5), SmartInfrastructure.AUTOFARM.getDefaultState(), 3);
+        for (int x = -8; x <= -4; x++) {
+            for (int z : new int[] {-6, -4}) {
+                world.setBlockState(new BlockPos(x, gy, z), Blocks.FARMLAND.getDefaultState(), 3);
+                world.setBlockState(new BlockPos(x, gy + 1, z),
+                        Blocks.WHEAT.getDefaultState().with(net.minecraft.block.CropBlock.AGE, 7), 3);
+            }
+        }
+        // Mob grinder at z=-18 with victims.
+        world.setBlockState(new BlockPos(-4, gy + 1, -18), SmartInfrastructure.MOB_GRINDER.getDefaultState(), 3);
+        for (int[] m : new int[][] {{-4, -18}, {-3, -18}, {-5, -18}}) {
+            var victim = net.minecraft.entity.EntityType.ZOMBIE.create(world);
+            victim.setPosition(m[0] + 0.5, gy + 2, m[1] + 0.5);
+            world.spawnEntity(victim);
+        }
+        // Smart home at z=5: door, lit smart light, alarm, sensors.
+        world.setBlockState(new BlockPos(-6, gy + 1, 5), SmartInfrastructure.SMART_DOOR.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(-4, gy + 1, 5),
+                SmartInfrastructure.SMART_LIGHT.getDefaultState()
+                        .with(net.smartinfrastructure.block.SmartLightBlock.POWERED, true), 3);
+        world.setBlockState(new BlockPos(-2, gy + 1, 5), SmartInfrastructure.ALARM.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(0, gy + 1, 5), SmartInfrastructure.PROXIMITY_SENSOR.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(2, gy + 1, 5), SmartInfrastructure.WEATHER_SENSOR.getDefaultState(), 3);
+        // Mining tools at z=11: energy barrier, remote trigger, laser, drill + ore.
+        world.setBlockState(new BlockPos(-6, gy + 1, 11), SmartInfrastructure.ENERGY_BARRIER.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(-4, gy + 1, 11), SmartInfrastructure.REMOTE_TRIGGER.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(-2, gy + 1, 11), SmartInfrastructure.MINING_LASER.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(0, gy + 1, 11), SmartInfrastructure.MINING_DRILL.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(-2, gy + 1, 12), Blocks.DIAMOND_ORE.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(-1, gy + 1, 12), Blocks.GOLD_ORE.getDefaultState(), 3);
         LOGGER.warning("Screenshot harness: scene built (groundY=" + gy
                 + ", panel=" + world.getBlockState(new BlockPos(-5, gy + 1, -10))
                 + ", wheel=" + world.getBlockState(new BlockPos(4, gy + 1, -10))

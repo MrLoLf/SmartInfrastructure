@@ -112,5 +112,35 @@
     "file": "publish/media/energy-grid.png",
     "title": "Energy Grid",
     "featured": false
+  },
+  {
+    "order": 20,
+    "file": "publish/media/drone-mining-action.png",
+    "title": "Drone Mining Action",
+    "featured": false
+  },
+  {
+    "order": 21,
+    "file": "publish/media/drone-combat-action.png",
+    "title": "Drone Combat Action",
+    "featured": false
+  },
+  {
+    "order": 22,
+    "file": "publish/media/auto-farm.png",
+    "title": "Auto Farm",
+    "featured": false
+  },
+  {
+    "order": 23,
+    "file": "publish/media/mob-grinder.png",
+    "title": "Mob Grinder",
+    "featured": false
+  },
+  {
+    "order": 24,
+    "file": "publish/media/mining-tools.png",
+    "title": "Mining Tools",
+    "featured": false
   }
 ]
