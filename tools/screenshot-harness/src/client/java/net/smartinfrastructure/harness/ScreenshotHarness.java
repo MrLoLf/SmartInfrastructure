@@ -44,7 +44,7 @@ public class ScreenshotHarness implements ClientModInitializer {
     public void onInitializeClient() {
         if (!Boolean.getBoolean("screenshot.harness")) return;
         ClientTickEvents.END_CLIENT_TICK.register(this::onTick);
-        LOGGER.warning("Screenshot harness active - creating world and building scene");
+        LOGGER.warn("Screenshot harness active - creating world and building scene");
     }
 
     private void onTick(MinecraftClient client) {
@@ -54,10 +54,10 @@ public class ScreenshotHarness implements ClientModInitializer {
                     if (client.currentScreen != null
                             && client.currentScreen.getClass().getSimpleName().equals("AccessibilityOnboardingScreen")) {
                         if (clickButton(client, "Continue", "Done", "Skip")) {
-                            LOGGER.warning("Screenshot harness: dismissed AccessibilityOnboardingScreen");
+                            LOGGER.warn("Screenshot harness: dismissed AccessibilityOnboardingScreen");
                         }
                     } else if (clickButton(client, "Singleplayer")) {
-                        LOGGER.warning("Screenshot harness: clicked Singleplayer");
+                        LOGGER.warn("Screenshot harness: clicked Singleplayer");
                         stage = 1;
                     } else if (++counter > 400) {
                         LOGGER.severe("Screenshot harness: Singleplayer button not found, aborting");
@@ -72,11 +72,11 @@ public class ScreenshotHarness implements ClientModInitializer {
                     screen.getWorldCreator().setGameMode(WorldCreator.Mode.CREATIVE);
                     screen.getWorldCreator().setGenerateStructures(false);
                     if (clickButton(client, "Create New World")) {
-                        LOGGER.warning("Screenshot harness: clicked Create New World");
+                        LOGGER.warn("Screenshot harness: clicked Create New World");
                         stage = 2;
                     }
                 } else if (clickButton(client, "Create New World")) {
-                    LOGGER.warning("Screenshot harness: clicked Create New World (SelectWorldScreen)");
+                    LOGGER.warn("Screenshot harness: clicked Create New World (SelectWorldScreen)");
                     stage = 1; // wait for CreateWorldScreen
                 } else if (++counter > 400) {
                     LOGGER.severe("Screenshot harness: Create World screen not reached, aborting");
@@ -114,8 +114,8 @@ public class ScreenshotHarness implements ClientModInitializer {
                                     .append(worldStateName(client.world, bp)).append("\n");
                         }
                     }
-                    LOGGER.warning(dump.toString());
-                    LOGGER.warning("Screenshot harness: blockEntity at panel pos="
+                    LOGGER.warn(dump.toString());
+                    LOGGER.warn("Screenshot harness: blockEntity at panel pos="
                             + client.world.getBlockEntity(new BlockPos(-5, groundY + 1, -10))
                             + " serverBlockEntity="
                             + client.getServer().getWorld(World.OVERWORLD).getBlockEntity(new BlockPos(-5, groundY + 1, -10)));
@@ -261,7 +261,7 @@ public class ScreenshotHarness implements ClientModInitializer {
             }
             case 12 -> {
                 if (++counter >= 20) {
-                    LOGGER.warning("Screenshot harness done - stopping client");
+                    LOGGER.warn("Screenshot harness done - stopping client");
                     client.stop();
                 }
             }
@@ -441,7 +441,7 @@ public class ScreenshotHarness implements ClientModInitializer {
         world.setBlockState(new BlockPos(0, gy + 1, 11), SmartInfrastructure.MINING_DRILL.getDefaultState(), 3);
         world.setBlockState(new BlockPos(-2, gy + 1, 12), Blocks.DIAMOND_ORE.getDefaultState(), 3);
         world.setBlockState(new BlockPos(-1, gy + 1, 12), Blocks.GOLD_ORE.getDefaultState(), 3);
-        LOGGER.warning("Screenshot harness: scene built (groundY=" + gy
+        LOGGER.warn("Screenshot harness: scene built (groundY=" + gy
                 + ", panel=" + world.getBlockState(new BlockPos(-5, gy + 1, -10))
                 + ", wheel=" + world.getBlockState(new BlockPos(4, gy + 1, -10))
                 + ", turbine=" + world.getBlockState(new BlockPos(8, gy + 1, -10))
@@ -465,7 +465,7 @@ public class ScreenshotHarness implements ClientModInitializer {
         float yaw = (float) (Math.atan2(-d.x, d.z) * 180 / Math.PI);
         float pitch = (float) (-Math.atan2(d.y, Math.hypot(d.x, d.z)) * 180 / Math.PI);
         teleportPlayer(client, camPos.x, camPos.y, camPos.z, yaw, pitch);
-        LOGGER.warning("Screenshot harness: camera at " + camPos + " yaw=" + yaw + " pitch=" + pitch);
+        LOGGER.warn("Screenshot harness: camera at " + camPos + " yaw=" + yaw + " pitch=" + pitch);
     }
 
     private static void setRotation(PlayerEntity player, float yaw, float pitch) {
@@ -496,6 +496,6 @@ public class ScreenshotHarness implements ClientModInitializer {
         File dir = OUT_DIR.toFile();
         dir.mkdirs();
         ScreenshotRecorder.saveScreenshot(dir, name, client.getFramebuffer(), text -> { });
-        LOGGER.warning("Screenshot harness: saved " + name);
+        LOGGER.warn("Screenshot harness: saved " + name);
     }
 }

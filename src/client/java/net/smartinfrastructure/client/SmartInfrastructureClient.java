@@ -11,6 +11,7 @@ import net.smartinfrastructure.network.Payloads;
 public class SmartInfrastructureClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        net.smartinfrastructure.UpdateChecker.check();
         EntityRendererRegistry.register(SmartInfrastructure.MINING_DRONE, DroneEntityRenderer::new);
         EntityRendererRegistry.register(SmartInfrastructure.COMBAT_DRONE, CombatDroneEntityRenderer::new);
 

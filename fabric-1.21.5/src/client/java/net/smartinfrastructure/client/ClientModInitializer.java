@@ -12,6 +12,7 @@ import net.smartinfrastructure.network.Payloads;
 public class ClientModInitializer implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        net.smartinfrastructure.UpdateChecker.check();
         // Server registers payload types too; client must register them as well for receiving.
         PayloadTypeRegistry.playS2C().register(new CustomPayload.Type<>(Payloads.OpenPlcGuiPayload.ID, Payloads.OpenPlcGuiPayload.CODEC), Payloads.OpenPlcGuiPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(new CustomPayload.Type<>(Payloads.OpenTabletGuiPayload.ID, Payloads.OpenTabletGuiPayload.CODEC), Payloads.OpenTabletGuiPayload.CODEC);

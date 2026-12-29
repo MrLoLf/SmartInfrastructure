@@ -14,6 +14,7 @@ import net.smartinfrastructure.network.Payloads;
 public class ClientModInitializer implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        net.smartinfrastructure.UpdateChecker.check();
         // Payload types are registered on the server; the client must register them too.
         PayloadTypeRegistry.clientboundPlay().register(OpenPlcGuiPayloadType(), Payloads.OpenPlcGuiPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(OpenTabletGuiPayloadType(), Payloads.OpenTabletGuiPayload.CODEC);

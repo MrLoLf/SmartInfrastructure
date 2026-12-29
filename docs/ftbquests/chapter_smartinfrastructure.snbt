@@ -1,0 +1,40 @@
+# FTB Quests chapter example (template — validate in-game).
+# Place in: data/<your-mod>/ftbquests/quests/chapters/smartinfrastructure.snbt
+{
+  id: "smartinfrastructure"
+  chapter: {
+    title: "SmartInfrastructure"
+    subtitle: "Wireless, PLC, drones and energy"
+    icon: { item: "smartinfrastructure:solar_panel" }
+    quests: [
+      {
+        id: "solar_panel"
+        quest: {
+          title: "Power Up"
+          description: "Craft a Solar Panel and place it in sunlight."
+          icon: { item: "smartinfrastructure:solar_panel" }
+          tasks: [
+            { type: "item", item: "smartinfrastructure:solar_panel", count: 1 }
+          ]
+          rewards: [
+            { type: "item", item: "minecraft:diamond", count: 1 }
+          ]
+        }
+      },
+      {
+        id: "plc_controller"
+        quest: {
+          title: "First Program"
+          description: "Craft a PLC Controller and open its editor."
+          icon: { item: "smartinfrastructure:plc_controller" }
+          tasks: [
+            { type: "item", item: "smartinfrastructure:plc_controller", count: 1 }
+          ]
+          rewards: [
+            { type: "item", item: "minecraft:emerald", count: 2 }
+          ]
+        }
+      }
+    ]
+  }
+}

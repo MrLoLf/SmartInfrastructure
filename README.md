@@ -1,7 +1,9 @@
 # SmartInfrastructure
 
 Wireless Redstone 2.0, node-based PLC editor, sensors, smart home, mining drones
-and an energy-grid SCADA dashboard for **Minecraft 1.21.1** (Fabric).
+and an energy-grid SCADA dashboard.
+
+**Minecraft 1.21.1–1.21.11 and 26.1.2–26.4.1, Fabric + NeoForge (20 builds).**
 
 Target: beat **OpenComputers** (53.4M CurseForge downloads).
 
@@ -37,15 +39,19 @@ Target: beat **OpenComputers** (53.4M CurseForge downloads).
 
 ## Install
 
-1. Install Minecraft 1.21.1 + Fabric Loader 0.16.14 + Fabric API 0.116.19.
-2. Drop `smart-infrastructure-1.0.0.jar` into `mods/`.
+1. Install Minecraft 1.21.x (1.21.1–1.21.11) or 26.x (26.1.2–26.4.1) + matching
+   Fabric Loader/Fabric API or NeoForge.
+2. Drop the matching jar from `~/builds/` (named
+   `smartinfrastructure-1.5.0-{fabric,neoforge}-minecraft-<version>.jar`)
+   into `mods/`.
 
 ## Build / Test
 
 ```sh
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
-./gradlew build   # compiles, runs 6 PLC unit tests, produces build/libs/*.jar
+./gradlew build   # compiles, runs 14 PLC unit tests, produces build/libs/*.jar
 ./gradlew runServer  # headless runtime test
+tools/test_server.sh  # build + server smoke test (root tree)
 ```
 
 - **PLC extensions** — DELAY, COMPARATOR, BUFFER, RANDOM, PULSE nodes
@@ -72,30 +78,12 @@ MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Fabian Roscher.
 
 ## Status
 
-- v1.0.0: 1.21.1 Fabric, all features above implemented and server-tested.
-- v1.1.0: PLC node extensions, weather sensor, wireless energy, auto farm,
-  energy cell — server-tested, 10/10 unit tests.
-- v1.2.0: PLC ADD/SUBTRACT/SR_LATCH, item sensor, signal amplifier, fusion
-  reactor, remote trigger, combat drone, wireless remote, PLC programmer —
-  server-tested, 12/12 unit tests.
-- v1.3.0: PLC NAND/NOR/XNOR/THRESHOLD, energy capacitor (1M FE), energy
-  barrier, mob grinder, day/night switch, TNT remote — server-tested,
-  14/14 unit tests.
-- v1.4.0: Energy sources — Coal Reactor (fuel from adjacent chests), Lava
-  Reactor, Wind Turbine (weather-dependent), Water Turbine, Kinetic Wheel;
-  Mining — Laser, Ore Detector, Drill (moves forward), drone upgrade item,
-  explosive mining charge. Server-tested.
-- v1.5.0: Upgrade system — 5 tiers via Upgrade Cards I–V (crafted from
-  Reinforced/Advanced/Nano/Quantum/Singularity Alloy). Cards raise
-  generators, storage/capacitor, mining laser/drill and drone stations:
-  generation up to x7, capacity up to x32, speed/range/damage scaled.
-  Blocks drop themselves when mined and can be upgraded in place.
-- NeoForge 1.21.1 port delivered (same feature set, server- and client-tested).
-- Server config (`config/smartinfrastructure.properties`), integration layer
-  (Create/AE2/Mekanism/CC:Tweaked soft detection + EnergyBridge), real drone
-  models.
-- NeoForge 26.4.1 port delivered (Java 25; `neoforge26/`, branch
-  `neoforge-26.x`) — server-tested.
-- Publish-ready: mod icon + CurseForge/Modrinth metadata in `publish/`;
-  release jars in `~/builds/` named with Minecraft version range.
-- Branches: `main` (all), `fabric-1.21.1`, `neoforge-1.21.1`, `neoforge-26.x`.
+- v1.5.0 (current): 20 builds (Fabric 1.21.1–1.21.11 + 26.1.2–26.4.1;
+  NeoForge 1.21.1, 21.4/21.5/21.8/21.10/21.11, 26.1.2–26.4.1), one branch per
+  (loader, MC version). All server-verified. Upgrade system (Upgrade Cards
+  I–V), drones, PLC (21 node types), wireless redstone/energy, energy SCADA.
+- Modpack-ready: KubeJS/JEI/FTB Quests integration, native Create/Mekanism/AE2
+  energy bridges, config presets, datapack overrides, en/de localization.
+  See `MODPACKS.md` and `wiki/MODPACK-INTEGRATION.md`.
+- CurseForge: approved, 20 files live. Modrinth: submitted, pending review.
+- Branches: `main` (all) + 20 version branches.

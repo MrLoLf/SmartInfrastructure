@@ -30,6 +30,7 @@ public final class ModIntegration {
     public static boolean QUARK_PRESENT;
     public static boolean APPLIED_MEKANISTICS_PRESENT;
     public static boolean SECURITYCRAFT_PRESENT;
+    public static boolean FTB_QUESTS_PRESENT;
     private static final java.util.Set<String> DETECTED = new java.util.HashSet<>();
 
     private static final String[][] INTEGRATIONS = {
@@ -56,6 +57,7 @@ public final class ModIntegration {
             {"quark", "Quark (content interop planned)"},
             {"applied-mekanistics", "Applied Mekanistics (energy interop)"},
             {"securitycraft", "SecurityCraft (security interop planned)"},
+            {"ftbquests", "FTB Quests (quest integration)"},
     };
 
     private ModIntegration() { }
@@ -86,12 +88,16 @@ public final class ModIntegration {
                     case "quark" -> QUARK_PRESENT = true;
                     case "applied-mekanistics" -> APPLIED_MEKANISTICS_PRESENT = true;
                     case "securitycraft" -> SECURITYCRAFT_PRESENT = true;
+                    case "ftbquests" -> FTB_QUESTS_PRESENT = true;
                     default -> { }
                 }
             DETECTED.add(entry[0]);
             }
         }
         SmartInfrastructure.LOGGER.info("Integration check done (standalone mode is fully supported).");
+        net.smartinfrastructure.integration.NativeBridges.init();
+        net.smartinfrastructure.integration.JeiIntegration.register();
+        net.smartinfrastructure.integration.FabricTransferBridge.init();
     }
 
     /** Whether a mod with the given mod id was detected at startup. */

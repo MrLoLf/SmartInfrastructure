@@ -9,6 +9,7 @@ public final class ClientNetwork {
     private ClientNetwork() { }
 
     public static void registerClient(PayloadRegistrar registrar) {
+        net.smartinfrastructure.UpdateChecker.check();
         registrar.playToClient(Payloads.OpenPlcGuiPayload.TYPE, Payloads.OpenPlcGuiPayload.CODEC, (payload, context) -> {
             Minecraft.getInstance().setScreen(new PlcScreen(payload.pos(), payload.nodes()));
         });

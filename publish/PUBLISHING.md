@@ -16,11 +16,10 @@ Regenerate with `python3 tools/make_icon.py`.
 All release jars live in `~/builds/` with the Minecraft version range in the
 name:
 
-| File | Loader | Minecraft |
-|---|---|---|
-| `smartinfrastructure-1.5.0-fabric-minecraft-1.21.1.jar` | Fabric | 1.21.1 |
-| `smartinfrastructure-1.5.0-neoforge-minecraft-1.21.1.jar` | NeoForge | 1.21.1 |
-| `smartinfrastructure-1.5.0-neoforge-minecraft-26.4.1.jar` | NeoForge | 26.4.1 |
+20 jars: `smartinfrastructure-1.5.0-{fabric,neoforge}-minecraft-<version>.jar`
+for Fabric/NeoForge × 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11,
+26.1.2, 26.2, 26.3, 26.4.1 (NeoForge 21.4/21.5/21.8/21.10/21.11 use the
+NeoForge version tag in the filename, e.g. `...-neoforge-minecraft-21.4.jar`).
 
 ## CurseForge
 
