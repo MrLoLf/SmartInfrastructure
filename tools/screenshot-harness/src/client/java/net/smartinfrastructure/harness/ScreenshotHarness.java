@@ -149,6 +149,38 @@ public class ScreenshotHarness implements ClientModInitializer {
             case 8 -> {
                 if (++counter >= 40) {
                     shoot(client, "drones.png");
+                    lookAt(client, new Vec3d(-3, groundY + 1.5, -16));
+                    stage = 20;
+                    counter = 0;
+                }
+            }
+            case 20 -> {
+                if (++counter >= 40) {
+                    shoot(client, "redstone-wireless.png");
+                    lookAt(client, new Vec3d(1, groundY + 1.5, 15));
+                    stage = 21;
+                    counter = 0;
+                }
+            }
+            case 21 -> {
+                if (++counter >= 40) {
+                    shoot(client, "energy-grid.png");
+                    lookAt(client, new Vec3d(-7, groundY + 2.5, 13));
+                    stage = 22;
+                    counter = 0;
+                }
+            }
+            case 22 -> {
+                if (++counter >= 40) {
+                    shoot(client, "combat-drone.png");
+                    lookAt(client, new Vec3d(11, groundY + 1.5, 13));
+                    stage = 23;
+                    counter = 0;
+                }
+            }
+            case 23 -> {
+                if (++counter >= 40) {
+                    shoot(client, "mining-drone.png");
                     stage = 10;
                     counter = 0;
                 }
@@ -282,6 +314,53 @@ public class ScreenshotHarness implements ClientModInitializer {
         combatDrone.setStationPos(combatStation);
         combatDrone.setPosition(combatStation.getX() + 0.5, gy + 2.5, combatStation.getZ() + 0.5);
         world.spawnEntity(combatDrone);
+        // Redstone build at z=-16: transmitter -> wire -> amplifier -> receiver + lamps.
+        world.setBlockState(new BlockPos(-7, gy + 1, -16), SmartInfrastructure.WIRELESS_TRANSMITTER.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(-3, gy + 1, -16), SmartInfrastructure.SIGNAL_AMPLIFIER.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(1, gy + 1, -16), SmartInfrastructure.WIRELESS_RECEIVER.getDefaultState(), 3);
+        for (int x = -6; x <= 0; x++) {
+            world.setBlockState(new BlockPos(x, gy + 1, -16), Blocks.REDSTONE_WIRE.getDefaultState(), 3);
+        }
+        for (int x = -6; x <= 2; x++) {
+            world.setBlockState(new BlockPos(x, gy + 2, -16), Blocks.REDSTONE_LAMP.getDefaultState(), 3);
+        }
+        // Energy grid at z=15: wireless energy in/out, storage, capacitor, display, reactors.
+        world.setBlockState(new BlockPos(-6, gy + 1, 15), SmartInfrastructure.WIRELESS_ENERGY_TRANSMITTER.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(-4, gy + 1, 15), SmartInfrastructure.ENERGY_STORAGE.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(-2, gy + 1, 15), SmartInfrastructure.ENERGY_CAPACITOR.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(0, gy + 1, 15), SmartInfrastructure.ENERGY_DISPLAY.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(2, gy + 1, 15), SmartInfrastructure.COAL_REACTOR.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(4, gy + 1, 15), SmartInfrastructure.LAVA_REACTOR.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(6, gy + 1, 15), SmartInfrastructure.FUSION_REACTOR.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(8, gy + 1, 15), SmartInfrastructure.WIRELESS_ENERGY_RECEIVER.getDefaultState(), 3);
+        // Combat scene at z=13, x=-10..-6: combat drone station + hostile mobs.
+        BlockPos combatStation2 = new BlockPos(-8, gy + 1, 13);
+        world.setBlockState(combatStation2, SmartInfrastructure.COMBAT_DRONE_STATION.getDefaultState(), 3);
+        CombatDroneEntity combatDrone2 = CombatDroneEntity.create(SmartInfrastructure.COMBAT_DRONE, world);
+        combatDrone2.setStationPos(combatStation2);
+        combatDrone2.setPosition(combatStation2.getX() + 0.5, gy + 2.5, combatStation2.getZ() + 0.5);
+        world.spawnEntity(combatDrone2);
+        for (int[] m : new int[][] {{-6, 13}, {-5, 14}, {-6, 12}}) {
+            var zombie = net.minecraft.entity.EntityType.ZOMBIE.create(world);
+            zombie.setPosition(m[0] + 0.5, gy + 1, m[1] + 0.5);
+            world.spawnEntity(zombie);
+        }
+        var skeleton = net.minecraft.entity.EntityType.SKELETON.create(world);
+        skeleton.setPosition(-7.5, gy + 1, 13.5);
+        world.spawnEntity(skeleton);
+        // Mining scene at z=13, x=10..13: ore wall + mining drone station.
+        BlockPos miningStation2 = new BlockPos(12, gy + 1, 13);
+        world.setBlockState(miningStation2, SmartInfrastructure.DRONE_STATION.getDefaultState(), 3);
+        MiningDroneEntity miningDrone2 = MiningDroneEntity.create(SmartInfrastructure.MINING_DRONE, world);
+        miningDrone2.setStationPos(miningStation2);
+        miningDrone2.setPosition(miningStation2.getX() + 0.5, gy + 2.5, miningStation2.getZ() + 0.5);
+        world.spawnEntity(miningDrone2);
+        world.setBlockState(new BlockPos(10, gy + 1, 13), Blocks.DIAMOND_ORE.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(11, gy + 1, 13), Blocks.GOLD_ORE.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(10, gy + 2, 13), Blocks.REDSTONE_ORE.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(11, gy + 2, 13), Blocks.ANCIENT_DEBRIS.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(10, gy + 1, 12), Blocks.IRON_ORE.getDefaultState(), 3);
+        world.setBlockState(new BlockPos(11, gy + 1, 12), Blocks.LAPIS_ORE.getDefaultState(), 3);
         LOGGER.warning("Screenshot harness: scene built (groundY=" + gy
                 + ", panel=" + world.getBlockState(new BlockPos(-5, gy + 1, -10))
                 + ", wheel=" + world.getBlockState(new BlockPos(4, gy + 1, -10))

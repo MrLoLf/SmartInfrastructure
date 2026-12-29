@@ -100,5 +100,17 @@
     "file": "publish/media/upgrade-cards.png",
     "title": "Upgrade Cards",
     "featured": false
+  },
+  {
+    "order": 18,
+    "file": "publish/media/redstone-wireless.png",
+    "title": "Redstone Wireless",
+    "featured": false
+  },
+  {
+    "order": 19,
+    "file": "publish/media/energy-grid.png",
+    "title": "Energy Grid",
+    "featured": false
   }
 ]
