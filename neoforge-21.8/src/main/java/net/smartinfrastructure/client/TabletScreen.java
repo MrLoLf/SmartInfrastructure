@@ -16,7 +16,7 @@ import java.util.List;
 
 public class TabletScreen extends Screen {
     public TabletScreen() {
-        super(Component.literal("Remote Tablet"));
+        super(Component.translatable("gui.smartinfrastructure.tablet.title"));
     }
 
     @Override
@@ -40,20 +40,20 @@ public class TabletScreen extends Screen {
         }
         int y = 24;
         for (BlockPos p : devices) {
-            addRenderableWidget(Button.builder(Component.literal("Toggle device at " + p.toShortString()), b -> {
+            addRenderableWidget(Button.builder(Component.translatable("gui.smartinfrastructure.tablet.toggle_device", p.toShortString()), b -> {
                 ClientPacketDistributor.sendToServer(new Payloads.ToggleDevicePayload(p));
             }).bounds(20, y, 340, 20).build());
             y += 24;
             if (y > height - 20) break;
         }
         if (devices.isEmpty()) {
-            addRenderableWidget(Button.builder(Component.literal("No smart devices nearby"), b -> { }).bounds(20, 24, 340, 20).build());
+            addRenderableWidget(Button.builder(Component.translatable("gui.smartinfrastructure.tablet.no_devices"), b -> { }).bounds(20, 24, 340, 20).build());
         }
     }
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawString(font, "Smart Infrastructure — Remote Tablet", 20, height - 20, 0xAAAAAA);
+        graphics.drawString(font, Component.translatable("gui.smartinfrastructure.tablet.footer"), 20, height - 20, 0xAAAAAA);
     }
 }

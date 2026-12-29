@@ -19,7 +19,7 @@ public class PlcScreen extends Screen {
     private int selectedId = -1;
 
     public PlcScreen(BlockPos pos, List<Payloads.NodeData> initial) {
-        super(Text.literal("PLC Controller — Node Editor"));
+        super(Text.translatable("gui.smartinfrastructure.plc.title"));
         this.pos = pos;
         nodes.addAll(initial);
     }
@@ -36,23 +36,23 @@ public class PlcScreen extends Screen {
             PlcNodeType type = allTypes[i];
             int col = i % 3;
             int row = i / 3;
-            addDrawableChild(ButtonWidget.builder(Text.literal("Add " + type.name()), b -> addNode(type))
+            addDrawableChild(ButtonWidget.builder(Text.translatable("gui.smartinfrastructure.plc.add", type.name()), b -> addNode(type))
                     .dimensions(10 + col * 155, 12 + row * 20, 145, 18).build());
         }
         int by = height - 46;
-        addDrawableChild(ButtonWidget.builder(Text.literal("Param -"), b -> adjustParam(-1)).dimensions(10, by, 120, 20).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Param +"), b -> adjustParam(1)).dimensions(140, by, 120, 20).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Input 0: next source"), b -> cycleInput(0)).dimensions(270, by, 120, 20).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Input 1: next source"), b -> cycleInput(1)).dimensions(10, height - 24, 120, 20).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Remove selected"), b -> removeSelected()).dimensions(140, height - 24, 120, 20).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Send program"), b -> send()).dimensions(270, height - 24, 120, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.translatable("gui.smartinfrastructure.plc.param_decrease"), b -> adjustParam(-1)).dimensions(10, by, 120, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.translatable("gui.smartinfrastructure.plc.param_increase"), b -> adjustParam(1)).dimensions(140, by, 120, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.translatable("gui.smartinfrastructure.plc.input_next", 0), b -> cycleInput(0)).dimensions(270, by, 120, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.translatable("gui.smartinfrastructure.plc.input_next", 1), b -> cycleInput(1)).dimensions(10, height - 24, 120, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.translatable("gui.smartinfrastructure.plc.remove_selected"), b -> removeSelected()).dimensions(140, height - 24, 120, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.translatable("gui.smartinfrastructure.plc.send_program"), b -> send()).dimensions(270, height - 24, 120, 20).build());
 
         // Node list: one button per node, selecting it. Horizontal row
         // above the bottom controls on narrow screens, right column otherwise.
         if (width < 520) {
             int lx2 = 10;
             for (Payloads.NodeData n : nodes) {
-                addDrawableChild(ButtonWidget.builder(Text.literal("#" + n.id() + " " + n.type().name()), b -> selectedId = n.id())
+                addDrawableChild(ButtonWidget.builder(Text.translatable("gui.smartinfrastructure.plc.node_button", n.id(), n.type().name()), b -> selectedId = n.id())
                         .dimensions(lx2, height - 70, 95, 18).build());
                 lx2 += 100;
                 if (lx2 > width - 95) break;
@@ -60,7 +60,7 @@ public class PlcScreen extends Screen {
         } else {
             int lx = Math.max(10, width - 175), ly = 12;
             for (Payloads.NodeData n : nodes) {
-                addDrawableChild(ButtonWidget.builder(Text.literal("#" + n.id() + " " + n.type().name()), b -> selectedId = n.id())
+                addDrawableChild(ButtonWidget.builder(Text.translatable("gui.smartinfrastructure.plc.node_button", n.id(), n.type().name()), b -> selectedId = n.id())
                         .dimensions(lx, ly, 165, 18).build());
                 ly += 20;
                 if (ly > height - 52) break;
@@ -121,9 +121,8 @@ public class PlcScreen extends Screen {
         super.render(ctx, mouseX, mouseY, delta);
         Payloads.NodeData n = selected();
         if (n != null) {
-            ctx.drawText(textRenderer, Text.literal("Selected #" + n.id() + " " + n.type().name()
-                    + " param=" + n.param() + " inputs=" + n.inputs()), 220, height - 30, 0xFFFFFF);
+            ctx.drawText(textRenderer, Text.translatable("gui.smartinfrastructure.plc.selected", n.id(), n.type().name(), n.param(), n.inputs()), 220, height - 30, 0xFFFFFF);
         }
-        ctx.drawText(textRenderer, Text.literal("PLC at " + pos + " — nodes: " + nodes.size()), 10, height - 30, 0xAAAAAA);
+        ctx.drawText(textRenderer, Text.translatable("gui.smartinfrastructure.plc.footer", pos, nodes.size()), 10, height - 30, 0xAAAAAA);
     }
 }

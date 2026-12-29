@@ -19,7 +19,7 @@ public class PlcScreen extends Screen {
     private int selectedId = -1;
 
     public PlcScreen(BlockPos pos, List<Payloads.NodeData> initial) {
-        super(Component.literal("PLC Controller — Node Editor"));
+        super(Component.translatable("gui.smartinfrastructure.plc.title"));
         this.pos = pos;
         nodes.addAll(initial);
     }
@@ -35,21 +35,21 @@ public class PlcScreen extends Screen {
             PlcNodeType type = allTypes[i];
             int col = i % 3;
             int row = i / 3;
-            addRenderableWidget(Button.builder(Component.literal("Add " + type.name()), b -> addNode(type))
+            addRenderableWidget(Button.builder(Component.translatable("gui.smartinfrastructure.plc.add", type.name()), b -> addNode(type))
                     .bounds(10 + col * 155, 12 + row * 20, 145, 18).build());
         }
         int by = height - 46;
-        addRenderableWidget(Button.builder(Component.literal("Param -"), b -> adjustParam(-1)).bounds(10, by, 120, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Param +"), b -> adjustParam(1)).bounds(140, by, 120, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Input 0: next source"), b -> cycleInput(0)).bounds(270, by, 120, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Input 1: next source"), b -> cycleInput(1)).bounds(10, height - 24, 120, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Remove selected"), b -> removeSelected()).bounds(140, height - 24, 120, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Send program"), b -> send()).bounds(270, height - 24, 120, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.smartinfrastructure.plc.param_decrease"), b -> adjustParam(-1)).bounds(10, by, 120, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.smartinfrastructure.plc.param_increase"), b -> adjustParam(1)).bounds(140, by, 120, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.smartinfrastructure.plc.input_next", 0), b -> cycleInput(0)).bounds(270, by, 120, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.smartinfrastructure.plc.input_next", 1), b -> cycleInput(1)).bounds(10, height - 24, 120, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.smartinfrastructure.plc.remove_selected"), b -> removeSelected()).bounds(140, height - 24, 120, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.smartinfrastructure.plc.send_program"), b -> send()).bounds(270, height - 24, 120, 20).build());
 
         if (width < 520) {
             int lx2 = 10;
             for (Payloads.NodeData n : nodes) {
-                addRenderableWidget(Button.builder(Component.literal("#" + n.id() + " " + n.type().name()), b -> selectedId = n.id())
+                addRenderableWidget(Button.builder(Component.translatable("gui.smartinfrastructure.plc.node_button", n.id(), n.type().name()), b -> selectedId = n.id())
                         .bounds(lx2, height - 70, 95, 18).build());
                 lx2 += 100;
                 if (lx2 > width - 95) break;
@@ -57,7 +57,7 @@ public class PlcScreen extends Screen {
         } else {
             int lx = Math.max(10, width - 175), ly = 12;
             for (Payloads.NodeData n : nodes) {
-                addRenderableWidget(Button.builder(Component.literal("#" + n.id() + " " + n.type().name()), b -> selectedId = n.id())
+                addRenderableWidget(Button.builder(Component.translatable("gui.smartinfrastructure.plc.node_button", n.id(), n.type().name()), b -> selectedId = n.id())
                         .bounds(lx, ly, 165, 18).build());
                 ly += 20;
                 if (ly > height - 52) break;

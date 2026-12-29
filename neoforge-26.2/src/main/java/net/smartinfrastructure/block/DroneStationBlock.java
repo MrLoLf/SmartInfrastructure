@@ -43,8 +43,7 @@ public class DroneStationBlock extends BaseEntityBlock {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof DroneStationBlockEntity be) {
             if (player.isCrouching()) {
                 be.addWaypoint(player.blockPosition());
-                player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-                        "Waypoint added (" + be.waypoints().size() + " total)"));
+                player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("message.smartinfrastructure.waypoint_added", be.waypoints().size()));
                 return InteractionResult.SUCCESS;
             }
             if (be.droneUuid() != null) {

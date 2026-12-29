@@ -9,7 +9,7 @@ public class EnergyDisplayScreen extends Screen {
     private final int capacity;
 
     public EnergyDisplayScreen(int energy, int capacity) {
-        super(Component.literal("Energy Grid — SCADA"));
+        super(Component.translatable("gui.smartinfrastructure.energy.title"));
         this.energy = energy;
         this.capacity = capacity;
     }

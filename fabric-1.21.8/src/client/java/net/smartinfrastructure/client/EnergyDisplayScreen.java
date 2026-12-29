@@ -9,7 +9,7 @@ public class EnergyDisplayScreen extends Screen {
     private final int capacity;
 
     public EnergyDisplayScreen(int energy, int capacity) {
-        super(Text.literal("Energy Grid — SCADA"));
+        super(Text.translatable("gui.smartinfrastructure.energy.title"));
         this.energy = energy;
         this.capacity = capacity;
     }
@@ -17,7 +17,7 @@ public class EnergyDisplayScreen extends Screen {
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         super.render(ctx, mouseX, mouseY, delta);
-        ctx.drawText(textRenderer, Text.literal("Stored energy: " + energy + " / " + capacity + " FE"), 20, height / 2 - 10, 0xFFFFFF);
-        ctx.drawText(textRenderer, Text.literal("Solar panels feed adjacent Energy Storage automatically."), 20, height / 2 + 12, 0xAAAAAA);
+        ctx.drawText(textRenderer, Text.translatable("gui.smartinfrastructure.energy.stored", energy, capacity), 20, height / 2 - 10, 0xFFFFFF);
+        ctx.drawText(textRenderer, Text.translatable("gui.smartinfrastructure.energy.hint"), 20, height / 2 + 12, 0xAAAAAA);
     }
 }

@@ -17,7 +17,7 @@ import java.util.List;
 /** Remote tablet: lists Smart Lights / Smart Doors near the player, click to toggle. */
 public class TabletScreen extends Screen {
     public TabletScreen() {
-        super(Text.literal("Remote Tablet"));
+        super(Text.translatable("gui.smartinfrastructure.tablet.title"));
     }
 
     @Override
@@ -43,20 +43,20 @@ public class TabletScreen extends Screen {
         }
         int y = 24;
         for (BlockPos p : devices) {
-            addDrawableChild(ButtonWidget.builder(Text.literal("Toggle device at " + p.toShortString()), b -> {
+            addDrawableChild(ButtonWidget.builder(Text.translatable("gui.smartinfrastructure.tablet.toggle_device", p.toShortString()), b -> {
                 ClientPlayNetworking.send(new Payloads.ToggleDevicePayload(p));
             }).dimensions(20, y, 340, 20).build());
             y += 24;
             if (y > height - 20) break;
         }
         if (devices.isEmpty()) {
-            addDrawableChild(ButtonWidget.builder(Text.literal("No smart devices nearby"), b -> { }).dimensions(20, 24, 340, 20).build());
+            addDrawableChild(ButtonWidget.builder(Text.translatable("gui.smartinfrastructure.tablet.no_devices"), b -> { }).dimensions(20, 24, 340, 20).build());
         }
     }
 
     @Override
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         super.render(ctx, mouseX, mouseY, delta);
-        ctx.drawText(textRenderer, Text.literal("Smart Infrastructure — Remote Tablet"), 20, height - 20, 0xAAAAAA, false);
+        ctx.drawText(textRenderer, Text.translatable("gui.smartinfrastructure.tablet.footer"), 20, height - 20, 0xAAAAAA, false);
     }
 }

@@ -43,8 +43,7 @@ public class DroneStationBlock extends BlockWithEntity {
                 && world.getBlockEntity(pos) instanceof DroneStationBlockEntity be) {
             if (player.isSneaking()) {
                 be.addWaypoint(player.getBlockPos());
-                player.sendMessage(net.minecraft.text.Text.literal(
-                        "Waypoint added (" + be.waypoints().size() + " total)"));
+                player.sendMessage(net.minecraft.text.Text.translatable("message.smartinfrastructure.waypoint_added", be.waypoints().size()));
                 return ActionResult.SUCCESS;
             }
             if (be.droneUuid() != null) {
